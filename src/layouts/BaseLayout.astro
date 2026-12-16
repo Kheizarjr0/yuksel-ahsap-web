@@ -1,0 +1,56 @@
+---
+// Tüm sayfaların ortak kabuğu. Tasarım Faz 3'te yapılacak; şimdilik sadece yapı.
+import '../styles/global.css';
+import firma from '../data/firma.json';
+import hizmetler from '../data/hizmetler.json';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = `${firma.ad}: ${firma.hizmetBolgesi} genelinde bungalov, teras, çatı ve anahtar teslim ahşap yapılar.` } = Astro.props;
+const sayfaBasligi = title === firma.ad ? title : `${title} | ${firma.ad}`;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{sayfaBasligi}</title>
+  </head>
+  <body>
+    <header>
+      <a href="/">{firma.ad}</a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="/">Ana Sayfa</a></li>
+          <li>
+            <a href="/hizmetler/">Hizmetler</a>
+            <ul>
+              {hizmetler.map((h) => <li><a href={`/hizmetler/${h.slug}/`}>{h.ad}</a></li>)}
+            </ul>
+          </li>
+          <li><a href="/projeler/">Projeler</a></li>
+          <li><a href="/hakkimizda/">Hakkımızda</a></li>
+          <li><a href="/iletisim/">İletişim</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>{firma.ad} · {firma.hizmetBolgesi}</p>
+      <p>Telefon: {firma.telefon.goruntu}</p>
+      <p>E-posta: {firma.eposta}</p>
+    </footer>
+
+    <!-- Mobilde sabit "WhatsApp" ve "Ara" butonları Faz 3'te eklenecek. -->
+  </body>
+</html>

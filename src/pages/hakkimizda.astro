@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import firma from '../data/firma.json';
+---
+
+<BaseLayout title="Hakkımızda">
+  <h1>Hakkımızda</h1>
+  <p>Sayfa iskeleti. İçerik Faz 5'te eklenecek.</p>
+  <ul>
+    <li>{firma.tecrubeYil} yıl tecrübe</li>
+    <li>{firma.projeSayisi} proje</li>
+    <li>Hizmet bölgesi: {firma.hizmetBolgesi}</li>
+    <li>Garanti: {firma.garanti}</li>
+  </ul>
+</BaseLayout>

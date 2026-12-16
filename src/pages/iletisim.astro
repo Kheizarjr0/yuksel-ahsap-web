@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import firma from '../data/firma.json';
+---
+
+<BaseLayout title="İletişim">
+  <h1>İletişim</h1>
+  <p>Sayfa iskeleti. WhatsApp butonu, harita ve teklif formu Faz 5'te eklenecek.</p>
+  <dl>
+    <dt>Telefon</dt><dd>{firma.telefon.goruntu}</dd>
+    <dt>WhatsApp</dt><dd>{firma.whatsapp.numara}</dd>
+    <dt>E-posta</dt><dd>{firma.eposta}</dd>
+    <dt>Adres</dt><dd>{firma.adres.acikAdres}</dd>
+    <dt>Çalışma saatleri</dt><dd>{firma.calismaSaatleri}</dd>
+    <dt>Instagram</dt><dd>{firma.instagram.ad}</dd>
+  </dl>
+</BaseLayout>

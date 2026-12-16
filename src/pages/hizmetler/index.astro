@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import hizmetler from '../../data/hizmetler.json';
+---
+
+<BaseLayout title="Hizmetler">
+  <h1>Hizmetler</h1>
+  <ul>
+    {hizmetler.map((h) => <li><a href={`/hizmetler/${h.slug}/`}>{h.ad}</a></li>)}
+  </ul>
+</BaseLayout>
