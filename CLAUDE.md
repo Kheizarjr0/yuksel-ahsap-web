@@ -84,3 +84,7 @@ Bunu şöyle uygula:
 
 ## Tamamlanan fazlar
 - [x] Faz 0: Klasör yapısı, CLAUDE.md, fotoğraf envanteri (claude.ai sohbetinde yapıldı)
+- [x] Faz 1: Astro 7 + Tailwind 4 iskeleti, tüm sayfalar boş, src/data/firma.json yer tutucu
+- [x] Faz 2: Fotoğraf işleme (`npm run fotograf`, ayarlar scripts/fotograf-ayarlari.mjs). 23 fotoğraf → src/assets/projeler/<klasor>/<no>-<genislik>.webp.
+  Notlar: 14'teki inşaat artığı tam temizlenemedi (sadece galeride küçük kullan); 7 zayıf (süreçte küçük);
+  15 hafif bulanık (büyük basma). 1600'den dar orijinaller büyütülmedi (en büyük sürüm = orijinal genişlik).

@@ -18,3 +18,6 @@ npm-debug.log*
 # İşletim sistemi
 .DS_Store
 Thumbs.db
+
+# Fotoğraf önce/sonra karşılaştırmaları (sadece inceleme için)
+karsilastirma/
