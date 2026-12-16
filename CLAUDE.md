@@ -80,7 +80,7 @@ Bunu şöyle uygula:
 - Bilmediğin bilgiyi uydurma; `[YER TUTUCU: ...]` bırak.
 - Her büyük adımdan sonra kısa özet ver, Mahir'in onayını bekle.
 - Mahir'e Türkçe yaz.
-- **Commit'leri sen at:** Her faz veya sayfa tamamlanıp Mahir onayladığında `git add -A` ve kısa, Türkçe bir mesajla (ör. "Faz 1: Astro iskeleti") commit at. Mahir'e sorma, sadece "commit attım" de. Push yapma.
+- **Commit'leri sen at:** Her faz veya sayfa tamamlanıp Mahir onayladığında `git add -A` ve kısa, Türkçe bir mesajla (ör. "Faz 1: Astro iskeleti") commit at. Mahir'e sorma, sadece "commit attım" de. Her commit'ten sonra push et (`git push`; remote: GitHub'daki private `yuksel-ahsap-web` reposu).
 
 ## Tamamlanan fazlar
 - [x] Faz 0: Klasör yapısı, CLAUDE.md, fotoğraf envanteri (claude.ai sohbetinde yapıldı)
