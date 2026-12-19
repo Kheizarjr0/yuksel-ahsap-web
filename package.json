@@ -10,7 +10,8 @@
     "astro": "astro",
     "fotograf": "node scripts/fotograf-isle.mjs",
     "ekran": "node scripts/ekran-goruntusu.mjs",
-    "karsilastir": "node scripts/karsilastir.mjs"
+    "karsilastir": "node scripts/karsilastir.mjs",
+    "logo": "node scripts/logo-uret.mjs"
   },
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^5.3.1",

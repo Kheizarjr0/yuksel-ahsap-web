@@ -9,10 +9,14 @@ import MobilBar from '../components/MobilBar.astro';
 interface Props {
   title: string;
   description?: string;
+  /** Üst bar sayfa akışında yer kaplamaz. true: sayfanın ilk bölümü (koyu hero) barın arkasından başlar ve
+   *  üst boşluğu kendisi bırakır. false (varsayılan): içerik bar alanı kadar (70 / 86 px) aşağıdan başlar. */
+  barHeroIcinde?: boolean;
 }
 
 const {
   title,
+  barHeroIcinde = false,
   description = `${firma.ad}: ${firma.hizmetBolgesi} genelinde bungalov, teras, çatı ve anahtar teslim ahşap yapılar. Ücretsiz keşif için arayın veya WhatsApp'tan yazın.`,
 } = Astro.props;
 const sayfaBasligi = title === firma.ad ? title : `${title} | ${firma.ad}`;
@@ -26,6 +30,8 @@ const sayfaBasligi = title === firma.ad ? title : `${title} | ${firma.ad}`;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1d2226" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{sayfaBasligi}</title>
   </head>
@@ -37,7 +43,7 @@ const sayfaBasligi = title === firma.ad ? title : `${title} | ${firma.ad}`;
       İçeriğe geç
     </a>
     <Header />
-    <main id="icerik">
+    <main id="icerik" class:list={[!barHeroIcinde && 'pt-[70px] lg:pt-[86px]']}>
       <slot />
     </main>
     <Footer />

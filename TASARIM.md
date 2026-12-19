@@ -15,6 +15,7 @@ Ev silueti SADECE hero'da kullanılır, başka hiçbir yerde tekrar edilmez (Mah
 |---|---|---|
 | antrasit | #1d2226 | Üst bar, hero, süreç, teklif bölümleri; açık zeminde metin |
 | antrasit-2 | #272d32 | Koyu bölüm içinde yüzey |
+| bar | #2a3136 | Yüzen üst barın yüzeyi |
 | kireç | #f4f2ee | Sayfa zemini |
 | taş | #e9e5de | İkinci açık zemin (Projeler bölümü) |
 | led | #e8a33d | Tek vurgu: ana buton, saçak çizgisi, ok ikonları, odak halkası |
@@ -67,7 +68,24 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
   ve `0 1px 2px rgb(0 0 0/.35), 0 20px 44px -18px rgb(0 0 0/.7)`. Hero görseline gölge verilmez.
 
 ## Bileşenler
-- **Üst bar:** antrasit, sabit (sticky), mobil 64 px, masaüstü 80 px. Solda logo işareti + "Yüksel Ahşap" +
+- **Üst bar (yüzen bar):** bar, sayfa kenarlarından içeride ayrı bir yüzeydir.
+  Dış katman: tamamen şeffaf ve tıklamayı geçirir (`pointer-events: none`; barın kendisinde `auto`).
+  Üstte 14 px (mobilde 10 px) boşluk, yanlarda sayfa kenar boşluğu (40 / 20 px). Sadece yuvarlak bar görünür.
+  Bar yüzeyi: zemin #2a3136, 1 px rgb(255 255 255 / .10) kenar, 16 px köşe (mobilde 14 px),
+  gölge `0 10px 30px -12px rgb(0 0 0 / .7)`, genişlik içerik genişliği (1240 px), iç yatay boşluk 24 px (mobilde 16 px).
+  Bar yüksekliği masaüstü 72 px, mobil 60 px. Bar alanı (üst boşlukla) 86 / 70 px.
+  Bar sayfa akışında yer kaplamaz (`position: fixed`). Sayfanın en üstünde ana sayfa hero'sunun içinde durur;
+  hero'nun üst boşluğu bar alanını da kapsar (137 / 93 px). Hero'su olmayan sayfalarda içerik 86 / 70 px aşağıdan başlar.
+  Kaydırma davranışı:
+  - 40 px'ten sonra `kaydirildi`: yüzey rgb(42 49 54 / .88) + `backdrop-filter: blur(12px)`, gölge
+    `0 14px 34px -12px rgb(0 0 0 / .75)`, masaüstünde yükseklik 72 → 64 px (mobilde 60 px kalır). Geçiş 0.25 s.
+  - Aşağı kaydırınca bar yukarı kayıp gizlenir (gölgesiyle birlikte ekran dışına), yukarı kaydırınca geri gelir:
+    `translate`, 0.3 s. Sayfanın ilk 200 px'inde, mobil menü açıkken, bar içinde klavye odağı varken ve bağlantıyla
+    bir bölüme atlayınca (#kesif gibi) gizlenmez. 6 px'ten küçük hareketler yön değiştirmez (titreme olmasın).
+  - `prefers-reduced-motion`'da geçiş yok (durumlar anında değişir).
+  - Bağlantıyla gidilen bölümün başlığı barın altında kalmaz: html `scroll-padding-top` 100 px (mobilde 84 px).
+  Mobil menü: tam ekran koyu panel, bar onun üstünde kalır; alttaki WhatsApp/Arayın çubuğu görünür.
+  Solda logo işareti + "Yüksel Ahşap" +
   altında küçük "Bungalov, çatı ve teras" ("Yüksel Ahşap" 18 px / 600, alt satır 12 px / 400, sis rengi;
   bkz. kaynak/logo/logo-secenekleri.jpg). Sağda menü ve amber "Ücretsiz keşif" butonu. Telefon bar'da YOK
   (İletişim sayfasında, keşif bölümünde, footer'da ve mobil alt çubukta var). Mobilde hamburger.
@@ -105,7 +123,8 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
 
 ## Hareket
 - Sadece hero'daki saçak çizgisi açılışta bir kez çizilir (1.3 s). Kart fotoğrafına hover'da %3 yakınlaşma.
-- Kaydırmayla beliren animasyon yok. `prefers-reduced-motion`'a uy.
+- Kaydırmayla beliren animasyon yok (tek istisna: üst barın gizlenme / kaydırıldı geçişleri, bkz. "Üst bar").
+  `prefers-reduced-motion`'a uy.
 
 ## Kontrol listesi (her sayfa bitince)
 1. 1440 ve 390 px'te ekran görüntüsü al, prototip görüntüleriyle yan yana karşılaştır.

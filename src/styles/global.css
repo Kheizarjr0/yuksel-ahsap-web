@@ -11,6 +11,8 @@
   --color-*: initial;
   --color-white: #fff;
   --color-antrasit: #1d2226; /* üst bar, hero, süreç, teklif; açık zeminde metin */
+  --color-bar: #2a3136; /* yüzen üst bar yüzeyi */
+  --color-bar-kenar: rgb(255 255 255 / 0.1); /* yüzen üst bar kenarı */
   --color-antrasit-2: #272d32; /* koyu bölüm içinde yüzey (süreç kartları) */
   --color-kirec: #f4f2ee; /* sayfa zemini */
   --color-tas: #e9e5de; /* ikinci açık zemin (Projeler) */
@@ -58,6 +60,8 @@
   --shadow-golge-u: 0 2px 4px rgb(29 34 38 / 0.08), 0 18px 36px -14px rgb(29 34 38 / 0.3),
     0 40px 80px -36px rgb(29 34 38 / 0.36); /* kart hover */
   --shadow-golge-k: 0 1px 2px rgb(0 0 0 / 0.35), 0 20px 44px -18px rgb(0 0 0 / 0.7); /* koyu zeminde */
+  --shadow-bar: 0 10px 30px -12px rgb(0 0 0 / 0.7); /* yüzen üst bar */
+  --shadow-bar-kaydirildi: 0 14px 34px -12px rgb(0 0 0 / 0.75); /* kaydırılmış hâlde biraz güçlü */
   --shadow-form: 0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.75); /* keşif formu */
 
   /* Köşeler: kart, form ve tek başına duran fotoğraf 12 px; kart içindeki fotoğraf 0. */
@@ -90,11 +94,11 @@
     background-color: var(--color-kirec);
     color: var(--color-antrasit);
     /* Yapışkan üst barın (64 + 1 px kenar) altında kalmasın: #kesif gibi bağlantılar. */
-    scroll-padding-top: 65px;
+    scroll-padding-top: 84px; /* yüzen üst bar (10 + 60) + 14 px nefes */
   }
   @media (width >= 64rem) {
     html {
-      scroll-padding-top: 81px;
+      scroll-padding-top: 100px; /* yüzen üst bar (14 + 72) + 14 px nefes */
     }
   }
 

@@ -78,3 +78,5 @@ Bu projede bunun anlamı: düzen kusursuz (12 sütun, eşit oranlar, sabit boşl
   15 hafif bulanık (büyük basma). 1600'den dar orijinaller büyütülmedi (en büyük sürüm = orijinal genişlik).
 - [x] Faz 3b: Yön B prototipten ana sayfa ve kabuk (Header, Footer, MobilBar, BaseLayout, global.css).
   Karşılaştırma: `npm run ekran` + `npm run karsilastir` → ekran/karsilastirma.jpg.
+- [x] Faz 3c: Logo (ince işaret, `npm run logo` ile favicon/apple-touch/Instagram görseli) ve yüzen üst bar
+  (kaydırınca saydamlaşır, aşağı kaydırınca gizlenir; ayrıntı TASARIM.md "Üst bar").

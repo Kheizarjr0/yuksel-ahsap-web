@@ -81,9 +81,10 @@ const kesifAdimlari = [
 ];
 ---
 
-<BaseLayout title={firma.ad}>
+<BaseLayout title={firma.ad} barHeroIcinde>
   <!-- ================= HERO ================= -->
-  <section class="bg-antrasit pt-7 text-white lg:pt-14">
+  <!-- Üst bar sayfa akışında yer kaplamaz ve hero'nun içinde durur: üst boşluk = bar alanı (70 / 86) + 23 / 51. -->
+  <section class="bg-antrasit pt-[93px] text-white lg:pt-[137px]">
     <div class="kap">
       <div class="grid grid-cols-12 items-end gap-x-olu gap-y-9">
         <div class="order-2 col-span-full lg:order-1 lg:col-span-5 lg:pb-2">

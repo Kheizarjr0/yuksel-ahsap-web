@@ -1,6 +1,13 @@
 ---
-// Üst bar: antrasit, yapışkan; mobil 64 px, masaüstü 80 px (+1 px alt çizgi).
-// Telefon bar'da yok (TASARIM.md). Mobilde hamburger, açılınca barın altında masaüstü menüyle aynı öğeler.
+// Üst bar, yüzen bar (TASARIM.md "Üst bar"). Dış katman şeffaf ve tıklamayı geçirir (pointer-events: none);
+// sadece yuvarlak bar (#2a3136, 1 px açık kenar, 14 / 16 px köşe, gölge) görünür ve içeriğin üstünde yüzer.
+// Bar sayfa akışında yer kaplamaz (fixed): ana sayfada hero'nun içinde durur, hero'nun üst boşluğu bunu karşılar;
+// diğer sayfalarda BaseLayout içeriği bar kadar aşağıdan başlatır. Bar alanı: üstte 10 / 14 px + bar 60 / 72 px.
+// Kaydırma (aşağıdaki script):
+//   40 px'ten sonra .kaydirildi: yüzey %88 opak + 12 px bulanıklık, gölge biraz güçlü, masaüstünde 72 → 64 px.
+//   200 px'ten sonra aşağı kaydırınca yukarı kayıp gizlenir, yukarı kaydırınca geri gelir.
+//   Mobil menü açıkken, bar içinde klavye odağı varken ve bağlantıyla bir bölüme atlayınca gizlenmez.
+// Telefon bar'da yok (TASARIM.md). Mobilde hamburger, açılınca tam ekran panel (bar onun üstünde kalır).
 import Logo from './Logo.astro';
 import Ikon from './Ikon.astro';
 
@@ -16,41 +23,46 @@ const aktif = (href: string) => (yol.startsWith(href) ? 'page' : undefined);
 const kesif = yol === '/' ? '#kesif' : '/iletisim/#kesif';
 ---
 
-<header class="sticky top-0 z-20 border-b border-cizgi-k bg-antrasit text-white">
-  <div class="kap flex h-16 items-center justify-between lg:h-20">
-    <Logo class="min-h-11" />
-
-    <nav aria-label="Ana menü" class="hidden items-center gap-8 text-15 lg:flex">
-      {
-        sayfalar.map((s) => (
-          <a href={s.href} aria-current={aktif(s.href)} class="text-acik hover:text-white aria-[current=page]:text-white">
-            {s.ad}
-          </a>
-        ))
-      }
-      <a href={kesif} class="btn btn-led h-[42px] px-5 text-15">Ücretsiz keşif</a>
-    </nav>
-
-    <button
-      type="button"
-      class="group -mr-2.5 grid size-11 place-items-center lg:hidden"
-      aria-controls="mobil-menu"
-      aria-expanded="false"
-      aria-label="Menüyü aç"
-      data-menu-dugme
+<header class="pointer-events-none fixed inset-x-0 top-0 z-20 text-white">
+  <div class="ust-katman kap relative z-10 pt-2.5 lg:pt-3.5" data-ust-katman>
+    <div
+      class="ust-bar pointer-events-auto flex items-center justify-between rounded-[14px] border border-bar-kenar px-4 lg:rounded-[16px] lg:px-6"
+      data-ust-bar
     >
-      <Ikon ad="menu" class="size-6 group-aria-expanded:hidden" />
-      <Ikon ad="kapat" class="hidden size-6 group-aria-expanded:block" />
-    </button>
+      <Logo class="min-h-11" />
+
+      <nav aria-label="Ana menü" class="hidden items-center gap-8 text-15 lg:flex">
+        {
+          sayfalar.map((s) => (
+            <a href={s.href} aria-current={aktif(s.href)} class="text-acik hover:text-white aria-[current=page]:text-white">
+              {s.ad}
+            </a>
+          ))
+        }
+        <a href={kesif} class="btn btn-led h-[42px] px-5 text-15">Ücretsiz keşif</a>
+      </nav>
+
+      <button
+        type="button"
+        class="group -mr-2.5 grid size-11 place-items-center lg:hidden"
+        aria-controls="mobil-menu"
+        aria-expanded="false"
+        aria-label="Menüyü aç"
+        data-menu-dugme
+      >
+        <Ikon ad="menu" class="size-6 group-aria-expanded:hidden" />
+        <Ikon ad="kapat" class="hidden size-6 group-aria-expanded:block" />
+      </button>
+    </div>
   </div>
 
-  <!-- Barın altından ekranın altına kadar. Alttaki WhatsApp/Arayın çubuğu (z-30) görünür kalır. -->
+  <!-- Tam ekran panel; bar (z-10) üstünde kalır. Alttaki WhatsApp/Arayın çubuğu (z-30) görünür kalır. -->
   <div
     id="mobil-menu"
-    class="fixed inset-x-0 top-[65px] bottom-0 overflow-y-auto overscroll-contain bg-antrasit lg:hidden"
+    class="pointer-events-auto fixed inset-0 overflow-y-auto overscroll-contain bg-antrasit lg:hidden"
     hidden
   >
-    <nav aria-label="Mobil menü" class="kap pt-2 pb-[calc(69px+40px+env(safe-area-inset-bottom))]">
+    <nav aria-label="Mobil menü" class="kap pt-[78px] pb-[calc(69px+40px+env(safe-area-inset-bottom))]">
       <ul>
         {
           sayfalar.map((s) => (
@@ -67,11 +79,58 @@ const kesif = yol === '/' ? '#kesif' : '/iletisim/#kesif';
   </div>
 </header>
 
+<style>
+  .ust-bar {
+    height: 60px;
+    background-color: var(--color-bar);
+    box-shadow: var(--shadow-bar);
+    transition:
+      height 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      backdrop-filter 0.25s ease;
+  }
+  .ust-bar.kaydirildi {
+    background-color: rgb(42 49 54 / 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-bar-kaydirildi);
+  }
+  @media (width >= 64rem) {
+    .ust-bar {
+      height: 72px;
+    }
+    .ust-bar.kaydirildi {
+      height: 64px;
+    }
+  }
+
+  /* Gizlenince bar ve gölgesi ekranın tamamen dışına çıkar (gölge barın ~36 px altına uzanıyor). */
+  .ust-katman {
+    transition: translate 0.3s ease;
+  }
+  .ust-katman.gizli {
+    translate: 0 calc(-100% - 40px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ust-bar,
+    .ust-katman {
+      transition: none;
+    }
+  }
+</style>
+
 <script>
+  const katman = document.querySelector<HTMLElement>('[data-ust-katman]');
+  const bar = document.querySelector<HTMLElement>('[data-ust-bar]');
   const dugme = document.querySelector<HTMLButtonElement>('[data-menu-dugme]');
   const menu = document.getElementById('mobil-menu');
 
-  if (dugme && menu) {
+  if (katman && bar && dugme && menu) {
+    const gizle = (evet: boolean) => katman.classList.toggle('gizli', evet);
+
+    // --- Mobil menü ---
     const ayarla = (acik: boolean) => {
       menu.hidden = !acik;
       dugme.setAttribute('aria-expanded', String(acik));
@@ -79,6 +138,7 @@ const kesif = yol === '/' ? '#kesif' : '/iletisim/#kesif';
       document.documentElement.style.overflow = acik ? 'hidden' : '';
       // Menü sayfanın üstünü kapatır: arkada kalan içeriğe klavyeyle geçilmesin.
       document.querySelectorAll<HTMLElement>('main, footer').forEach((el) => (el.inert = acik));
+      if (acik) gizle(false);
     };
 
     dugme.addEventListener('click', () => ayarla(menu.hidden));
@@ -93,5 +153,57 @@ const kesif = yol === '/' ? '#kesif' : '/iletisim/#kesif';
       }
     });
     matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && ayarla(false));
+
+    // --- Kaydırma ---
+    const ESIK_KAYDIRILDI = 40;
+    const ESIK_GIZLE = 200;
+    const TITREME = 6; // bu kadar pikselden küçük hareketler yön değiştirmez
+    const ATLAMA_SURESI = 800; // ms
+    let son = window.scrollY;
+    // Bağlantıyla bir bölüme atlayınca (ilk açılışta /#kesif dahil) bar kısa bir süre gizlenmez:
+    // atlama aşağı kaydırma gibi görünür ama kullanıcı kaydırmadı, başlık barın altında okunmalı.
+    let atlamaSonu = location.hash ? Infinity : 0;
+    let bekliyor = false;
+
+    const guncelle = () => {
+      bekliyor = false;
+      const y = Math.max(0, window.scrollY);
+      bar.classList.toggle('kaydirildi', y > ESIK_KAYDIRILDI);
+
+      const atliyor = performance.now() < atlamaSonu;
+      if (atliyor || !menu.hidden || y < ESIK_GIZLE || katman.contains(document.activeElement)) {
+        gizle(false);
+        son = y;
+      } else if (y - son > TITREME) {
+        gizle(true);
+        son = y;
+      } else if (son - y > TITREME) {
+        gizle(false);
+        son = y;
+      }
+    };
+
+    addEventListener(
+      'scroll',
+      () => {
+        if (!bekliyor) {
+          bekliyor = true;
+          requestAnimationFrame(guncelle);
+        }
+      },
+      { passive: true },
+    );
+    // Aynı sayfadaki bir bölüme giden bağlantı (ör. #kesif): atlamadan sonra bar görünür kalsın.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+      if (a && a.pathname === location.pathname) atlamaSonu = performance.now() + ATLAMA_SURESI;
+    });
+    addEventListener('load', () => {
+      if (location.hash) atlamaSonu = performance.now() + ATLAMA_SURESI;
+      guncelle();
+    });
+    // Klavyeyle bara gelinince gizliyse geri gelsin.
+    katman.addEventListener('focusin', () => gizle(false));
+    guncelle();
   }
 </script>
