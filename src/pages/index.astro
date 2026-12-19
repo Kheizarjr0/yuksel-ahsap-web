@@ -201,7 +201,8 @@ const kesifAdimlari = [
           <h2 id="ekip-baslik">Ölçüyü alan ekip, evi kuran ekiptir.</h2>
           <p class="mt-5 max-w-[44ch] text-giris text-metin-2">
             {firma.tecrubeYil} yıldır {firma.hizmetBolgesi}'nde bungalov, çatı ve teras yapıyoruz. İşi başka ekiplere
-            devretmiyoruz: keşiften teslime aynı ustalarla çalışırsınız.
+            devretmiyoruz: keşiften teslime aynı ustalarla çalışırsınız.{' '}
+            <span class="yer-tutucu">[DOĞRULANACAK]</span>
           </p>
           <div class="mt-9 grid border-t border-cizgi lg:grid-cols-2 lg:gap-x-olu">
             {
@@ -209,7 +210,7 @@ const kesifAdimlari = [
                 <div class="border-b border-cizgi py-5">
                   <b class="block text-18 font-semibold">{o.baslik}</b>
                   <span class="mt-1 block text-16 text-metin-2">
-                    {o.yerTutucu ? <span class="mt-1 block rounded-[3px] bg-yer-tutucu px-1">{o.metin}</span> : o.metin}
+                    {o.yerTutucu ? <span class="yer-tutucu">{o.metin}</span> : o.metin}
                   </span>
                 </div>
               ))

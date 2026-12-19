@@ -12,8 +12,8 @@ interface Props {
   konum?: string;
   oncelikli?: boolean;
   alt?: string;
-  /** Masaüstünde (≥1024 px) başka bir fotoğraf göster (<picture>). Hero'da: mobil 4, masaüstü 11. */
-  masaustu?: { no: number; sizes: string };
+  /** Geniş ekranda başka bir fotoğraf göster (<picture>). medya varsayılanı ≥1024 px. Hero'da: mobil 4, ≥768 px 11. */
+  masaustu?: { no: number; sizes: string; medya?: string };
 }
 
 const { no, sizes, class: sinif, konum, oncelikli = false, alt, masaustu } = Astro.props;
@@ -39,7 +39,7 @@ const img = {
   m && masaustu ? (
     <picture>
       <source
-        media="(min-width: 1024px)"
+        media={masaustu.medya ?? '(min-width: 1024px)'}
         srcset={m.srcset}
         sizes={masaustu.sizes}
         width={m.width}

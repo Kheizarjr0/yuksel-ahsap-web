@@ -18,9 +18,14 @@ Ev silueti SADECE hero'da kullanılır, başka hiçbir yerde tekrar edilmez (Mah
 | kireç | #f4f2ee | Sayfa zemini |
 | taş | #e9e5de | İkinci açık zemin (Projeler bölümü) |
 | led | #e8a33d | Tek vurgu: ana buton, saçak çizgisi, ok ikonları, odak halkası |
+| led-açık | #f2b558 | Amber butonun hover rengi |
 | metin-2 | #5b6167 | Açık zeminde ikincil metin |
 | sis | #a9afb5 | Koyu zeminde ikincil metin |
+| açık | #d9dde0 | Koyu zeminde menü ve alt bilgi metni |
 | alt bilgi | #171b1e | Footer zemini |
+| alan | #f7f6f3 | Form alanı zemini (odakta beyaz) |
+| alan-kenar | #d8d4cc | Form alanı kenarı (odakta amber) |
+| yer tutucu | #fbe9c8 / #7a4b0a | `[YER TUTUCU: ...]` ve `[DOĞRULANACAK]` etiketinin zemini / metni |
 
 Bölüm sırası ve zeminleri: bar (antrasit) → hero (antrasit) → hizmetler (kireç) → süreç (antrasit) →
 ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). Açık-koyu sırası korunmalı.
@@ -35,18 +40,25 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
 ## Izgara ve boşluk (kesin kurallar)
 - İçerik genişliği 1240 px, kenar boşluğu mobilde 20 px, masaüstünde 40 px.
 - 12 sütun, sütun arası masaüstünde 32 px, mobilde 24 px. **Her öğe sütun çizgisine oturur.**
+  İstisnalar (prototipte böyle, onaylı): hero altındaki rakam şeridi 4 eşit parçadır (12 sütun çizgisine bağlı
+  değil; mobilde 2x2). Mobilde süreç kaydırma şeridinde kartlar arası ve projeler ızgarasında yatay aralık 16 px
+  (projelerde dikey aralık 24 px). Mobil süreç şeridi kaydırılabilsin diye ekranın iki kenarına kadar uzanır
+  (kenar boşluğu kadar negatif margin + aynı iç boşluk); sayfada yatay taşma yaratmaz.
 - Bölüm iç boşluğu: mobil 72 px, masaüstü 128 px (üst ve alt eşit).
 - Bölüm başlığı kalıbı her bölümde aynı ve sola hizalı, tek blok halinde: 40x3 px amber çizgi, 22 px boşluk,
   h2, 16 px boşluk, altında giriş paragrafı (en fazla 52 karakter satır). Başlığın SAĞINA metin veya link konmaz.
   Blok en fazla 760 px geniş. Başlık ile içerik arası mobil 40 px, masaüstü 56 px.
   "Tümünü gör" gibi linkler içeriğin altında, ortalanmış ikincil buton olarak durur.
+  İstisnalar (prototipte böyle, onaylı): Ekip bölümünde bu kalıp yok (amber çizgi yok; h2 doğrudan metin
+  sütununun başında). Teklif bölümünde başlık bloğu ile 3 adım arası 32 px.
 - Yasak: negatif margin ile taşma, `position:absolute` ile fotoğraf bindirme, kaydırılmış sütun (bir kartın
   diğerinden aşağı başlaması), aynı satırda farklı yükseklikte fotoğraf.
 
 ## Fotoğraflar
 - Köşe yarıçapı: kart, form ve tek başına duran fotoğraf 12 px; kart içindeki fotoğraf 0 (kartın köşesini kullanır).
-- Kullanılan oranlar sadece: 4:3 (hizmet ve süreç), 3:2 (mobil hizmet kartı), 4:5 (projeler, ekip).
-  Hero ve teklif: ev silueti maskesi.
+- Kullanılan oranlar sadece: 4:3 (küçük hizmet kartı ve süreç), 16:10 (büyük hizmet kartı, tablette hero),
+  3:2 (mobil hizmet kartı), 4:5 (projeler, ekip, mobil hero), 7:5 (masaüstü hero).
+  Ev silueti maskesi sadece hero'da.
 - Aynı satırdaki fotoğraflar aynı oranda ve aynı yükseklikte. `object-fit: cover`, gerekirse `object-position`.
 - Filtre ve iç çerçeve (outline) yok.
 - **Gölge:** Hero'dan sonraki bütün görseller gölge üstünde durur. Açık zeminde:
@@ -56,12 +68,15 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
 
 ## Bileşenler
 - **Üst bar:** antrasit, sabit (sticky), mobil 64 px, masaüstü 80 px. Solda logo işareti + "Yüksel Ahşap" +
-  altında küçük "Bungalov, çatı ve teras". Sağda menü ve amber "Ücretsiz keşif" butonu. Telefon bar'da YOK
+  altında küçük "Bungalov, çatı ve teras" ("Yüksel Ahşap" 18 px / 600, alt satır 12 px / 400, sis rengi;
+  bkz. kaynak/logo/logo-secenekleri.jpg). Sağda menü ve amber "Ücretsiz keşif" butonu. Telefon bar'da YOK
   (İletişim sayfasında, keşif bölümünde, footer'da ve mobil alt çubukta var). Mobilde hamburger.
 - **Hero:** solda (sütun 1-5) h1, giriş, iki buton (masaüstü). Sağda (sütun 6-12) ev silueti maskeli foto
-  (masaüstü 11, oran 7:5, saçak %34; mobil 4, oran 4:5, saçak %44). Saçak çizgisi SVG, viewBox oranı kutu
+  (masaüstü 11, oran 7:5, saçak %34; mobil 4, oran 4:5, saçak %44). Tablette (768-1023 px) düzen tek sütun
+  kalır ama foto ilk ekranı doldurmaz, başlık ilk ekranda görünür: 11 numara, oran 16:10, masaüstüyle aynı
+  saçak eğimi (saçak %38,857), kadraj `50% 10%` (baca tepeye değmesin). Saçak çizgisi SVG, viewBox oranı kutu
   oranıyla aynı (`preserveAspectRatio="none"` ve `vector-effect` KULLANMA, kesik çizgi hatası yapıyor).
-  Altında 4'lü rakam şeridi: 20 yıl / 100+ / Marmara / Ücretsiz keşif. Arada ince dikey çizgiler.
+  Altında 4'lü rakam şeridi: 20 yıl / 100+ / Marmara / Ücretsiz keşif. 4 eşit parça, arada ince dikey çizgiler.
 - **Hizmet kartı:** beyaz kart (12 px köşe, gölge), üstte foto (büyük kart 16:10, küçük 4:3, mobil 3:2), altında
   28 px iç boşlukla h3 + tek cümle + "İncele" linki. Link her zaman kartın altına hizalı (`margin-top:auto`).
   Masaüstü: üstte 2 büyük (6+6), altta 3 küçük (4+4+4). Mobil: alt alta, aralarında 24 px.
@@ -72,12 +87,16 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
   Altta ortalanmış "Tüm projeleri görün" ikincil butonu.
 - **Keşif talebi (id="kesif"):** koyu bölüm. Solda (sütun 1-5) başlık bloğu + "ne olacak" 3 adımı
   (01 Formu gönderin / 02 Sizi arayalım / 03 Yerinde keşif ve teklif) + "Hemen konuşmak isterseniz: telefon".
-  Sağda (sütun 7-12) beyaz form kartı: Adınız, Arsanın konumu, Ne yaptırmak istiyorsunuz (seçim), Kısa not
+  Sağda (sütun 7-12) beyaz form kartı (başlığı "Ücretsiz keşif talebi", 24 px): Adınız, Arsanın konumu, Ne yaptırmak istiyorsunuz (seçim), Kısa not
   (isteğe bağlı), amber "WhatsApp ile gönder" butonu. Mobilde form metnin altında, görünür.
   Form için sunucu yok: gönderince bilgiler hazır bir WhatsApp mesajına dönüştürülüp wa.me linki açılır
   (numara firma.json'dan). Bu yüzden KVKK/veritabanı gerekmez; ziyaretçi mesajı WhatsApp'ta görüp gönderir.
   Bileşen tek olsun (KesifFormu.astro); İletişim sayfasında da aynısı kullanılır.
 - **Mobil alt çubuk:** WhatsApp (amber) + Arayın, ekranın altında sabit.
+- **Alt bilgi:** #171b1e zemin. Masaüstünde marka (sütun 1-5) + Hizmetler (2) + Sayfalar (2) + İletişim (3) = 12;
+  mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı.
+- **Yer tutucu etiketi:** `[YER TUTUCU: ...]` ve `[DOĞRULANACAK]` metnin içinde küçük satır içi etiket
+  (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk, 3 px köşe). Tam genişlik şerit değil.
 
 ## "Ücretsiz keşif" butonlarının gittiği yer
 - Ana sayfada: aynı sayfadaki `#kesif` bölümüne kaydırır.

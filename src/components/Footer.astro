@@ -30,6 +30,7 @@ const kolonlar = [
     ],
   },
 ];
+// Masaüstü: marka 5 + Hizmetler 2 + Sayfalar 2 + İletişim 3 = 12 sütun.
 const yil = new Date().getFullYear();
 ---
 
@@ -44,8 +45,8 @@ const yil = new Date().getFullYear();
       </div>
 
       {
-        kolonlar.map((k) => (
-          <div class="col-span-6 lg:col-span-2">
+        kolonlar.map((k, i) => (
+          <div class:list={['col-span-6', i === kolonlar.length - 1 ? 'lg:col-span-3' : 'lg:col-span-2']}>
             <h2 class="mb-3.5 text-14 leading-[1.6] tracking-normal text-white">{k.baslik}</h2>
             <ul>
               {k.ogeler.map((o) => (

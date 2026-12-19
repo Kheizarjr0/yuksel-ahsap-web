@@ -1,8 +1,10 @@
 ---
 // İMZA ÖĞESİ (sadece hero'da, başka yerde tekrar edilmez): ev silueti maskeli fotoğraf ve amber saçak çizgisi.
 //   Mobil: 4 numara, kutu 4:5, saçak kutu yüksekliğinin %44'ünde.
+//   Tablet (768-1023 px, tek sütun): 11 numara, kutu 16:10, masaüstüyle aynı eğim (34/70) → saçak %38,857'de.
+//     16:10 kutu fotoğrafı daha çok kırptığı için baca tepeye değmesin diye kadraj biraz yukarı (50% 10%).
 //   Masaüstü (≥1024 px): 11 numara, kutu 7:5, saçak %34'te.
-// Saçak çizgisinin viewBox'ı kutuyla aynı oranda (80×100 ve 140×100): eğimi clip-path ile birebir aynıdır,
+// Saçak çizgisinin viewBox'ı kutuyla aynı oranda (80×100, 160×100, 140×100): eğimi clip-path ile birebir aynıdır,
 // uçları duvarların kutu genişliğinin %3'ü kadar dışına taşar (gerçek saçak gibi).
 // preserveAspectRatio="none" ve vector-effect kullanılmaz: Chrome'da kesik çizgi hatası yapıyor.
 // Gölge yok (TASARIM.md: hero görseline gölge verilmez).
@@ -14,22 +16,35 @@ interface Props {
 const { class: sinif } = Astro.props;
 ---
 
-<div class:list={['relative aspect-4/5 lg:aspect-7/5', sinif]}>
+<div class:list={['relative aspect-4/5 md:aspect-16/10 lg:aspect-7/5', sinif]}>
   <div class="sacak-maske absolute inset-0 overflow-hidden rounded-b-foto">
     <Foto
       no={4}
       sizes="calc(100vw - 40px)"
-      masaustu={{ no: 11, sizes: '(min-width: 1320px) 710px, calc(58.33vw - 60px)' }}
+      masaustu={{
+        no: 11,
+        medya: '(min-width: 768px)',
+        sizes: '(min-width: 1320px) 710px, (min-width: 1024px) calc(58.33vw - 60px), calc(100vw - 40px)',
+      }}
+      class="md:max-lg:object-[50%_10%]"
       alt="Akşam ışıklarıyla aydınlatılmış ahşap ev"
       oncelikli
     />
   </div>
-  <svg class="absolute inset-0 size-full overflow-visible lg:hidden" viewBox="0 0 80 100" aria-hidden="true">
+  <svg class="absolute inset-0 size-full overflow-visible md:hidden" viewBox="0 0 80 100" aria-hidden="true">
     <path
       class="sacak-cizgi stroke-led"
       pathLength="1"
       d="M40 0 L-2.4 46.64 M40 0 L82.4 46.64"
       stroke-width="0.5"
+      fill="none"></path>
+  </svg>
+  <svg class="absolute inset-0 hidden size-full overflow-visible md:block lg:hidden" viewBox="0 0 160 100" aria-hidden="true">
+    <path
+      class="sacak-cizgi stroke-led"
+      pathLength="1"
+      d="M80 0 L-4.8 41.189 M80 0 L164.8 41.189"
+      stroke-width="0.36"
       fill="none"></path>
   </svg>
   <svg class="absolute inset-0 hidden size-full overflow-visible lg:block" viewBox="0 0 140 100" aria-hidden="true">
@@ -45,6 +60,11 @@ const { class: sinif } = Astro.props;
 <style>
   .sacak-maske {
     clip-path: polygon(50% 0, 100% 44%, 100% 100%, 0 100%, 0 44%);
+  }
+  @media (width >= 48rem) {
+    .sacak-maske {
+      clip-path: polygon(50% 0, 100% 38.857%, 100% 100%, 0 100%, 0 38.857%);
+    }
   }
   @media (width >= 64rem) {
     .sacak-maske {
