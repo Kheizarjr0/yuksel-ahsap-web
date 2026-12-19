@@ -5,20 +5,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SacakFoto from '../components/SacakFoto.astro';
 import BolumBaslik from '../components/BolumBaslik.astro';
-import KesifFormu from '../components/KesifFormu.astro';
+import SurecSeridi from '../components/SurecSeridi.astro';
+import OzellikListesi from '../components/OzellikListesi.astro';
+import KesifBolumu from '../components/KesifBolumu.astro';
 import Foto from '../components/Foto.astro';
 import Ikon from '../components/Ikon.astro';
 import firma from '../data/firma.json';
 import hizmetler from '../data/hizmetler.json';
-import { goster, telefonLinki, whatsappLinki, yerTutucuMu } from '../lib/iletisim';
-
-const sira = (i: number) => String(i + 1).padStart(2, '0');
+import { goster, whatsappLinki, yerTutucuMu } from '../lib/iletisim';
 
 // Görsellerin ekrandaki genişliği (srcset seçimi için). İçerik 1240 px; kenar 20/40 px, sütun arası 24/32 px.
 const BOYUT = {
   buyuk: '(min-width: 1320px) 604px, (min-width: 1024px) calc(50vw - 56px), (min-width: 768px) calc(50vw - 32px), calc(100vw - 40px)',
   kucuk: '(min-width: 1320px) 392px, (min-width: 1024px) calc(33.33vw - 48px), (min-width: 768px) calc(33.33vw - 29px), calc(100vw - 40px)',
-  adim: '(min-width: 1320px) 286px, (min-width: 1024px) calc(25vw - 44px), calc(78vw - 31px)',
   ekip: '(min-width: 1320px) 498px, (min-width: 1024px) calc(41.67vw - 52px), calc(100vw - 40px)',
   proje: '(min-width: 1320px) 392px, (min-width: 1024px) calc(33.33vw - 48px), calc(50vw - 28px)',
 };
@@ -38,12 +37,13 @@ const rakamSinifi = (i: number) => [
 ];
 
 // Hizmet kartları. Masaüstü: üstte 2 büyük (6+6), altta 3 küçük (4+4+4). Mobil: alt alta.
+// Kadraj (kapakKonum) hizmetler.json'da; "Diğer hizmetler" kartları da aynısını kullanır.
 const kartlar = [
-  { slug: 'bungalov-ev', buyuk: true, konum: '50% 70%' },
-  { slug: 'anahtar-teslim', buyuk: true, konum: '50% 35%' },
-  { slug: 'cati', buyuk: false, konum: '50% 40%' },
-  { slug: 'cati-ve-teras-kapatma', buyuk: false, konum: '50% 30%' },
-  { slug: 'teras-kaplama', buyuk: false, konum: '50% 60%' },
+  { slug: 'bungalov-ev', buyuk: true },
+  { slug: 'anahtar-teslim', buyuk: true },
+  { slug: 'cati', buyuk: false },
+  { slug: 'cati-ve-teras-kapatma', buyuk: false },
+  { slug: 'teras-kaplama', buyuk: false },
 ].map((k) => ({ ...hizmetler.find((h) => h.slug === k.slug)!, ...k }));
 
 // Süreç: ilk üç kare aynı yapı, aynı atölyede. Gerçek bir sıra olduğu için numaralı.
@@ -74,14 +74,9 @@ const projeler = [
   { no: 10, etiket: 'Bungalov ev', konum: '50% 30%' },
 ];
 
-const kesifAdimlari = [
-  { baslik: 'Formu gönderin', metin: 'Bilgileriniz WhatsApp mesajı olarak bize ulaşır.' },
-  { baslik: 'Sizi arayalım', metin: 'Keşif için size uygun günü birlikte belirleriz.' },
-  { baslik: 'Yerinde keşif ve teklif', metin: 'Ölçü alır, isteğinizi dinler, teklifimizi hazırlarız.' },
-];
 ---
 
-<BaseLayout title={firma.ad} barHeroIcinde>
+<BaseLayout title={firma.ad} barHeroIcinde kesifBolumu>
   <!-- ================= HERO ================= -->
   <!-- Üst bar sayfa akışında yer kaplamaz ve hero'nun içinde durur: üst boşluk = bar alanı (70 / 86) + 23 / 51. -->
   <section class="bg-antrasit pt-[93px] text-white lg:pt-[137px]">
@@ -136,7 +131,7 @@ const kesifAdimlari = [
                 <Foto
                   no={k.kapak}
                   sizes={k.buyuk ? BOYUT.buyuk : BOYUT.kucuk}
-                  konum={k.konum}
+                  konum={k.kapakKonum}
                   class="transition-[scale] duration-600 group-hover:scale-103 motion-reduce:transition-none"
                 />
               </div>
@@ -159,43 +154,18 @@ const kesifAdimlari = [
   </section>
 
   <!-- ================= SÜREÇ ================= -->
-  <section class="bg-antrasit py-bolum text-white" aria-labelledby="surec-baslik">
-    <div class="kap">
-      <BolumBaslik
-        id="surec-baslik"
-        koyu
-        baslik="Atölyeden arsanıza"
-        giris="İlk üç kare aynı yapı, aynı atölyede çekildi. Her şey ölçüye göre burada hazırlanır."
-      />
-      <!-- Mobilde yatay kaydırma (kart genişliği %78), masaüstünde 4 eşit sütun. -->
-      <ol
-        class="-mx-pad grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto scroll-px-pad px-pad [scrollbar-width:none] lg:mx-0 lg:grid-flow-row lg:grid-cols-4 lg:gap-olu lg:overflow-visible lg:px-0"
-      >
-        {
-          adimlar.map((a, i) => (
-            <li class="snap-start overflow-hidden rounded-kart border border-cizgi-k bg-antrasit-2 shadow-golge-k">
-              <div class="aspect-4/3 overflow-hidden bg-antrasit-2">
-                <Foto no={a.no} sizes={BOYUT.adim} konum={a.konum} />
-              </div>
-              <div class="px-5.5 pt-5 pb-6">
-                <div class="flex items-center gap-3 text-14 font-semibold text-led after:h-px after:flex-1 after:bg-cizgi-k">
-                  {sira(i)}
-                </div>
-                <h3 class="mt-3">{a.baslik}</h3>
-                <p class="mt-1.5 text-16 text-sis">{a.metin}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+  <SurecSeridi
+    id="surec-baslik"
+    baslik="Atölyeden arsanıza"
+    giris="İlk üç kare aynı yapı, aynı atölyede çekildi. Her şey ölçüye göre burada hazırlanır."
+    adimlar={adimlar}
+  />
 
   <!-- ================= EKİP ================= -->
   <section class="py-bolum" id="ekip" aria-labelledby="ekip-baslik">
     <div class="kap">
       <div class="grid grid-cols-12 gap-x-olu gap-y-10 lg:items-center">
-        <div class="col-span-full aspect-4/5 overflow-hidden rounded-kart bg-tas shadow-golge lg:col-span-5">
+        <div class="col-span-full aspect-4/5 overflow-hidden rounded-kart bg-tas shadow-golge md:aspect-16/10 lg:col-span-5 lg:aspect-4/5">
           <Foto no={8} sizes={BOYUT.ekip} konum="40% 50%" />
         </div>
         <div class="col-span-full lg:col-span-6 lg:col-start-7">
@@ -205,18 +175,7 @@ const kesifAdimlari = [
             devretmiyoruz: keşiften teslime aynı ustalarla çalışırsınız.{' '}
             <span class="yer-tutucu">[DOĞRULANACAK]</span>
           </p>
-          <div class="mt-9 grid border-t border-cizgi lg:grid-cols-2 lg:gap-x-olu">
-            {
-              ozellikler.map((o) => (
-                <div class="border-b border-cizgi py-5">
-                  <b class="block text-18 font-semibold">{o.baslik}</b>
-                  <span class="mt-1 block text-16 text-metin-2">
-                    {o.yerTutucu ? <span class="yer-tutucu">{o.metin}</span> : o.metin}
-                  </span>
-                </div>
-              ))
-            }
-          </div>
+          <OzellikListesi ogeler={ozellikler} />
         </div>
       </div>
     </div>
@@ -249,37 +208,5 @@ const kesifAdimlari = [
   </section>
 
   <!-- ================= KEŞİF TALEBİ ================= -->
-  <section class="bg-antrasit py-bolum text-white" id="kesif" aria-labelledby="kesif-baslik">
-    <div class="kap">
-      <div class="grid grid-cols-12 items-start gap-x-olu gap-y-10">
-        <div class="col-span-full lg:col-span-5">
-          <BolumBaslik
-            id="kesif-baslik"
-            koyu
-            class="mb-8"
-            baslik="Arsanızı görelim."
-            giris="Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz. Formu doldurun, gerisini biz ayarlayalım."
-          />
-          <ol class="border-t border-cizgi-k">
-            {
-              kesifAdimlari.map((a, i) => (
-                <li class="grid grid-cols-[48px_1fr] border-b border-cizgi-k py-4.5">
-                  <b class="pt-[3px] text-14 font-semibold text-led">{sira(i)}</b>
-                  <div>
-                    <strong class="block text-18 font-semibold">{a.baslik}</strong>
-                    <span class="mt-0.5 block text-16 text-sis">{a.metin}</span>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-          <p class="mt-6 text-16 text-sis">
-            Hemen konuşmak isterseniz:{' '}
-            <a href={telefonLinki()} class="border-b border-led font-semibold text-white">{goster(firma.telefon.goruntu, 'Telefon')}</a>
-          </p>
-        </div>
-        <KesifFormu class="col-span-full lg:col-span-6 lg:col-start-7" />
-      </div>
-    </div>
-  </section>
+  <KesifBolumu />
 </BaseLayout>

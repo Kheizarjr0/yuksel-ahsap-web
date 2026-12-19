@@ -1,0 +1,25 @@
+---
+// İnce çizgili özellik listesi (ana sayfa ekip bölümü): başlık + tek cümle; masaüstünde 2 sütun (2x2).
+// yerTutucu: metin [YER TUTUCU] etiketi olarak (metnin içinde küçük etiket) gösterilir.
+interface Oge {
+  baslik: string;
+  metin: string;
+  yerTutucu?: boolean;
+}
+interface Props {
+  ogeler: Oge[];
+  class?: string;
+}
+const { ogeler, class: sinif = 'mt-9' } = Astro.props;
+---
+
+<div class:list={['grid border-t border-cizgi lg:grid-cols-2 lg:gap-x-olu', sinif]}>
+  {
+    ogeler.map((o) => (
+      <div class="border-b border-cizgi py-5">
+        <b class="block text-18 font-semibold">{o.baslik}</b>
+        <span class="mt-1 block text-16 text-metin-2">{o.yerTutucu ? <span class="yer-tutucu">{o.metin}</span> : o.metin}</span>
+      </div>
+    ))
+  }
+</div>

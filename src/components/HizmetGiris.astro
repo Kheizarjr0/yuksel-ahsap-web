@@ -1,0 +1,77 @@
+---
+// Hizmet sayfası girişi (TASARIM.md "Hizmet sayfası girişi"): ana sayfa hero'sunun ızgarası, ev silueti YOK.
+// Koyu bölüm, üst bar içinde durur (BaseLayout barHeroIcinde). Solda (sütun 1-5) sayfa yolu + h1 + giriş + iki buton
+// (masaüstü; mobilde butonlar alttaki sabit çubukta). Sağda (sütun 6-12) 12 px köşeli, gölgesiz fotoğraf:
+// mobil 4:5, tablet (768-1023) 16:10, masaüstü 7:5. Mobilde fotoğraf üstte.
+// Sayfa yolu: "Hizmetler / <hizmet>", 14 px, ikincil renk; schema.org BreadcrumbList (microdata) ile işaretli.
+import Foto from './Foto.astro';
+import { whatsappLinki } from '../lib/iletisim';
+
+interface Props {
+  /** Sayfa yolundaki ad, ör. "Bungalov ev". */
+  ad: string;
+  baslik: string;
+  giris: string;
+  /** Mobil fotoğraf (4:5) ve ≥768 px fotoğraf (16:10 / 7:5) numaraları. */
+  foto: { mobil: number; genis: number };
+  alt: string;
+  /** Fotoğrafın kadrajı için object-position sınıfları, ör. "object-[50%_40%] md:object-[50%_60%]". */
+  kadraj?: string;
+  /** "WhatsApp'tan yazın" butonundaki hazır mesaj. */
+  whatsappMesaji?: string;
+}
+const { ad, baslik, giris, foto, alt, kadraj, whatsappMesaji } = Astro.props;
+---
+
+<!-- Üst bar sayfa akışında yer kaplamaz ve bu bölümün içinde durur: üst boşluk = bar alanı (70 / 86) + 23 / 51. -->
+<section class="bg-antrasit pt-[93px] pb-bolum text-white lg:pt-[137px]">
+  <div class="kap">
+    <div class="grid grid-cols-12 items-end gap-x-olu gap-y-9">
+      <div class="order-2 col-span-full lg:order-1 lg:col-span-5 lg:pb-2">
+        <nav aria-label="Sayfa yolu" class="mb-2 text-14 text-sis">
+          <ol class="flex flex-wrap items-center" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+              <a href="/hizmetler/" itemprop="item" class="inline-flex min-h-11 items-center hover:text-white">
+                <span itemprop="name">Hizmetler</span>
+              </a>
+              <meta itemprop="position" content="1" />
+            </li>
+            <li
+              class="before:mx-2 before:content-['/']"
+              itemprop="itemListElement"
+              itemscope
+              itemtype="https://schema.org/ListItem"
+            >
+              <span itemprop="name" aria-current="page">{ad}</span>
+              <meta itemprop="position" content="2" />
+            </li>
+          </ol>
+        </nav>
+        <h1>{baslik}</h1>
+        <p class="mt-5 max-w-[30ch] text-giris text-sis">{giris}</p>
+        <!-- Mobilde bu iki buton alttaki sabit çubukta. Bu sayfada keşif bölümü var: #kesif. -->
+        <div class="mt-9 hidden flex-wrap gap-3.5 lg:flex">
+          <a href="#kesif" class="btn btn-led">Ücretsiz keşif isteyin</a>
+          <a href={whatsappLinki(whatsappMesaji)} class="btn btn-cizgi">WhatsApp'tan yazın</a>
+        </div>
+      </div>
+      <!-- Hero görseline gölge verilmez (TASARIM.md). -->
+      <div
+        class="order-1 col-span-full aspect-4/5 overflow-hidden rounded-kart bg-antrasit-2 md:aspect-16/10 lg:order-2 lg:col-span-7 lg:col-start-6 lg:aspect-7/5"
+      >
+        <Foto
+          no={foto.mobil}
+          sizes="calc(100vw - 40px)"
+          masaustu={{
+            no: foto.genis,
+            medya: '(min-width: 768px)',
+            sizes: '(min-width: 1320px) 710px, (min-width: 1024px) calc(58.33vw - 60px), calc(100vw - 40px)',
+          }}
+          class={kadraj}
+          alt={alt}
+          oncelikli
+        />
+      </div>
+    </div>
+  </div>
+</section>

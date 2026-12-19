@@ -4,6 +4,7 @@
 // Kullanım:
 //   npm run ekran                 → ana sayfa
 //   npm run ekran -- / /iletisim/ → verilen sayfalar
+//   npm run ekran -- --genislik=390,768,1440 /hizmetler/bungalov-ev/ → 768 px de
 //
 // Çıktı: ekran/<sayfa>-<genişlik>-ilk.png (ilk ekran) ve -tam.png (tüm sayfa).
 // Bilgisayardaki Chrome kullanılır (ayrı tarayıcı indirilmez).
@@ -15,10 +16,15 @@ const ADRES = process.env.ADRES ?? 'http://localhost:4321';
 const sayfalar = process.argv.slice(2).filter((a) => a.startsWith('/'));
 if (!sayfalar.length) sayfalar.push('/');
 
-const ekranlar = [
+const tumEkranlar = [
   { ad: '390', width: 390, height: 844, mobil: true },
+  { ad: '768', width: 768, height: 1024, mobil: true },
   { ad: '1440', width: 1440, height: 900, mobil: false },
 ];
+// Varsayılan 390 ve 1440; başka genişlik için: npm run ekran -- --genislik=390,768,1440 /sayfa/
+const genislikArg = process.argv.find((a) => a.startsWith('--genislik='));
+const istenen = genislikArg ? genislikArg.split('=')[1].split(',') : ['390', '1440'];
+const ekranlar = tumEkranlar.filter((e) => istenen.includes(e.ad));
 
 await fs.mkdir('ekran', { recursive: true });
 const tarayici = await chromium.launch({ channel: 'chrome', headless: true });

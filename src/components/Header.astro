@@ -11,6 +11,11 @@
 import Logo from './Logo.astro';
 import Ikon from './Ikon.astro';
 
+interface Props {
+  /** Sayfada keşif bölümü var mı (BaseLayout'tan)? */
+  kesifSayfada?: boolean;
+}
+const { kesifSayfada = false } = Astro.props;
 const yol = Astro.url.pathname;
 const sayfalar = [
   { href: '/hizmetler/', ad: 'Hizmetler' },
@@ -19,8 +24,8 @@ const sayfalar = [
   { href: '/iletisim/', ad: 'İletişim' },
 ];
 const aktif = (href: string) => (yol.startsWith(href) ? 'page' : undefined);
-// "Ücretsiz keşif": ana sayfada aynı sayfadaki forma, diğer sayfalarda İletişim'deki forma.
-const kesif = yol === '/' ? '#kesif' : '/iletisim/#kesif';
+// "Ücretsiz keşif": sayfada keşif bölümü varsa aynı sayfadaki forma, yoksa İletişim'deki forma.
+const kesif = kesifSayfada ? '#kesif' : '/iletisim/#kesif';
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-0 z-20 text-white">

@@ -31,6 +31,9 @@ Ev silueti SADECE hero'da kullanılır, başka hiçbir yerde tekrar edilmez (Mah
 Bölüm sırası ve zeminleri: bar (antrasit) → hero (antrasit) → hizmetler (kireç) → süreç (antrasit) →
 ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). Açık-koyu sırası korunmalı.
 
+Hizmet sayfası bölüm sırası ve zeminleri: giriş (antrasit) → neler dahil (kireç) → süreç (antrasit) →
+malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit) → footer. Örnek: /hizmetler/bungalov-ev/.
+
 ## Tipografi
 - Tek aile: Familjen Grotesk (zaten kurulu). Başlıklar 600, metin 400.
 - h1: clamp(44px, 7.2vw, 80px), satır 1.04. h2: clamp(34px, 4.4vw, 52px). h3: 22px (büyük kartta 26px).
@@ -57,8 +60,9 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
 
 ## Fotoğraflar
 - Köşe yarıçapı: kart, form ve tek başına duran fotoğraf 12 px; kart içindeki fotoğraf 0 (kartın köşesini kullanır).
-- Kullanılan oranlar sadece: 4:3 (küçük hizmet kartı ve süreç), 16:10 (büyük hizmet kartı, tablette hero),
-  3:2 (mobil hizmet kartı), 4:5 (projeler, ekip, mobil hero), 7:5 (masaüstü hero).
+- Kullanılan oranlar sadece: 4:3 (küçük hizmet kartı, süreç, diğer hizmetler), 16:10 (büyük hizmet kartı, tablette
+  hero ve hizmet girişi), 3:2 (mobil hizmet kartı), 4:5 (projeler, ekip ve neler dahil (tablette 16:10), mobil hero ve hizmet girişi),
+  7:5 (masaüstü hero ve hizmet girişi).
   Ev silueti maskesi sadece hero'da.
 - Aynı satırdaki fotoğraflar aynı oranda ve aynı yükseklikte. `object-fit: cover`, gerekirse `object-position`.
 - Filtre ve iç çerçeve (outline) yok.
@@ -99,8 +103,24 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
   28 px iç boşlukla h3 + tek cümle + "İncele" linki. Link her zaman kartın altına hizalı (`margin-top:auto`).
   Masaüstü: üstte 2 büyük (6+6), altta 3 küçük (4+4+4). Mobil: alt alta, aralarında 24 px.
 - **Süreç:** koyu kartlar (yüzey #272d32, gölge), üstte 4:3 foto, altında numara 01-04 + başlık + cümle.
-  4 eşit kolon (masaüstü), mobilde yatay kaydırma (kart genişliği %78).
+  4 eşit kolon (masaüstü), mobilde yatay kaydırma (kart genişliği %78; tablette %46, iki kart görünür).
 - **Ekip:** solda 4:5 foto (sütun 1-5), sağda metin (sütun 7-12), dikey ortalı. 2x2 özellik listesi, ince çizgilerle.
+  Tablette (768-1023 px, tek sütun) foto 16:10 (ilk ekranı doldurmasın). Hizmet sayfalarındaki "Neler dahil" de aynı.
+- **Hizmet sayfası girişi (HizmetGiris.astro):** ana sayfa hero'sunun ızgarası, ev silueti ve saçak YOK.
+  Koyu bölüm, üst bar içinde durur (üst boşluk 137 / 93 px, alt boşluk bölüm boşluğu 128 / 72 px).
+  Solda (sütun 1-5) sayfa yolu + h1 + giriş + iki buton (masaüstü; mobilde butonlar alt çubukta).
+  Sağda (sütun 6-12) 12 px köşeli, gölgesiz fotoğraf: mobil 4:5, tablet 16:10, masaüstü 7:5 (mobilde ayrı,
+  dikey bir fotoğraf seçilebilir). Mobilde fotoğraf üstte, metin altta.
+  Sayfa yolu h1'in üstünde: "Hizmetler / <hizmet>", 14 px, ikincil renk (sis), "Hizmetler" linkli (dokunma
+  alanı 44 px), ayırıcı "/". schema.org BreadcrumbList ile işaretli (microdata; alan adı gerekmez).
+- **Malzeme kartları (MalzemeKartlari.astro):** kireç zemin, başlık bloğu, fotoğrafsız 4 kart. Kart stili hizmet
+  kartı gibi (beyaz, 12 px köşe, gölge; link olmadığı için hover yok): başlık (h3) + seçenekler + en altta
+  `[ÖRNEK - DOĞRULANACAK]` etiketi (`margin-top:auto`, aynı satırda aynı hizada). Masaüstünde 4 sütun, mobilde 2x2
+  (aralık 16 px). Altında garanti satırı ("Garanti:" + firma.json; gelmediyse yer tutucu etiketi).
+- **Diğer hizmetler (DigerHizmetler.astro):** taş zemin, başlık bloğu, bulunulan hizmet hariç 4 küçük kart
+  (hizmet kartı stili: foto 4:3 + başlık + "İncele", hover'da kalkış ve yakınlaşma). Masaüstünde 4 sütun,
+  mobilde yatay kaydırma (kart genişliği %78, tablette %46; süreç gibi). Bulunulan hizmeti adresten kendisi bulur.
+  Mobilde kart gölgesi kaydırma alanında kesilmesin diye bölümün alt boşluğunun 40 px'i şeridin içindedir.
 - **Projeler:** 3 sütun eşit ızgara, hepsi 4:5, gölgeli, altında küçük etiket. Mobilde 2 sütun.
   Altta ortalanmış "Tüm projeleri görün" ikincil butonu.
 - **Keşif talebi (id="kesif"):** koyu bölüm. Solda (sütun 1-5) başlık bloğu + "ne olacak" 3 adımı
@@ -109,17 +129,20 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
   (isteğe bağlı), amber "WhatsApp ile gönder" butonu. Mobilde form metnin altında, görünür.
   Form için sunucu yok: gönderince bilgiler hazır bir WhatsApp mesajına dönüştürülüp wa.me linki açılır
   (numara firma.json'dan). Bu yüzden KVKK/veritabanı gerekmez; ziyaretçi mesajı WhatsApp'ta görüp gönderir.
-  Bileşen tek olsun (KesifFormu.astro); İletişim sayfasında da aynısı kullanılır.
+  Bileşen tek olsun (KesifFormu.astro, bölüm KesifBolumu.astro); hizmet sayfalarında ve İletişim sayfasında da
+  aynısı kullanılır. Hizmet sayfasında formda o hizmet baştan seçili gelir.
 - **Mobil alt çubuk:** WhatsApp (amber) + Arayın, ekranın altında sabit.
 - **Alt bilgi:** #171b1e zemin. Masaüstünde marka (sütun 1-5) + Hizmetler (2) + Sayfalar (2) + İletişim (3) = 12;
   mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı.
+  Linklerin dokunma alanı 44 px (24 px satır + üstte/altta 10 px); başlık altı ve sütun sonu boşlukları değişmedi.
 - **Yer tutucu etiketi:** `[YER TUTUCU: ...]` ve `[DOĞRULANACAK]` metnin içinde küçük satır içi etiket
   (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk, 3 px köşe). Tam genişlik şerit değil.
 
 ## "Ücretsiz keşif" butonlarının gittiği yer
-- Ana sayfada: aynı sayfadaki `#kesif` bölümüne kaydırır.
-- Diğer bütün sayfalarda: `/iletisim/#kesif`.
-- "WhatsApp'tan yazın" butonları formsuz, doğrudan hazır mesajlı wa.me linkidir; "Arayın" ise tel: linki.
+- Sayfada keşif bölümü (`id="kesif"`) varsa: aynı sayfadaki `#kesif` bölümüne kaydırır (ana sayfa, hizmet sayfaları).
+- Yoksa: `/iletisim/#kesif`. (Kodda: BaseLayout'a `kesifBolumu` verilir, üst bar buna göre seçer.)
+- "WhatsApp'tan yazın" butonları formsuz, doğrudan hazır mesajlı wa.me linkidir (hizmet sayfası girişinde mesaj
+  o hizmete göre); "Arayın" ise tel: linki.
 
 ## Hareket
 - Sadece hero'daki saçak çizgisi açılışta bir kez çizilir (1.3 s). Kart fotoğrafına hover'da %3 yakınlaşma.

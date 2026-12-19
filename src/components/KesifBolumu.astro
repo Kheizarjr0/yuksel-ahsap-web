@@ -1,0 +1,56 @@
+---
+// Keşif talebi bölümü (TASARIM.md "Keşif talebi", id="kesif"): koyu bölüm. Solda başlık bloğu + "ne olacak"
+// 3 adımı + telefon; sağda beyaz form kartı. Sayfada bu bölüm varsa "Ücretsiz keşif" butonları #kesif'e gider
+// (BaseLayout'ta kesifBolumu).
+import BolumBaslik from './BolumBaslik.astro';
+import KesifFormu from './KesifFormu.astro';
+import firma from '../data/firma.json';
+import { goster, telefonLinki } from '../lib/iletisim';
+
+interface Props {
+  /** Formda baştan seçili gelecek hizmetin slug'ı (ör. hizmet sayfasında "bungalov-ev"). */
+  secili?: string;
+}
+const { secili } = Astro.props;
+
+const sira = (i: number) => String(i + 1).padStart(2, '0');
+const adimlar = [
+  { baslik: 'Formu gönderin', metin: 'Bilgileriniz WhatsApp mesajı olarak bize ulaşır.' },
+  { baslik: 'Sizi arayalım', metin: 'Keşif için size uygun günü birlikte belirleriz.' },
+  { baslik: 'Yerinde keşif ve teklif', metin: 'Ölçü alır, isteğinizi dinler, teklifimizi hazırlarız.' },
+];
+---
+
+<section class="bg-antrasit py-bolum text-white" id="kesif" aria-labelledby="kesif-baslik">
+  <div class="kap">
+    <div class="grid grid-cols-12 items-start gap-x-olu gap-y-10">
+      <div class="col-span-full lg:col-span-5">
+        <BolumBaslik
+          id="kesif-baslik"
+          koyu
+          class="mb-8"
+          baslik="Arsanızı görelim."
+          giris="Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz. Formu doldurun, gerisini biz ayarlayalım."
+        />
+        <ol class="border-t border-cizgi-k">
+          {
+            adimlar.map((a, i) => (
+              <li class="grid grid-cols-[48px_1fr] border-b border-cizgi-k py-4.5">
+                <b class="pt-[3px] text-14 font-semibold text-led">{sira(i)}</b>
+                <div>
+                  <strong class="block text-18 font-semibold">{a.baslik}</strong>
+                  <span class="mt-0.5 block text-16 text-sis">{a.metin}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-6 text-16 text-sis">
+          Hemen konuşmak isterseniz:{' '}
+          <a href={telefonLinki()} class="border-b border-led font-semibold text-white">{goster(firma.telefon.goruntu, 'Telefon')}</a>
+        </p>
+      </div>
+      <KesifFormu class="col-span-full lg:col-span-6 lg:col-start-7" secili={secili} />
+    </div>
+  </div>
+</section>

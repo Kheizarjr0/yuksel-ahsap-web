@@ -3,8 +3,13 @@
     "slug": "bungalov-ev",
     "ad": "Bungalov ev",
     "ozet": "A-çerçeve ve klasik bungalov. Yazlık, bahçe ya da kiraya verilecek.",
-    "kapsam": ["A-çerçeve (üçgen) ve klasik bungalov", "Arsaya göre ölçü ve çizim", "Atölyede üretim, arsada montaj"],
-    "kapak": 16
+    "kapsam": [
+      "A-çerçeve (üçgen) ve klasik bungalov",
+      "Arsaya göre ölçü ve çizim",
+      "Atölyede üretim, arsada montaj"
+    ],
+    "kapak": 16,
+    "kapakKonum": "50% 70%"
   },
   {
     "slug": "anahtar-teslim",
@@ -18,27 +23,41 @@
       "İç mekân işçiliği",
       "Havuz ve peyzaj düzenlemesi [DOĞRULANACAK]"
     ],
-    "kapak": 3
+    "kapak": 3,
+    "kapakKonum": "50% 35%"
   },
   {
     "slug": "cati",
     "ad": "Çatı",
     "ozet": "Çatı iskeleti ve kaplaması. Metal ya da kiremit.",
-    "kapsam": ["Çatı iskeleti", "Çatı kaplaması", "Metal veya kiremit çatı"],
-    "kapak": 23
+    "kapsam": [
+      "Çatı iskeleti",
+      "Çatı kaplaması",
+      "Metal veya kiremit çatı"
+    ],
+    "kapak": 23,
+    "kapakKonum": "50% 40%"
   },
   {
     "slug": "cati-ve-teras-kapatma",
     "ad": "Çatı ve teras kapatma",
     "ozet": "Terasın üstüne pergola ya da kapalı çatı.",
-    "kapsam": ["Pergola", "Teras üstü kapatma"],
-    "kapak": 1
+    "kapsam": [
+      "Pergola",
+      "Teras üstü kapatma"
+    ],
+    "kapak": 1,
+    "kapakKonum": "50% 30%"
   },
   {
     "slug": "teras-kaplama",
     "ad": "Teras kaplama",
     "ozet": "Ahşap deck ve korkuluk, evin ya da bungalovun çevresine.",
-    "kapsam": ["Ahşap deck", "Korkuluk"],
-    "kapak": 15
+    "kapsam": [
+      "Ahşap deck",
+      "Korkuluk"
+    ],
+    "kapak": 15,
+    "kapakKonum": "50% 60%"
   }
 ]

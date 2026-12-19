@@ -1,14 +1,16 @@
 ---
 // Ücretsiz keşif talebi formu. Sunucu yok: gönderince bilgiler hazır bir WhatsApp mesajına dönüştürülür ve
 // wa.me linki açılır (numara firma.json'dan). Ziyaretçi mesajı WhatsApp'ta görüp kendisi gönderir.
-// Tek bileşen: ana sayfada ve İletişim sayfasında aynısı kullanılır.
+// Tek bileşen: ana sayfada, hizmet sayfalarında (KesifBolumu ile) ve İletişim sayfasında aynısı kullanılır.
 import hizmetler from '../data/hizmetler.json';
 import { whatsappNumarasi } from '../lib/iletisim';
 
 interface Props {
   class?: string;
+  /** Baştan seçili gelecek hizmetin slug'ı (hizmet sayfalarında). */
+  secili?: string;
 }
-const { class: sinif } = Astro.props;
+const { class: sinif, secili } = Astro.props;
 
 const etiket = 'grid gap-1.5 text-14 font-semibold';
 // Alanların ortak görünümü; en az yükseklik ayrı (giriş ve seçim 48 px, not alanı 88 px).
@@ -34,7 +36,7 @@ const alan =
     <span>Ne yaptırmak istiyorsunuz?</span>
     <select name="is" required class:list={[alan, 'min-h-12']}>
       <option value="">Seçin</option>
-      {hizmetler.map((h) => <option>{h.secenek ?? h.ad}</option>)}
+      {hizmetler.map((h) => <option selected={h.slug === secili}>{h.secenek ?? h.ad}</option>)}
       <option>Henüz emin değilim</option>
     </select>
   </label>

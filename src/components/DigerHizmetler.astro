@@ -1,0 +1,60 @@
+---
+// "Diğer hizmetler" (TASARIM.md): taş zemin, başlık bloğu, bulunulan hizmet hariç 4 küçük kart
+// (foto 4:3 + başlık + "İncele"). Kart stili ana sayfadaki hizmet kartıyla aynı (beyaz, 12 px köşe, gölge, hover).
+// Masaüstünde 4 sütun, mobilde yatay kaydırma (kart genişliği %78, tablette %46, süreç şeridi gibi).
+// Bulunulan hizmet adresten (/hizmetler/<slug>/) otomatik bulunur ve listeden çıkarılır.
+import BolumBaslik from './BolumBaslik.astro';
+import Foto from './Foto.astro';
+import Ikon from './Ikon.astro';
+import hizmetler from '../data/hizmetler.json';
+
+interface Props {
+  giris?: string;
+}
+const { giris = 'Hepsi aynı firmada: keşif, çizim, üretim ve montaj.' } = Astro.props;
+
+const mevcut = Astro.url.pathname.match(/^\/hizmetler\/([^/]+)\/?$/)?.[1];
+const digerleri = hizmetler.filter((h) => h.slug !== mevcut);
+// Kartın ekrandaki genişliği (srcset seçimi için).
+const BOYUT = '(min-width: 1320px) 286px, (min-width: 1024px) calc(25vw - 44px), (min-width: 768px) calc(46vw - 18px), calc(78vw - 31px)';
+---
+
+<!-- Mobilde kartların gölgesi kaydırma alanında kesilmesin diye alt boşluğun 40 px'i şeridin içinde. -->
+<section class="bg-tas pt-bolum pb-8 lg:pb-bolum" aria-labelledby="diger-hizmetler-baslik">
+  <div class="kap">
+    <BolumBaslik id="diger-hizmetler-baslik" baslik="Diğer hizmetler" giris={giris} />
+    <ul
+      class="-mx-pad grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col md:auto-cols-[46%] gap-4 overflow-x-auto scroll-px-pad px-pad pt-1 pb-10 [scrollbar-width:none] lg:mx-0 lg:grid-flow-row lg:grid-cols-4 lg:gap-olu lg:overflow-visible lg:p-0"
+    >
+      {
+        digerleri.map((h) => (
+          <li class="flex snap-start">
+            <a
+              href={`/hizmetler/${h.slug}/`}
+              class="group flex w-full flex-col overflow-hidden rounded-kart bg-white shadow-golge transition-[box-shadow,translate] duration-300 hover:-translate-y-[3px] hover:shadow-golge-u motion-reduce:transition-none"
+            >
+              <div class="aspect-4/3 overflow-hidden bg-tas">
+                <Foto
+                  no={h.kapak}
+                  sizes={BOYUT}
+                  konum={h.kapakKonum}
+                  class="transition-[scale] duration-600 group-hover:scale-103 motion-reduce:transition-none"
+                />
+              </div>
+              <div class="flex flex-1 flex-col px-5.5 pt-5 pb-6">
+                <h3>{h.ad}</h3>
+                <span class="group/ok mt-auto inline-flex items-center gap-2 pt-4.5 font-semibold">
+                  İncele
+                  <Ikon
+                    ad="ok"
+                    class="size-4 text-led transition-[translate] duration-200 group-hover/ok:translate-x-[3px] motion-reduce:transition-none"
+                  />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

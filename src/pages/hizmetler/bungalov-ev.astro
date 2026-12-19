@@ -1,9 +1,98 @@
 ---
+// Hizmet sayfası: Bungalov ev. Kurallar: TASARIM.md ("Hizmet sayfası girişi" ve hizmet sayfası bölüm sırası).
+// Bölüm sırası ve zeminleri: giriş (antrasit) → neler dahil (kireç) → süreç (antrasit) → malzemeler (kireç)
+// → diğer hizmetler (taş) → keşif (antrasit).
+// Fotoğraflar: giriş mobil 2 / geniş 16, neler dahil 4, süreç 21-22-20 + 5. Her biri bir ekranda bir kez.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HizmetGiris from '../../components/HizmetGiris.astro';
+import BolumBaslik from '../../components/BolumBaslik.astro';
+import OzellikListesi from '../../components/OzellikListesi.astro';
+import SurecSeridi from '../../components/SurecSeridi.astro';
+import MalzemeKartlari from '../../components/MalzemeKartlari.astro';
+import DigerHizmetler from '../../components/DigerHizmetler.astro';
+import KesifBolumu from '../../components/KesifBolumu.astro';
+import Foto from '../../components/Foto.astro';
+import firma from '../../data/firma.json';
+
+const baslik = `Bungalov Ev Yapımı | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
+const aciklama = `${firma.hizmetBolgesi}'nde arsanıza göre A-çerçeve ve klasik bungalov ev: yerinde ölçü, atölyede üretim, arsada montaj. Ücretsiz keşif.`;
+
+const dahil = [
+  { baslik: 'A-çerçeve veya klasik', metin: 'Üçgen A-çerçeve ağırlıklı; klasik bungalov da yapıyoruz.' },
+  { baslik: 'Arsanıza göre çizim', metin: 'Hazır model yok. Ölçüyü yerinde alır, projeyi arsanıza göre çizeriz.' },
+  { baslik: 'Atölyede üretim', metin: 'Parçalar atölyede ölçüye göre hazırlanır, arsada kurulur.' },
+  { baslik: 'Teslim süresi', metin: '[YER TUTUCU: ortalama süre]', yerTutucu: true },
+];
+
+// İlk üç kare aynı yapı, aynı atölyede (kaynak/fotograf-envanteri.md); sonuncusu teslim edilmiş bir bungalov.
+const adimlar = [
+  { no: 21, baslik: 'Karkas', metin: 'Ahşap iskelet atölyede, ölçüye göre kurulur.' },
+  { no: 22, baslik: 'Çatı', metin: 'Çatı makasları ve kaplama altı tamamlanır.' },
+  { no: 20, baslik: 'Kaplama', metin: 'Dış kaplama, doğrama boşlukları ve çatı örtüsü.' },
+  { no: 5, baslik: 'Arsada kurulum ve teslim', metin: 'Arsanızda kurulur, son işçilik yapılır, teslim edilir.', konum: '50% 55%' },
+];
+
+// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+const malzemeler = [
+  { baslik: 'Taşıyıcı iskelet', secenekler: 'Emprenyeli çam ya da sarıçam.', ornek: true },
+  { baslik: 'Dış kaplama', secenekler: 'Lambri ya da thermowood.', ornek: true },
+  { baslik: 'Çatı örtüsü', secenekler: 'Shingle, kenet ya da trapez metal, sandviç panel.', ornek: true },
+  { baslik: 'Teras', secenekler: 'Ahşap ya da kompozit deck.', ornek: true },
+];
+
+const BOYUT_DAHIL = '(min-width: 1320px) 498px, (min-width: 1024px) calc(41.67vw - 52px), calc(100vw - 40px)';
 ---
 
-<BaseLayout title="Bungalov Ev">
-  <h1>Bungalov Ev</h1>
-  <p>Hizmet sayfası iskeleti. İçerik Faz 4'te eklenecek.</p>
-  <!-- A-çerçeve bungalovlar ağırlıkta. Görseller: src/assets/projeler/bungalov -->
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ ================= -->
+  <HizmetGiris
+    ad="Bungalov ev"
+    baslik="Arsanıza göre bungalov ev."
+    giris="A-çerçeve ya da klasik bungalov. Yazlık, bahçe evi ya da kiraya vermek için; ölçüyü yerinde alır, atölyede üretir, arsanızda kurarız."
+    foto={{ mobil: 2, genis: 16 }}
+    alt="A-çerçeve ahşap bungalovlar"
+    kadraj="object-[50%_60%]"
+    whatsappMesaji="Merhaba, bungalov ev için bilgi almak istiyorum."
+  />
+
+  <!-- ================= NELER DAHİL ================= -->
+  <section class="py-bolum" id="dahil" aria-labelledby="dahil-baslik">
+    <div class="kap">
+      <div class="grid grid-cols-12 gap-x-olu gap-y-10 lg:items-center">
+        <div class="col-span-full aspect-4/5 overflow-hidden rounded-kart bg-tas shadow-golge md:aspect-16/10 lg:col-span-5 lg:aspect-4/5">
+          <Foto no={4} sizes={BOYUT_DAHIL} />
+        </div>
+        <div class="col-span-full lg:col-span-6 lg:col-start-7">
+          <BolumBaslik
+            id="dahil-baslik"
+            class=""
+            baslik="Çizimden montaja tek elden."
+            giris="Yazlık arsanız, bahçeniz ya da kiraya vermek istediğiniz bir tesis için. Her bungalov ölçüye göre çizilir."
+          />
+          <OzellikListesi ogeler={dahil} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SÜREÇ ================= -->
+  <SurecSeridi
+    id="surec-baslik"
+    baslik="Atölyeden arsanıza"
+    giris="İlk üç kare aynı yapı, aynı atölyede çekildi; sonuncusu teslim ettiğimiz bir bungalov."
+    adimlar={adimlar}
+  />
+
+  <!-- ================= MALZEMELER ================= -->
+  <MalzemeKartlari
+    baslik="Malzemeyi birlikte seçeriz."
+    giris="Arsanıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    malzemeler={malzemeler}
+  />
+
+  <!-- ================= DİĞER HİZMETLER ================= -->
+  <DigerHizmetler />
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu secili="bungalov-ev" />
 </BaseLayout>

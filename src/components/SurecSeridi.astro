@@ -1,0 +1,53 @@
+---
+// Süreç şeridi (TASARIM.md "Süreç"): koyu bölüm, başlık bloğu, 4 koyu kart (4:3 foto + numara + başlık + cümle).
+// Masaüstünde 4 eşit sütun, mobilde yatay kaydırma (kart genişliği %78, tablette %46).
+// Ana sayfada ve hizmet sayfalarında kullanılır.
+import BolumBaslik from './BolumBaslik.astro';
+import Foto from './Foto.astro';
+
+interface Adim {
+  no: number;
+  baslik: string;
+  metin: string;
+  /** CSS object-position, ör. "50% 35%" */
+  konum?: string;
+}
+interface Props {
+  id: string;
+  baslik: string;
+  giris: string;
+  adimlar: Adim[];
+}
+const { id, baslik, giris, adimlar } = Astro.props;
+
+const sira = (i: number) => String(i + 1).padStart(2, '0');
+// Kartın ekrandaki genişliği (srcset seçimi için).
+const BOYUT = '(min-width: 1320px) 286px, (min-width: 1024px) calc(25vw - 44px), (min-width: 768px) calc(46vw - 18px), calc(78vw - 31px)';
+---
+
+<section class="bg-antrasit py-bolum text-white" aria-labelledby={id}>
+  <div class="kap">
+    <BolumBaslik id={id} koyu baslik={baslik} giris={giris} />
+    <!-- Mobilde yatay kaydırma (kart genişliği %78), masaüstünde 4 eşit sütun. -->
+    <ol
+      class="-mx-pad grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col md:auto-cols-[46%] gap-4 overflow-x-auto scroll-px-pad px-pad [scrollbar-width:none] lg:mx-0 lg:grid-flow-row lg:grid-cols-4 lg:gap-olu lg:overflow-visible lg:px-0"
+    >
+      {
+        adimlar.map((a, i) => (
+          <li class="snap-start overflow-hidden rounded-kart border border-cizgi-k bg-antrasit-2 shadow-golge-k">
+            <div class="aspect-4/3 overflow-hidden bg-antrasit-2">
+              <Foto no={a.no} sizes={BOYUT} konum={a.konum} />
+            </div>
+            <div class="px-5.5 pt-5 pb-6">
+              <div class="flex items-center gap-3 text-14 font-semibold text-led after:h-px after:flex-1 after:bg-cizgi-k">
+                {sira(i)}
+              </div>
+              <h3 class="mt-3">{a.baslik}</h3>
+              <p class="mt-1.5 text-16 text-sis">{a.metin}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -12,14 +12,20 @@ interface Props {
   /** Üst bar sayfa akışında yer kaplamaz. true: sayfanın ilk bölümü (koyu hero) barın arkasından başlar ve
    *  üst boşluğu kendisi bırakır. false (varsayılan): içerik bar alanı kadar (70 / 86 px) aşağıdan başlar. */
   barHeroIcinde?: boolean;
+  /** Sayfada keşif bölümü (id="kesif") var mı? Varsa "Ücretsiz keşif" butonları #kesif'e, yoksa /iletisim/#kesif'e gider. */
+  kesifBolumu?: boolean;
+  /** true: title olduğu gibi kullanılır (sonuna firma adı eklenmez). */
+  tamBaslik?: boolean;
 }
 
 const {
   title,
   barHeroIcinde = false,
+  kesifBolumu = false,
+  tamBaslik = false,
   description = `${firma.ad}: ${firma.hizmetBolgesi} genelinde bungalov, teras, çatı ve anahtar teslim ahşap yapılar. Ücretsiz keşif için arayın veya WhatsApp'tan yazın.`,
 } = Astro.props;
-const sayfaBasligi = title === firma.ad ? title : `${title} | ${firma.ad}`;
+const sayfaBasligi = tamBaslik || title === firma.ad ? title : `${title} | ${firma.ad}`;
 ---
 
 <!doctype html>
@@ -42,7 +48,7 @@ const sayfaBasligi = title === firma.ad ? title : `${title} | ${firma.ad}`;
     >
       İçeriğe geç
     </a>
-    <Header />
+    <Header kesifSayfada={kesifBolumu} />
     <main id="icerik" class:list={[!barHeroIcinde && 'pt-[70px] lg:pt-[86px]']}>
       <slot />
     </main>
