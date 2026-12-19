@@ -1,0 +1,22 @@
+---
+// Yazı logo: işaret + "Yüksel Ahşap" + altında "Bungalov, çatı ve teras". Koyu zemin için.
+// İşaret geçici (prototipteki çizim); Faz 3c'de kaynak/logo/isaret-ince-koyu-zemin.svg ile değişecek.
+import firma from '../data/firma.json';
+
+interface Props {
+  class?: string;
+}
+const { class: sinif } = Astro.props;
+---
+
+<a href="/" class:list={['flex items-center gap-3', sinif]} aria-label={`${firma.ad}, ana sayfa`}>
+  <svg class="size-[34px] shrink-0" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+    <path d="M17 3 L31 31 M17 3 L3 31" stroke="#e8a33d" stroke-width="2.4" stroke-linecap="round"></path>
+    <path d="M10.5 19 H23.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
+    <path d="M17 19 V31" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <b class="text-18 font-bold tracking-[-0.01em]">{firma.kisaAd}</b>
+    <span class="mt-1 text-12 tracking-[0.01em] text-sis">Bungalov, çatı ve teras</span>
+  </span>
+</a>

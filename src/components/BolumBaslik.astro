@@ -1,0 +1,19 @@
+---
+// Bölüm başlığı kalıbı (her bölümde aynı, sola hizalı, tek blok): 40×3 px amber çizgi, 22 px boşluk, h2,
+// 16 px boşluk, giriş paragrafı (en fazla 52 karakter satır). Blok en fazla 760 px.
+// İçerikle arası mobil 40 px, masaüstü 56 px; farklıysa `class` ile verilir (ör. teklif bölümünde mb-8).
+interface Props {
+  baslik: string;
+  giris: string;
+  id?: string;
+  /** Koyu zeminde giriş metni sis rengi olur. */
+  koyu?: boolean;
+  class?: string;
+}
+const { baslik, giris, id, koyu = false, class: sinif = 'mb-10 lg:mb-14' } = Astro.props;
+---
+
+<div class:list={['max-w-[760px] before:mb-5.5 before:block before:h-[3px] before:w-10 before:rounded-[2px] before:bg-led', sinif]}>
+  <h2 id={id}>{baslik}</h2>
+  <p class:list={['mt-4 max-w-[52ch] text-giris', koyu ? 'text-sis' : 'text-metin-2']}>{giris}</p>
+</div>

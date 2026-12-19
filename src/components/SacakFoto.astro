@@ -1,0 +1,72 @@
+---
+// İMZA ÖĞESİ (sadece hero'da, başka yerde tekrar edilmez): ev silueti maskeli fotoğraf ve amber saçak çizgisi.
+//   Mobil: 4 numara, kutu 4:5, saçak kutu yüksekliğinin %44'ünde.
+//   Masaüstü (≥1024 px): 11 numara, kutu 7:5, saçak %34'te.
+// Saçak çizgisinin viewBox'ı kutuyla aynı oranda (80×100 ve 140×100): eğimi clip-path ile birebir aynıdır,
+// uçları duvarların kutu genişliğinin %3'ü kadar dışına taşar (gerçek saçak gibi).
+// preserveAspectRatio="none" ve vector-effect kullanılmaz: Chrome'da kesik çizgi hatası yapıyor.
+// Gölge yok (TASARIM.md: hero görseline gölge verilmez).
+import Foto from './Foto.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: sinif } = Astro.props;
+---
+
+<div class:list={['relative aspect-4/5 lg:aspect-7/5', sinif]}>
+  <div class="sacak-maske absolute inset-0 overflow-hidden rounded-b-foto">
+    <Foto
+      no={4}
+      sizes="calc(100vw - 40px)"
+      masaustu={{ no: 11, sizes: '(min-width: 1320px) 710px, calc(58.33vw - 60px)' }}
+      alt="Akşam ışıklarıyla aydınlatılmış ahşap ev"
+      oncelikli
+    />
+  </div>
+  <svg class="absolute inset-0 size-full overflow-visible lg:hidden" viewBox="0 0 80 100" aria-hidden="true">
+    <path
+      class="sacak-cizgi stroke-led"
+      pathLength="1"
+      d="M40 0 L-2.4 46.64 M40 0 L82.4 46.64"
+      stroke-width="0.5"
+      fill="none"></path>
+  </svg>
+  <svg class="absolute inset-0 hidden size-full overflow-visible lg:block" viewBox="0 0 140 100" aria-hidden="true">
+    <path
+      class="sacak-cizgi stroke-led"
+      pathLength="1"
+      d="M70 0 L-4.2 36.04 M70 0 L144.2 36.04"
+      stroke-width="0.32"
+      fill="none"></path>
+  </svg>
+</div>
+
+<style>
+  .sacak-maske {
+    clip-path: polygon(50% 0, 100% 44%, 100% 100%, 0 100%, 0 44%);
+  }
+  @media (width >= 64rem) {
+    .sacak-maske {
+      clip-path: polygon(50% 0, 100% 34%, 100% 100%, 0 100%, 0 34%);
+    }
+  }
+
+  /* Açılışta bir kez, tepeden saçaklara doğru çizilir. */
+  .sacak-cizgi {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sacak-yan 1.3s cubic-bezier(0.25, 0.7, 0.2, 1) 0.3s forwards;
+  }
+  @keyframes sacak-yan {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sacak-cizgi {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

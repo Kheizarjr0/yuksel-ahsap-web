@@ -39,7 +39,6 @@ Bunlar firmadan gelecek bilgiyle değiştirilecek.
 - Görseller: kaynak/fotograflar → işlenmiş halleri src/assets altına; WebP, 400/800/1600 px, EXIF silinmiş.
 - İletişim bilgileri tek yerde: src/data/firma.json (şimdilik yer tutucu).
 - Yayın: Cloudflare Pages veya Netlify (ücretsiz). Alan adı sonra seçilecek.
-- Tasarım için .claude/skills/frontend-design skill'ini kullan.
 - Gemini CLI bu bilgisayarda kurulu (`agy` ile erişiliyor): fotoğraf değerlendirmesinde ikinci görüş için kullanılabilir.
 
 ## Fotoğraflar
@@ -50,29 +49,18 @@ Bunlar firmadan gelecek bilgiyle değiştirilecek.
   6'da zemin ve aydınlatma 9'daki gerçek hâlden farklı. 6'yı tek başına iç mekân görseli olarak kullan.
 - Fotoğraflarda işçiliği değiştiren düzenleme yapma. İzin verilenler: kırpma, düzleştirme, ışık, kontrast, renk dengesi, boyutlandırma.
 
-## Tasarım beklentisi (Mahir'in sözleriyle özet)
-"Estetik ve yaratıcı bir tasarım istiyorum. Fazla yaratıcılık estetikten ödün vermesin,
-estetik dursun diye de yaratıcılıktan yoksun olmasın." Sayfa sayısı az: her sayfa özenli olsun.
-
-Bunu şöyle uygula:
-- frontend-design skill'ini oku ve iki aşamalı süreci izle (önce token planı + ASCII wireframe, sonra kod).
-- **Cesaret tek yerde:** Sitenin akılda kalan tek bir imza öğesi olsun, geri kalanı sakin ve disiplinli.
-  Konuya dayanan aday fikirler (birini seç veya daha iyisini öner):
-  - A-çerçeve bungalovun üçgen silueti (hero'da fotoğraf maskesi veya bölüm geçişlerinde yapısal motif)
-  - Atölyeden teslime süreç şeridi (21 → 22 → 20 → bitmiş ev): kaydırdıkça yapının "inşa olması"
-  - Ahşap kaplamanın yatay derz ritmi (tipografi/ızgara ritmine yansıtılmış)
-- Renkleri fotoğraflardan türet: antrasit çatı, sıcak ahşap/vernik, akşam LED amberi, çimen yeşili, gece mavisi.
-- **Kaçın:** krem zemin + terakota vurgu (ahşap konusu bunu çağırır, ama jenerik), her bölüme aynı
-  fade-in animasyonu, birbirinin aynısı yuvarlak kartlar, büyük harfli küçük etiketler, 01/02/03 numaralar
-  (sadece gerçekten sıralı olan süreç bölümünde kullanılabilir).
-- Fotoğraflar kahraman: tasarım fotoğrafları boğmasın, çerçevelesin.
+## Tasarım
+**Tek kaynak: TASARIM.md.** Görsel referans: kaynak/prototip/ana-sayfa.html. Ana sayfa prototipe birebir uymalı.
+Mahir'in beklentisi: "Estetik ve yaratıcı olsun; yaratıcılık estetikten ödün vermesin."
+Bu projede bunun anlamı: düzen kusursuz (12 sütun, eşit oranlar, sabit boşluklar), karakter tek yerde
+(ev silueti + amber saçak). Kendi başına yeni süs, asimetri, taşan veya üst üste binen öğe ekleme.
+Önceki "Mavi saat" tasarımı reddedildi; Omurga, derz deseni, levha/vida, kaydırılmış ızgara kullanılmayacak.
 
 ## Mobil (zorunlu, masaüstü kadar önemli)
 - Önce 360-390 px genişlikte tasarla, sonra büyüt. Ziyaretçilerin çoğu Instagram'dan telefonla gelecek.
 - Mobilde ekranın altında sabit, başparmakla ulaşılan "WhatsApp" ve "Ara" butonları.
-- Mobil hero: 4.jpeg (dikey). Masaüstü hero: 16.jpeg veya 11.jpeg (yatay).
+- Mobil hero: 4.jpeg (dikey). Masaüstü hero: 11.jpeg.
 - Galeri mobilde kaydırılabilir; dokunma alanları en az 44 px; yatay taşma olmasın.
-- İmza öğesi mobilde de çalışmalı: masaüstüne özel bir efekt mobilde sadeleşebilir ama kaybolmamalı.
 - Her sayfayı 390 px ve 1440 px genişlikte ekran görüntüsü alarak kontrol et.
 - prefers-reduced-motion'a uy; klavye odağı görünür olsun.
 
@@ -88,3 +76,5 @@ Bunu şöyle uygula:
 - [x] Faz 2: Fotoğraf işleme (`npm run fotograf`, ayarlar scripts/fotograf-ayarlari.mjs). 23 fotoğraf → src/assets/projeler/<klasor>/<no>-<genislik>.webp.
   Notlar: 14'teki inşaat artığı tam temizlenemedi (sadece galeride küçük kullan); 7 zayıf (süreçte küçük);
   15 hafif bulanık (büyük basma). 1600'den dar orijinaller büyütülmedi (en büyük sürüm = orijinal genişlik).
+- [x] Faz 3b: Yön B prototipten ana sayfa ve kabuk (Header, Footer, MobilBar, BaseLayout, global.css).
+  Karşılaştırma: `npm run ekran` + `npm run karsilastir` → ekran/karsilastirma.jpg.

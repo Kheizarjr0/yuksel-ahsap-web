@@ -1,0 +1,12 @@
+---
+// Mobilde ekranın altında sabit, başparmakla ulaşılan iki buton. Masaüstünde gizli.
+// "WhatsApp'tan yazın" formsuz, doğrudan hazır mesajlı wa.me linki; "Arayın" tel: linki.
+import { telefonLinki, whatsappLinki } from '../lib/iletisim';
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-[1.4fr_1fr] gap-2.5 border-t border-cizgi-k bg-antrasit/96 px-pad pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] lg:hidden"
+>
+  <a href={whatsappLinki()} class="btn btn-led h-12 justify-center px-3">WhatsApp'tan yazın</a>
+  <a href={telefonLinki()} class="btn btn-cizgi h-12 justify-center px-3 text-white">Arayın</a>
+</div>

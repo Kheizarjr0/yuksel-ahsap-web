@@ -1,3 +1,170 @@
 @import "tailwindcss";
+@import "@fontsource-variable/familjen-grotesk";
 
-/* Tasarım token'ları (renk, yazı tipi, aralık) Faz 3'te buraya @theme ile eklenecek. */
+/*
+ * Yön B: "Antrasit ve kireç"
+ * Tek kaynak: TASARIM.md. Görsel referans: kaynak/prototip/ana-sayfa.html (ana sayfa buna birebir uyar).
+ * Düzen kusursuz, karakter tek yerde: hero'daki ev silueti ve amber saçak çizgisi (SacakFoto.astro).
+ */
+@theme {
+  /* Renkler: yalnızca bu palet. Tailwind'in hazır renkleri kapalı (palet dışı renk kullanılamasın). */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-antrasit: #1d2226; /* üst bar, hero, süreç, teklif; açık zeminde metin */
+  --color-antrasit-2: #272d32; /* koyu bölüm içinde yüzey (süreç kartları) */
+  --color-kirec: #f4f2ee; /* sayfa zemini */
+  --color-tas: #e9e5de; /* ikinci açık zemin (Projeler) */
+  --color-led: #e8a33d; /* tek vurgu: ana buton, saçak, bölüm çizgisi, ok, odak halkası */
+  --color-led-acik: #f2b558; /* ana buton hover */
+  --color-metin-2: #5b6167; /* açık zeminde ikincil metin */
+  --color-sis: #a9afb5; /* koyu zeminde ikincil metin */
+  --color-acik: #d9dde0; /* koyu zeminde menü ve alt bilgi metni */
+  --color-altbilgi: #171b1e; /* footer zemini */
+  --color-cizgi: rgb(29 34 38 / 0.12); /* açık zeminde ince çizgi */
+  --color-cizgi-k: rgb(255 255 255 / 0.12); /* koyu zeminde ince çizgi */
+  --color-alan: #f7f6f3; /* form alanı zemini */
+  --color-alan-kenar: #d8d4cc; /* form alanı kenarı */
+  --color-yer-tutucu: #fbe9c8; /* [YER TUTUCU] vurgusu */
+
+  --font-sans: "Familjen Grotesk Variable", system-ui, sans-serif;
+
+  /* Yazı boyutları (px). Satır yüksekliği verilmeyenler bulunduğu yerden (gövde: 1.6) devralır.
+     Başlıklar (h1, h2, h3) aşağıda, @layer base içinde. */
+  --text-*: initial;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-giris: 19px; /* giriş paragrafı */
+  --text-giris--line-height: 1.5;
+  --text-22: 22px;
+  --text-24: 24px;
+  --text-26: 26px;
+  --text-30: 30px;
+
+  /* Izgara ve boşluk (TASARIM.md "Izgara ve boşluk"). Masaüstü değerleri aşağıda, 1024 px'te. */
+  --spacing-pad: 20px; /* sayfa kenar boşluğu */
+  --spacing-olu: 24px; /* sütun arası (oluk) */
+  --spacing-bolum: 72px; /* bölüm iç boşluğu, üst ve alt */
+
+  /* Gölgeler: hero'dan sonraki bütün görseller gölge üstünde durur. */
+  --shadow-*: initial;
+  --shadow-golge: 0 1px 2px rgb(29 34 38 / 0.06), 0 12px 28px -12px rgb(29 34 38 / 0.24),
+    0 32px 64px -32px rgb(29 34 38 / 0.3);
+  --shadow-golge-u: 0 2px 4px rgb(29 34 38 / 0.08), 0 18px 36px -14px rgb(29 34 38 / 0.3),
+    0 40px 80px -36px rgb(29 34 38 / 0.36); /* kart hover */
+  --shadow-golge-k: 0 1px 2px rgb(0 0 0 / 0.35), 0 20px 44px -18px rgb(0 0 0 / 0.7); /* koyu zeminde */
+  --shadow-form: 0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.75); /* keşif formu */
+
+  /* Köşeler: kart, form ve tek başına duran fotoğraf 12 px; kart içindeki fotoğraf 0. */
+  --radius-*: initial;
+  --radius-foto: 6px; /* hero görselinin alt köşeleri */
+  --radius-kart: 12px;
+  --radius-alan: 8px; /* form alanları */
+
+  --default-transition-timing-function: ease;
+}
+
+/* Ortalanmış içerik kutusu: içerik 1240 px, kenarda --spacing-pad. (Yatay çentikli telefonlarda çentiğe girmez.) */
+@utility kap {
+  max-width: calc(1240px + 2 * var(--spacing-pad));
+  margin-inline: auto;
+  padding-left: max(var(--spacing-pad), env(safe-area-inset-left));
+  padding-right: max(var(--spacing-pad), env(safe-area-inset-right));
+}
+
+@layer base {
+  @media (width >= 64rem) {
+    :root {
+      --spacing-pad: 40px;
+      --spacing-olu: 32px;
+      --spacing-bolum: 128px;
+    }
+  }
+
+  html {
+    background-color: var(--color-kirec);
+    color: var(--color-antrasit);
+    /* Yapışkan üst barın (64 + 1 px kenar) altında kalmasın: #kesif gibi bağlantılar. */
+    scroll-padding-top: 65px;
+  }
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-top: 81px;
+    }
+  }
+
+  body {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(44px, 7.2vw, 80px);
+  }
+  h2 {
+    font-size: clamp(34px, 4.4vw, 52px);
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-led);
+    outline-offset: 3px;
+  }
+
+  /* Prototipte tarayıcının varsayılanı (Chrome); Tailwind'in sıfırlaması değiştirdiği için sabitlendi. */
+  ::placeholder {
+    color: #757575;
+  }
+}
+
+/* Butonlar (prototipteki .btn ailesi). Bileşen katmanında: boyut ve hizayı yardımcı sınıflar ezebilir,
+   ör. `btn btn-led h-12 px-3`. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn-led {
+    background-color: var(--color-led);
+    color: var(--color-antrasit);
+  }
+  .btn-led:hover {
+    background-color: var(--color-led-acik);
+  }
+  .btn-cizgi {
+    border: 1px solid currentColor;
+    opacity: 0.92;
+  }
+  .btn-koyu {
+    border: 1px solid var(--color-antrasit);
+    color: var(--color-antrasit);
+  }
+  .btn-koyu:hover {
+    background-color: var(--color-antrasit);
+    color: var(--color-white);
+  }
+}

@@ -8,14 +8,18 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "fotograf": "node scripts/fotograf-isle.mjs"
+    "fotograf": "node scripts/fotograf-isle.mjs",
+    "ekran": "node scripts/ekran-goruntusu.mjs",
+    "karsilastir": "node scripts/karsilastir.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.0",
     "sharp": "^0.35.6"
   }
 }

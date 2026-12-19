@@ -1,0 +1,79 @@
+---
+// Ücretsiz keşif talebi formu. Sunucu yok: gönderince bilgiler hazır bir WhatsApp mesajına dönüştürülür ve
+// wa.me linki açılır (numara firma.json'dan). Ziyaretçi mesajı WhatsApp'ta görüp kendisi gönderir.
+// Tek bileşen: ana sayfada ve İletişim sayfasında aynısı kullanılır.
+import hizmetler from '../data/hizmetler.json';
+import { whatsappNumarasi } from '../lib/iletisim';
+
+interface Props {
+  class?: string;
+}
+const { class: sinif } = Astro.props;
+
+const etiket = 'grid gap-1.5 text-14 font-semibold';
+// Alanların ortak görünümü; en az yükseklik ayrı (giriş ve seçim 48 px, not alanı 88 px).
+const alan =
+  'w-full rounded-alan border border-alan-kenar bg-alan px-3.5 py-3 text-16 font-normal text-antrasit focus:border-led focus:bg-white focus:shadow-[0_0_0_3px_rgb(232_163_61/0.25)] focus:outline-none';
+---
+
+<form
+  class:list={['grid gap-4 rounded-kart bg-white px-5 py-6 text-antrasit shadow-form lg:grid-cols-2 lg:gap-x-5 lg:px-9 lg:pt-9 lg:pb-8', sinif]}
+  data-kesif-formu
+  data-numara={whatsappNumarasi()}
+>
+  <h3 class="mb-1 text-24 lg:col-span-full">Ücretsiz keşif talebi</h3>
+  <label class={etiket}>
+    <span>Adınız</span>
+    <input name="ad" required autocomplete="name" class:list={[alan, 'min-h-12']} />
+  </label>
+  <label class={etiket}>
+    <span>Arsanın konumu</span>
+    <input name="konum" required placeholder="Ör. Sapanca, Sakarya" class:list={[alan, 'min-h-12']} />
+  </label>
+  <label class:list={[etiket, 'lg:col-span-full']}>
+    <span>Ne yaptırmak istiyorsunuz?</span>
+    <select name="is" required class:list={[alan, 'min-h-12']}>
+      <option value="">Seçin</option>
+      {hizmetler.map((h) => <option>{h.secenek ?? h.ad}</option>)}
+      <option>Henüz emin değilim</option>
+    </select>
+  </label>
+  <label class:list={[etiket, 'lg:col-span-full']}>
+    <span>Kısa not <span class="font-normal text-metin-2">(isteğe bağlı)</span></span>
+    <textarea name="not" rows="3" placeholder="Ölçü, zamanlama, aklınızdaki model..." class:list={[alan, 'min-h-22']}
+    ></textarea>
+  </label>
+  <button type="submit" class="btn btn-led mt-1 h-13.5 w-full justify-center text-17 leading-[normal] lg:col-span-full">
+    WhatsApp ile gönder
+  </button>
+  <p class="text-center text-13 text-metin-2 lg:col-span-full">
+    Mesaj WhatsApp'ta hazırlanır, göndermeden önce görürsünüz.
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-kesif-formu]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const deger = (ad: string) => String(f.get(ad) ?? '').trim();
+      const mesaj = [
+        'Merhaba, web sitenizden ücretsiz keşif istiyorum.',
+        `Ad: ${deger('ad')}`,
+        `Konum: ${deger('konum')}`,
+        `İş: ${deger('is')}`,
+        deger('not') && `Not: ${deger('not')}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const numara = form.dataset.numara;
+      if (!numara) {
+        // [YER TUTUCU] WhatsApp numarası firma.json'a girilince bu dal hiç çalışmaz.
+        alert(`WhatsApp numarası henüz girilmedi (src/data/firma.json). Gidecek mesaj:\n\n${mesaj}`);
+        return;
+      }
+      window.open(`https://wa.me/${numara}?text=${encodeURIComponent(mesaj)}`, '_blank', 'noopener');
+    });
+  });
+</script>

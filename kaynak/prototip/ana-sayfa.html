@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yüksel Ahşap & Bungalov | Prototip</title>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;
+  src:url(../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;
+  src:url(../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --antrasit:#1d2226;   /* metal çatı rengi: koyu bölümler ve metin */
+  --antrasit-2:#272d32; /* koyu bölüm içi yüzey */
+  --kirec:#f4f2ee;      /* sayfa zemini */
+  --tas:#e9e5de;        /* ikinci açık zemin */
+  --led:#e8a33d;        /* saçak LED'i: tek vurgu */
+  --metin-2:#5b6167;    /* açık zeminde ikincil metin */
+  --sis:#a9afb5;        /* koyu zeminde ikincil metin */
+  --cizgi:rgb(29 34 38 / .12);
+  --cizgi-k:rgb(255 255 255 / .12);
+
+  --kap:1240px;         /* içerik genişliği */
+  --pad:20px;           /* mobil kenar */
+  --olu:24px;           /* sütun arası */
+  --bolum:72px;         /* bölüm iç boşluğu (mobil) */
+  --r:6px;              /* foto köşe yarıçapı */
+  --r-kart:12px;        /* kart ve form köşe yarıçapı */
+  --golge:0 1px 2px rgb(29 34 38 / .06),0 12px 28px -12px rgb(29 34 38 / .24),0 32px 64px -32px rgb(29 34 38 / .30);
+  --golge-u:0 2px 4px rgb(29 34 38 / .08),0 18px 36px -14px rgb(29 34 38 / .30),0 40px 80px -36px rgb(29 34 38 / .36);
+  --golge-k:0 1px 2px rgb(0 0 0 / .35),0 20px 44px -18px rgb(0 0 0 / .7);
+}
+@media (min-width:1024px){:root{--pad:40px;--bolum:128px;--olu:32px}}
+
+*{box-sizing:border-box;margin:0}
+html{background:var(--kirec);color:var(--antrasit);font-family:"Familjen Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+.kap{max-width:calc(var(--kap) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.izgara{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--olu)}
+
+h1,h2,h3{font-weight:600;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(44px,7.2vw,80px)}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.giris{font-size:19px;line-height:1.5;color:var(--metin-2)}
+.koyu .giris{color:var(--sis)}
+
+.foto{position:relative;overflow:hidden;border-radius:var(--r);background:var(--tas)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.o-43{aspect-ratio:4/3}.o-32{aspect-ratio:3/2}.o-45{aspect-ratio:4/5}.o-11{aspect-ratio:1/1}
+
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}
+.btn-led{background:var(--led);color:var(--antrasit)}
+.btn-led:hover{background:#f2b558}
+.btn-cizgi{border:1px solid currentColor;opacity:.92;background:none;color:inherit}
+.ok{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.ok svg{width:16px;height:16px;color:var(--led);transition:transform .2s}
+.ok:hover svg{transform:translateX(3px)}
+:focus-visible{outline:2px solid var(--led);outline-offset:3px}
+
+/* ---------- Üst bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--antrasit);color:#fff;border-bottom:1px solid var(--cizgi-k)}
+.bar .kap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-isaret{width:34px;height:34px;flex:none}
+.logo-yazi{display:flex;flex-direction:column;line-height:1}
+.logo-yazi b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.logo-yazi span{font-size:12px;color:var(--sis);margin-top:4px;letter-spacing:.01em}
+.menu{display:none;align-items:center;gap:32px;font-size:15px}
+.menu a:not(.btn){color:#d9dde0}
+.menu a:not(.btn):hover{color:#fff}
+.menu .tel{color:#fff;font-weight:600}
+.menu .btn{height:42px;padding:0 20px;font-size:15px}
+.hamburger{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px;background:none;border:0;color:#fff}
+@media (min-width:1024px){.bar .kap{height:80px}.menu{display:flex}.hamburger{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--antrasit);color:#fff;padding-top:28px}
+.hero .izgara{align-items:end;row-gap:36px}
+.hero-metin{grid-column:1/-1;order:2}
+.hero-metin .giris{margin-top:20px;max-width:30ch}
+.hero-metin .eylem{display:none;margin-top:36px;gap:14px;flex-wrap:wrap}
+.hero-gorsel{grid-column:1/-1;order:1;position:relative;aspect-ratio:4/5}
+.hero-gorsel .kesit{position:absolute;inset:0;clip-path:polygon(50% 0,100% 44%,100% 100%,0 100%,0 44%);border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.hero-gorsel img{width:100%;height:100%;object-fit:cover}
+.hero-gorsel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sadece-masa{display:none}
+@media (min-width:1024px){.sadece-mobil{display:none}.sadece-masa{display:block}}
+.rakamlar{margin-top:48px;border-top:1px solid var(--cizgi-k);display:grid;grid-template-columns:1fr 1fr}
+.rakam{padding:22px 0 26px}
+.rakam:nth-child(odd){padding-right:16px}
+.rakam:nth-child(even){padding-left:20px;border-left:1px solid var(--cizgi-k)}
+.rakam:nth-child(n+3){border-top:1px solid var(--cizgi-k)}
+.rakam b{display:block;font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.1}
+.rakam span{display:block;margin-top:6px;font-size:14px;color:var(--sis)}
+@media (min-width:1024px){
+  .hero{padding-top:56px}
+  .hero-metin{grid-column:1/6;order:1;padding-bottom:8px}
+  .hero-metin .eylem{display:flex}
+  .hero-gorsel{grid-column:6/-1;order:2;aspect-ratio:7/5}
+  .hero-gorsel .kesit{clip-path:polygon(50% 0,100% 34%,100% 100%,0 100%,0 34%)}
+  .rakamlar{grid-template-columns:repeat(4,1fr);margin-top:64px}
+  .rakam,.rakam:nth-child(odd),.rakam:nth-child(even){padding:28px 24px 32px;border-top:0;border-left:1px solid var(--cizgi-k)}
+  .rakam:first-child{border-left:0;padding-left:0}
+  .rakam b{font-size:30px}
+}
+
+/* ---------- Bölüm başlığı (her bölümde aynı kalıp: çizgi, başlık, altında açıklama) ---------- */
+.bolum{padding-block:var(--bolum)}
+.bas{margin-bottom:40px;max-width:760px}
+.bas::before{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--led);margin-bottom:22px}
+.bas .giris{margin-top:16px;max-width:52ch}
+@media (min-width:1024px){.bas{margin-bottom:56px}}
+.alt-eylem{margin-top:48px;display:flex;justify-content:center}
+.btn-koyu{border:1px solid var(--antrasit);color:var(--antrasit)}
+.btn-koyu:hover{background:var(--antrasit);color:#fff}
+
+/* ---------- Hizmetler: beyaz kart, gölge üstünde ---------- */
+.hizmetler{display:grid;gap:24px}
+.kart{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-kart);overflow:hidden;box-shadow:var(--golge);transition:box-shadow .3s ease,transform .3s ease}
+.kart:hover{box-shadow:var(--golge-u);transform:translateY(-3px)}
+.kart .foto{border-radius:0;aspect-ratio:3/2}
+.kart .foto img{transition:transform .6s ease}
+.kart:hover .foto img{transform:scale(1.03)}
+.kart-metin{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
+.kart p{margin-top:8px;color:var(--metin-2);max-width:40ch}
+.kart .ok{margin-top:auto;padding-top:18px}
+.kart.buyuk h3{font-size:26px}
+@media (min-width:768px){
+  .hizmetler{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--olu)}
+  .kart.buyuk{grid-column:span 3}.kart{grid-column:span 2}
+  .kart .foto{aspect-ratio:4/3}.kart.buyuk .foto{aspect-ratio:16/10}
+  .kart-metin{padding:26px 28px 28px}
+}
+
+/* ---------- Süreç (koyu bant) ---------- */
+.koyu{background:var(--antrasit);color:#fff}
+.adimlar{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+.adimlar{list-style:none}.adim{scroll-snap-align:start}
+.adim{background:var(--antrasit-2);border:1px solid var(--cizgi-k);border-radius:var(--r-kart);overflow:hidden;box-shadow:var(--golge-k)}
+.adim .foto{border-radius:0;background:var(--antrasit-2)}
+.adim-metin{padding:20px 22px 24px}
+.adim-no{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--led);font-weight:600}
+.adim-no::after{content:"";flex:1;height:1px;background:var(--cizgi-k)}
+.adim h3{margin-top:12px}
+.adim p{margin-top:6px;color:var(--sis);font-size:16px}
+@media (min-width:1024px){.adimlar{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);gap:var(--olu);overflow:visible;margin:0;padding:0}}
+
+/* ---------- Ekip / neden ---------- */
+.ekip{row-gap:40px}
+.ekip .foto{grid-column:1/-1;border-radius:var(--r-kart);box-shadow:var(--golge)}
+.ekip-metin{grid-column:1/-1}
+.ekip-metin .giris{margin-top:20px;max-width:44ch}
+.ozellikler{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--cizgi)}
+.ozellik{padding:20px 0;border-bottom:1px solid var(--cizgi)}
+.ozellik b{display:block;font-size:18px;font-weight:600}
+.ozellik span{display:block;margin-top:4px;color:var(--metin-2);font-size:16px}
+.yer{background:#fbe9c8;color:#7a4b0a;padding:0 4px;border-radius:3px;font-size:.9em}
+@media (min-width:1024px){
+  .ekip{align-items:center}
+  .ekip .foto{grid-column:1/6}
+  .ekip-metin{grid-column:7/-1}
+  .ozellikler{grid-template-columns:1fr 1fr;column-gap:var(--olu)}
+}
+
+/* ---------- Projeler ---------- */
+.acik-2{background:var(--tas)}
+.projeler{display:grid;grid-template-columns:1fr 1fr;gap:16px;row-gap:24px}
+.proje .foto{border-radius:var(--r-kart);box-shadow:var(--golge)}
+.proje figcaption{margin-top:14px;font-size:14px;color:var(--metin-2)}
+@media (min-width:1024px){.projeler{grid-template-columns:repeat(3,1fr);gap:var(--olu);row-gap:40px}}
+
+/* ---------- Keşif talebi ---------- */
+.teklif-izgara{row-gap:40px;align-items:start}
+.teklif-metin{grid-column:1/-1}
+.teklif-metin .bas{margin-bottom:32px}
+.kesif-adim{list-style:none;padding:0;border-top:1px solid var(--cizgi-k)}
+.kesif-adim li{display:grid;grid-template-columns:48px 1fr;padding:18px 0;border-bottom:1px solid var(--cizgi-k)}
+.kesif-adim li>b{color:var(--led);font-size:14px;font-weight:600;padding-top:3px}
+.kesif-adim strong{display:block;font-size:18px;font-weight:600}
+.kesif-adim span{display:block;margin-top:2px;color:var(--sis);font-size:16px}
+.dogrudan{margin-top:24px;color:var(--sis);font-size:16px}
+.dogrudan a{color:#fff;font-weight:600;border-bottom:1px solid var(--led)}
+.kesif-form{grid-column:1/-1;background:#fff;color:var(--antrasit);border-radius:var(--r-kart);padding:24px 20px;box-shadow:0 2px 4px rgb(0 0 0/.3),0 30px 60px -24px rgb(0 0 0/.75);display:grid;gap:16px}
+.kesif-form h3{font-size:24px;margin-bottom:4px}
+.kesif-form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.kesif-form .istege{font-weight:400;color:var(--metin-2)}
+.kesif-form input,.kesif-form select,.kesif-form textarea{font:inherit;font-size:16px;font-weight:400;color:var(--antrasit);background:#f7f6f3;border:1px solid #d8d4cc;border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+.kesif-form textarea{resize:vertical;min-height:88px}
+.kesif-form :is(input,select,textarea):focus{outline:none;border-color:var(--led);box-shadow:0 0 0 3px rgb(232 163 61/.25);background:#fff}
+.kesif-form .btn{width:100%;justify-content:center;margin-top:4px;height:54px;font-size:17px}
+.form-not{font-size:13px;color:var(--metin-2);text-align:center}
+@media (min-width:1024px){
+  .teklif-metin{grid-column:1/6}
+  .kesif-form{grid-column:7/-1;padding:36px 36px 32px;grid-template-columns:1fr 1fr;column-gap:20px}
+  .kesif-form h3,.kesif-form .genis,.kesif-form .btn,.kesif-form .form-not{grid-column:1/-1}
+}
+
+/* ---------- Alt bilgi ---------- */
+.alt{background:#171b1e;color:#d9dde0;padding:64px 0 120px;font-size:15px}
+.alt .izgara{row-gap:36px}
+.alt h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:14px}
+.alt li{list-style:none;padding:5px 0}
+.alt ul{padding:0}
+.alt-marka{grid-column:1/-1}
+.alt-marka p{margin-top:14px;color:var(--sis);max-width:34ch}
+.alt-kol{grid-column:span 6}
+.alt-son{grid-column:1/-1;margin-top:24px;padding-top:24px;border-top:1px solid var(--cizgi-k);color:var(--sis);font-size:14px}
+@media (min-width:1024px){.alt{padding-bottom:48px}.alt-marka{grid-column:1/6}.alt-kol{grid-column:span 2}.alt-kol:last-of-type{grid-column:span 3}}
+
+/* ---------- Mobil alt çubuk ---------- */
+.mobil-cubuk{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgb(29 34 38 / .96);border-top:1px solid var(--cizgi-k)}
+.mobil-cubuk .btn{height:48px;justify-content:center;padding:0 12px;color:#fff}
+.mobil-cubuk .btn-led{color:var(--antrasit)}
+@media (min-width:1024px){.mobil-cubuk{display:none}}
+
+/* ---------- Açılış: saçak çizgisi bir kez yanar ---------- */
+.sacak{stroke-dasharray:1;stroke-dashoffset:1;animation:yan 1.3s cubic-bezier(.25,.7,.2,1) .3s forwards}
+@keyframes yan{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.sacak{animation:none;stroke-dashoffset:0}.kart .foto img{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= ÜST BAR ================= -->
+<header class="bar">
+  <div class="kap">
+    <a href="#" class="logo" aria-label="Yüksel Ahşap & Bungalov, ana sayfa">
+      <!-- Geçici işaret: Gemini logosu gelince değişecek -->
+      <svg class="logo-isaret" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <path d="M17 3 L31 31 M17 3 L3 31" stroke="#e8a33d" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M10.5 19 H23.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 19 V31" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-yazi"><b>Yüksel Ahşap</b><span>Bungalov, çatı ve teras</span></span>
+    </a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#ekip">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#kesif" class="btn btn-led">Ücretsiz keşif</a>
+    </nav>
+    <button class="hamburger" aria-label="Menüyü aç">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero koyu">
+  <div class="kap">
+    <div class="izgara">
+      <div class="hero-metin">
+        <h1>Arsanıza ahşap bir ev.</h1>
+        <p class="giris">Bungalov, çatı ve teras. Ölçüyü yerinde alır, atölyede üretir, anahtar teslim kurarız.</p>
+        <div class="eylem">
+          <a href="#kesif" class="btn btn-led">Ücretsiz keşif isteyin</a>
+          <a href="#" class="btn btn-cizgi">WhatsApp'tan yazın</a>
+        </div>
+      </div>
+      <div class="hero-gorsel">
+        <div class="kesit">
+          <picture>
+            <source media="(min-width:1024px)" srcset="../../src/assets/projeler/anahtar-teslim/11-1170.webp">
+            <img src="../../src/assets/projeler/bungalov/4-1600.webp" alt="Akşam ışıklarıyla aydınlatılmış ahşap ev">
+          </picture>
+        </div>
+        <!-- Saçak: viewBox oranı kutu oranıyla aynı; eğim clip-path ile aynı -->
+        <svg class="sadece-mobil" viewBox="0 0 80 100" aria-hidden="true">
+          <path class="sacak" pathLength="1" d="M40 0 L-2.4 46.64 M40 0 L82.4 46.64" stroke="#e8a33d" stroke-width="0.5" fill="none"/>
+        </svg>
+        <svg class="sadece-masa" viewBox="0 0 140 100" aria-hidden="true">
+          <path class="sacak" pathLength="1" d="M70 0 L-4.2 36.04 M70 0 L144.2 36.04" stroke="#e8a33d" stroke-width="0.32" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="rakamlar">
+      <div class="rakam"><b>20 yıl</b><span>tecrübe</span></div>
+      <div class="rakam"><b>100+</b><span>tamamlanan proje</span></div>
+      <div class="rakam"><b>Marmara</b><span>hizmet bölgesi</span></div>
+      <div class="rakam"><b>Ücretsiz</b><span>yerinde keşif</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HİZMETLER ================= -->
+<section class="bolum" id="hizmetler">
+  <div class="kap">
+    <div class="bas">
+      <h2>Yaptığımız işler</h2>
+      <p class="giris">Her proje arsanıza ve isteğinize göre çizilir. Hazır model satmıyoruz.</p>
+    </div>
+
+    <div class="hizmetler">
+      <a href="#" class="kart buyuk">
+        <div class="foto o-43"><img src="../../src/assets/projeler/bungalov/16-1600.webp" alt="İkiz A-çerçeve bungalov" style="object-position:50% 70%"></div>
+        <div class="kart-metin">
+        <h3>Bungalov ev</h3>
+        <p>A-çerçeve ve klasik bungalov. Yazlık, bahçe ya da kiraya verilecek.</p>
+        <span class="ok">İncele <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+      <a href="#" class="kart buyuk">
+        <div class="foto o-43"><img src="../../src/assets/projeler/anahtar-teslim/3-828.webp" alt="Havuzlu bungalov ve bahçe, yukarıdan" style="object-position:50% 35%"></div>
+        <div class="kart-metin">
+        <h3>Anahtar teslim projeler</h3>
+        <p>Çizimden iç mekâna her şey tek elden. Anahtarı alır, taşınırsınız.</p>
+        <span class="ok">İncele <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+      <a href="#" class="kart">
+        <div class="foto o-43"><img src="../../src/assets/projeler/cati/23-1126.webp" alt="Siyah metal kenet çatı" style="object-position:50% 40%"></div>
+        <div class="kart-metin">
+        <h3>Çatı</h3>
+        <p>Çatı iskeleti ve kaplaması. Metal ya da kiremit.</p>
+        <span class="ok">İncele <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+      <a href="#" class="kart">
+        <div class="foto o-43"><img src="../../src/assets/projeler/cati-teras-kapatma/1-1600.webp" alt="Ahşap pergola altında oturma alanı" style="object-position:50% 30%"></div>
+        <div class="kart-metin">
+        <h3>Çatı ve teras kapatma</h3>
+        <p>Terasın üstüne pergola ya da kapalı çatı.</p>
+        <span class="ok">İncele <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+      <a href="#" class="kart">
+        <div class="foto o-43"><img src="../../src/assets/projeler/teras-kaplama/15-1473.webp" alt="Verniklenmiş ahşap teras ve korkuluk" style="object-position:50% 60%"></div>
+        <div class="kart-metin">
+        <h3>Teras kaplama</h3>
+        <p>Ahşap deck ve korkuluk, evin ya da bungalovun çevresine.</p>
+        <span class="ok">İncele <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SÜREÇ ================= -->
+<section class="bolum koyu">
+  <div class="kap">
+    <div class="bas">
+      <h2>Atölyeden arsanıza</h2>
+      <p class="giris">İlk üç kare aynı yapı, aynı atölyede çekildi. Her şey ölçüye göre burada hazırlanır.</p>
+    </div>
+    <ol class="adimlar">
+      <li class="adim">
+        <div class="foto o-43"><img src="../../src/assets/projeler/yapim-sureci/21-1600.webp" alt="Atölyede ahşap karkas"></div>
+        <div class="adim-metin">
+        <div class="adim-no">01</div>
+        <h3>Karkas</h3>
+        <p>Ahşap iskelet atölyede, ölçüye göre kurulur.</p>
+        </div>
+      </li>
+      <li class="adim">
+        <div class="foto o-43"><img src="../../src/assets/projeler/yapim-sureci/22-1600.webp" alt="Çatısı çatılmış karkas"></div>
+        <div class="adim-metin">
+        <div class="adim-no">02</div>
+        <h3>Çatı</h3>
+        <p>Çatı makasları ve kaplama altı tamamlanır.</p>
+        </div>
+      </li>
+      <li class="adim">
+        <div class="foto o-43"><img src="../../src/assets/projeler/yapim-sureci/20-1600.webp" alt="Dış kaplaması yapılmış yapı"></div>
+        <div class="adim-metin">
+        <div class="adim-no">03</div>
+        <h3>Kaplama</h3>
+        <p>Dış kaplama, doğrama boşlukları ve çatı örtüsü.</p>
+        </div>
+      </li>
+      <li class="adim">
+        <div class="foto o-43"><img src="../../src/assets/projeler/anahtar-teslim/14-1600.webp" alt="Arsada kurulmuş iki katlı ahşap ev" style="object-position:50% 35%"></div>
+        <div class="adim-metin">
+        <div class="adim-no">04</div>
+        <h3>Montaj ve teslim</h3>
+        <p>Arsada kurulur, son işçilik yapılır, anahtar teslim edilir.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= EKİP / NEDEN ================= -->
+<section class="bolum" id="ekip">
+  <div class="kap">
+    <div class="izgara ekip">
+      <div class="foto o-45"><img src="../../src/assets/projeler/cati/8-1080.webp" alt="Ustalar çatı iskeletini kuruyor" style="object-position:40% 50%"></div>
+      <div class="ekip-metin">
+        <h2>Ölçüyü alan ekip, evi kuran ekiptir.</h2>
+        <p class="giris">20 yıldır Marmara Bölgesi'nde bungalov, çatı ve teras yapıyoruz. İşi başka ekiplere devretmiyoruz: keşiften teslime aynı ustalarla çalışırsınız.</p>
+        <div class="ozellikler">
+          <div class="ozellik"><b>Ücretsiz keşif</b><span>Arsanıza gelir, ölçü alır, ne istediğinizi dinleriz.</span></div>
+          <div class="ozellik"><b>Atölyede üretim</b><span>Parçalar ölçüye göre hazırlanır, sahada hızlı kurulur.</span></div>
+          <div class="ozellik"><b>Tek elden</b><span>Çizim, üretim, montaj ve iç işçilik aynı firmada.</span></div>
+          <div class="ozellik"><b>Garanti</b><span><span class="yer">[YER TUTUCU: süre ve kapsam]</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJELER ================= -->
+<section class="bolum acik-2" id="projeler">
+  <div class="kap">
+    <div class="bas">
+      <h2>Son projeler</h2>
+      <p class="giris">Marmara'nın farklı yerlerinde kurduğumuz bungalovlar, evler ve iç mekânlar.</p>
+    </div>
+    <div class="projeler">
+      <figure class="proje"><div class="foto o-45"><img src="../../src/assets/projeler/bungalov/5-1080.webp" alt="Gece aydınlatmalı bungalov ve havuz"></div><figcaption>Bungalov ev</figcaption></figure>
+      <figure class="proje"><div class="foto o-45"><img src="../../src/assets/projeler/anahtar-teslim/19-1086.webp" alt="Verandalı iki katlı ahşap ev" style="object-position:60% 50%"></div><figcaption>Anahtar teslim</figcaption></figure>
+      <figure class="proje"><div class="foto o-45"><img src="../../src/assets/projeler/anahtar-teslim/6-1086.webp" alt="Ahşap iç mekân ve merdiven"></div><figcaption>İç mekân</figcaption></figure>
+      <figure class="proje"><div class="foto o-45"><img src="../../src/assets/projeler/anahtar-teslim/12-1200.webp" alt="Deniz manzaralı ahşap oda"></div><figcaption>İç mekân</figcaption></figure>
+      <figure class="proje"><div class="foto o-45"><img src="../../src/assets/projeler/anahtar-teslim/18-1387.webp" alt="İki katlı ahşap ev"></div><figcaption>Anahtar teslim</figcaption></figure>
+      <figure class="proje"><div class="foto o-45"><img src="../../src/assets/projeler/bungalov/10-864.webp" alt="Taş yolun sonunda bungalov" style="object-position:50% 30%"></div><figcaption>Bungalov ev</figcaption></figure>
+    </div>
+    <div class="alt-eylem"><a href="#" class="btn btn-koyu">Tüm projeleri görün</a></div>
+  </div>
+</section>
+
+<!-- ================= TEKLİF ================= -->
+<section class="bolum koyu teklif" id="kesif">
+  <div class="kap">
+    <div class="izgara teklif-izgara">
+      <div class="teklif-metin">
+        <div class="bas">
+          <h2>Arsanızı görelim.</h2>
+          <p class="giris">Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz. Formu doldurun, gerisini biz ayarlayalım.</p>
+        </div>
+        <ol class="kesif-adim">
+          <li><b>01</b><div><strong>Formu gönderin</strong><span>Bilgileriniz WhatsApp mesajı olarak bize ulaşır.</span></div></li>
+          <li><b>02</b><div><strong>Sizi arayalım</strong><span>Keşif için size uygun günü birlikte belirleriz.</span></div></li>
+          <li><b>03</b><div><strong>Yerinde keşif ve teklif</strong><span>Ölçü alır, isteğinizi dinler, teklifimizi hazırlarız.</span></div></li>
+        </ol>
+        <p class="dogrudan">Hemen konuşmak isterseniz: <a href="#">[Telefon]</a></p>
+      </div>
+
+      <form class="kesif-form" id="kesif-form">
+        <h3>Ücretsiz keşif talebi</h3>
+        <label><span>Adınız</span><input name="ad" required autocomplete="name"></label>
+        <label><span>Arsanın konumu</span><input name="konum" required placeholder="Ör. Sapanca, Sakarya"></label>
+        <label class="genis"><span>Ne yaptırmak istiyorsunuz?</span>
+          <select name="is" required>
+            <option value="">Seçin</option>
+            <option>Bungalov ev</option>
+            <option>Anahtar teslim proje</option>
+            <option>Çatı</option>
+            <option>Çatı ve teras kapatma</option>
+            <option>Teras kaplama</option>
+            <option>Henüz emin değilim</option>
+          </select>
+        </label>
+        <label class="genis"><span>Kısa not <span class="istege">(isteğe bağlı)</span></span>
+          <textarea name="not" rows="3" placeholder="Ölçü, zamanlama, aklınızdaki model..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-led">WhatsApp ile gönder</button>
+        <p class="form-not">Mesaj WhatsApp'ta hazırlanır, göndermeden önce görürsünüz.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= ALT BİLGİ ================= -->
+<footer class="alt">
+  <div class="kap">
+    <div class="izgara">
+      <div class="alt-marka">
+        <a href="#" class="logo">
+          <svg class="logo-isaret" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <path d="M17 3 L31 31 M17 3 L3 31" stroke="#e8a33d" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10.5 19 H23.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 19 V31" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-yazi"><b>Yüksel Ahşap</b><span>Bungalov, çatı ve teras</span></span>
+        </a>
+        <p>Marmara Bölgesi'nde bungalov, çatı, teras ve anahtar teslim ahşap yapılar.</p>
+      </div>
+      <div class="alt-kol"><h4>Hizmetler</h4><ul><li>Bungalov ev</li><li>Anahtar teslim</li><li>Çatı</li><li>Çatı ve teras kapatma</li><li>Teras kaplama</li></ul></div>
+      <div class="alt-kol"><h4>Sayfalar</h4><ul><li>Projeler</li><li>Hakkımızda</li><li>İletişim</li></ul></div>
+      <div class="alt-kol"><h4>İletişim</h4><ul><li>[Telefon]</li><li>[E-posta]</li><li>[Atölye adresi]</li><li>Instagram</li></ul></div>
+      <div class="alt-son">© 2026 Yüksel Ahşap & Bungalov</div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobil-cubuk">
+  <a href="#" class="btn btn-led">WhatsApp'tan yazın</a>
+  <a href="#" class="btn btn-cizgi">Arayın</a>
+</div>
+
+<script>
+  // Keşif formu: sunucu yok. Bilgiler WhatsApp mesajına dönüştürülür; ziyaretçi WhatsApp'ta görüp gönderir.
+  const NUMARA = '905XXXXXXXXX'; // [YER TUTUCU] firma.json'dan gelecek
+  document.getElementById('kesif-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const satirlar = [
+      'Merhaba, web sitenizden ücretsiz keşif istiyorum.',
+      `Ad: ${f.get('ad')}`,
+      `Konum: ${f.get('konum')}`,
+      `İş: ${f.get('is')}`,
+      f.get('not') ? `Not: ${f.get('not')}` : null,
+    ].filter(Boolean);
+    window.open(`https://wa.me/${NUMARA}?text=${encodeURIComponent(satirlar.join('\n'))}`, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Gemini'den gelen logo görsellerini bu klasöre koy. Sonra PROMPTLAR.md'deki Faz 3c prompt'unu çalıştır.

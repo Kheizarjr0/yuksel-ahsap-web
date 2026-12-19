@@ -1,0 +1,97 @@
+---
+// Üst bar: antrasit, yapışkan; mobil 64 px, masaüstü 80 px (+1 px alt çizgi).
+// Telefon bar'da yok (TASARIM.md). Mobilde hamburger, açılınca barın altında masaüstü menüyle aynı öğeler.
+import Logo from './Logo.astro';
+import Ikon from './Ikon.astro';
+
+const yol = Astro.url.pathname;
+const sayfalar = [
+  { href: '/hizmetler/', ad: 'Hizmetler' },
+  { href: '/projeler/', ad: 'Projeler' },
+  { href: '/hakkimizda/', ad: 'Hakkımızda' },
+  { href: '/iletisim/', ad: 'İletişim' },
+];
+const aktif = (href: string) => (yol.startsWith(href) ? 'page' : undefined);
+// "Ücretsiz keşif": ana sayfada aynı sayfadaki forma, diğer sayfalarda İletişim'deki forma.
+const kesif = yol === '/' ? '#kesif' : '/iletisim/#kesif';
+---
+
+<header class="sticky top-0 z-20 border-b border-cizgi-k bg-antrasit text-white">
+  <div class="kap flex h-16 items-center justify-between lg:h-20">
+    <Logo class="min-h-11" />
+
+    <nav aria-label="Ana menü" class="hidden items-center gap-8 text-15 lg:flex">
+      {
+        sayfalar.map((s) => (
+          <a href={s.href} aria-current={aktif(s.href)} class="text-acik hover:text-white aria-[current=page]:text-white">
+            {s.ad}
+          </a>
+        ))
+      }
+      <a href={kesif} class="btn btn-led h-[42px] px-5 text-15">Ücretsiz keşif</a>
+    </nav>
+
+    <button
+      type="button"
+      class="group -mr-2.5 grid size-11 place-items-center lg:hidden"
+      aria-controls="mobil-menu"
+      aria-expanded="false"
+      aria-label="Menüyü aç"
+      data-menu-dugme
+    >
+      <Ikon ad="menu" class="size-6 group-aria-expanded:hidden" />
+      <Ikon ad="kapat" class="hidden size-6 group-aria-expanded:block" />
+    </button>
+  </div>
+
+  <!-- Barın altından ekranın altına kadar. Alttaki WhatsApp/Arayın çubuğu (z-30) görünür kalır. -->
+  <div
+    id="mobil-menu"
+    class="fixed inset-x-0 top-[65px] bottom-0 overflow-y-auto overscroll-contain bg-antrasit lg:hidden"
+    hidden
+  >
+    <nav aria-label="Mobil menü" class="kap pt-2 pb-[calc(69px+40px+env(safe-area-inset-bottom))]">
+      <ul>
+        {
+          sayfalar.map((s) => (
+            <li>
+              <a href={s.href} aria-current={aktif(s.href)} class="flex min-h-15 items-center border-b border-cizgi-k text-22 font-semibold">
+                {s.ad}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={kesif} class="btn btn-led mt-8 w-full justify-center">Ücretsiz keşif</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const dugme = document.querySelector<HTMLButtonElement>('[data-menu-dugme]');
+  const menu = document.getElementById('mobil-menu');
+
+  if (dugme && menu) {
+    const ayarla = (acik: boolean) => {
+      menu.hidden = !acik;
+      dugme.setAttribute('aria-expanded', String(acik));
+      dugme.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+      document.documentElement.style.overflow = acik ? 'hidden' : '';
+      // Menü sayfanın üstünü kapatır: arkada kalan içeriğe klavyeyle geçilmesin.
+      document.querySelectorAll<HTMLElement>('main, footer').forEach((el) => (el.inert = acik));
+    };
+
+    dugme.addEventListener('click', () => ayarla(menu.hidden));
+    // Bağlantıya dokununca kapanır (ana sayfadaki #kesif gibi aynı sayfa bağlantıları için).
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) ayarla(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        ayarla(false);
+        dugme.focus();
+      }
+    });
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && ayarla(false));
+  }
+</script>

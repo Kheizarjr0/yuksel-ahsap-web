@@ -47,6 +47,37 @@ görüntüsü alıp kendin incele, gördüğün sorunları düzelt, sonra bana g
 Kontrol: telefondan da bak → `npm run dev -- --host` yaz, terminalde çıkan
 "Network" adresini aynı Wi-Fi'daki telefonda aç.
 
+## Faz 3b: Yeni tasarıma geçiş (Yön B, prototipten)
+```
+CLAUDE.md'yi ve TASARIM.md'yi baştan oku; eski tasarım kararları geçersiz.
+kaynak/prototip/ana-sayfa.html dosyası onaylanmış ana sayfa prototipi; ekran görüntüleri
+kaynak/prototip/ekran-1440.jpg ve ekran-390.jpg.
+
+1. .claude/skills/frontend-design klasörünü kaynak/skill-arsiv/ altına taşı (bu projede kullanmıyoruz).
+2. Ana sayfayı ve kabuğu (Header, Footer, MobilBar, BaseLayout, global.css) prototipe BİREBİR uyacak
+   şekilde Astro + Tailwind'e çevir. Renk, boşluk, ızgara, oranlar TASARIM.md'deki değerler.
+   Fotoğraflar mevcut Foto bileşeniyle responsive kalsın ama filtre ve outline kaldırılsın.
+3. Omurga.astro, Surec.astro, SacakFoto.astro ve kullanılmayan stilleri sil ya da prototipe göre yeniden yaz.
+   Derz deseni, levha, vida, kaydırılmış/taşan öğe kalmasın.
+4. Prototipte olmayan hiçbir süs veya "yaratıcı" ekleme yapma. Bir şey prototipte yanlış görünüyorsa
+   önce bana söyle, kendin değiştirme.
+5. Bitince npm run ekran ile 1440 ve 390 px görüntü al, prototip görüntüleriyle yan yana tek bir
+   karşılaştırma görseli üret (ekran/karsilastirma.jpg), farkları listele ve düzelt. TASARIM.md'deki
+   kontrol listesini tek tek işaretle. Sonra bana göster, commit'i onayımdan sonra at.
+```
+
+## Faz 3c: Logo (SVG hazır, claude.ai'de çizildi)
+```
+Logo hazır, Mahir İNCE sürümü seçti: kaynak/logo/isaret-ince.svg (açık zemin) ve isaret-ince-koyu-zemin.svg
+(koyu zemin). Önizleme: kaynak/logo/logo-secenekleri.jpg. İşaretin geometrisini DEĞİŞTİRME.
+1. Geçici logo işaretini üst barda, footer'da ve mobil menüde bu işaretle değiştir (koyu zemin sürümü).
+   Yazı kısmı SVG değil, sitenin fontuyla metin: "Yüksel Ahşap" (600) ve altında
+   "Bungalov, çatı ve teras" (400, küçük, ikincil renk). İşaret yüksekliği iki satırın toplam yüksekliği kadar.
+2. Favicon: koyu antrasit yuvarlak kare içinde açık işaret (ince sürüm; 16 px'te okunmuyorsa yalnız favicon için isaret-kalin-koyu-zemin.svg kullan); favicon.svg + 32 px ve 180 px (apple-touch) PNG üret.
+3. Instagram profil fotoğrafı için 1080x1080 PNG üret: açık zemin (#f4f2ee) üzerinde koyu işaret, ortalanmış.
+4. 390 ve 1440 px ekran görüntüsü al, logo-secenekleri.jpg'deki üst bar görünümüyle karşılaştır.
+```
+
 ## Faz 4: Hizmet sayfaları (her seferinde bir tane)
 ```
 Ana sayfanın tasarım dilini koruyarak "Bungalov Ev" hizmet sayfasını yap.

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"FG";font-weight:400 700;src:url(../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"FG";font-weight:400 700;src:url(../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+:root{--ant:#1d2226;--kir:#f4f2ee;--led:#e8a33d;--sis:#a9afb5;--m2:#5b6167}
+*{box-sizing:border-box;margin:0}
+body{font-family:FG,sans-serif;background:#fff;color:var(--ant);width:1400px;padding:40px}
+.secenek{margin-bottom:56px}
+.etiket{font-size:22px;font-weight:600;margin-bottom:6px}
+.aciklama{font-size:16px;color:var(--m2);margin-bottom:20px;max-width:900px}
+.satir{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pano{border-radius:12px;height:240px;display:flex;align-items:center;justify-content:center}
+.acik{background:var(--kir)}.koyu{background:var(--ant);color:#fff}
+.bar{margin-top:20px;height:80px;background:var(--ant);border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;color:#fff}
+.bar nav{display:flex;gap:32px;font-size:15px;color:#d9dde0;align-items:center}
+.bar .btn{background:var(--led);color:var(--ant);font-weight:600;border-radius:99px;padding:11px 20px}
+.ikonlar{display:flex;gap:28px;align-items:end;margin-top:20px}
+.ikon{background:var(--ant);display:grid;place-items:center}
+.ikon small{display:block}
+.olcu{font-size:13px;color:var(--m2);text-align:center;margin-top:6px}
+
+/* kilit: işaret + yazı */
+.kilit{display:flex;align-items:center;gap:.42em}
+.kilit .y1{font-weight:620;letter-spacing:-.018em;line-height:1}
+.kilit .y2{font-weight:450;letter-spacing:.005em;line-height:1;margin-top:.32em}
+.acik .y2{color:var(--m2)}.koyu .y2,.bar .y2{color:var(--sis)}
+</style><body>
+<div class="secenek"><div class="etiket">A. Kalın</div><div class="aciklama">Daha güçlü ve uzaktan okunur. Küçük boyutta (favicon, Instagram profil) daha net.</div>
+<div class="satir">
+<div class="pano acik"><div class="kilit" style="font-size:52px"><span style="display:inline-block;width:1.55em;height:1.55em;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#1d2226" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-1)"/>
+</svg></span><div><div class="y1">Yüksel Ahşap</div><div class="y2" style="font-size:.4em">Bungalov, çatı ve teras</div></div></div></div>
+<div class="pano koyu"><div class="kilit" style="font-size:52px"><span style="display:inline-block;width:1.55em;height:1.55em;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-2)"/>
+</svg></span><div><div class="y1">Yüksel Ahşap</div><div class="y2" style="font-size:.4em">Bungalov, çatı ve teras</div></div></div></div>
+</div>
+<div class="bar"><div class="kilit" style="font-size:22px"><span style="display:inline-block;width:1.6em;height:1.6em;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-3)"/>
+</svg></span><div><div class="y1">Yüksel Ahşap</div><div class="y2" style="font-size:.55em">Bungalov, çatı ve teras</div></div></div><nav><span>Hizmetler</span><span>Projeler</span><span>Hakkımızda</span><span>İletişim</span><span class="btn">Ücretsiz keşif</span></nav></div>
+<div class="ikonlar">
+<div><div class="ikon" style="width:96px;height:96px;border-radius:22px"><span style="display:inline-block;width:62px;height:62px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-4)"/>
+</svg></span></div><div class="olcu">uygulama ikonu</div></div>
+<div><div class="ikon" style="width:96px;height:96px;border-radius:50%;background:#f4f2ee"><span style="display:inline-block;width:58px;height:58px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#1d2226" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-5)"/>
+</svg></span></div><div class="olcu">Instagram profili</div></div>
+<div><div class="ikon" style="width:32px;height:32px;border-radius:7px"><span style="display:inline-block;width:22px;height:22px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-6)"/>
+</svg></span></div><div class="olcu">32 px</div></div>
+<div><div class="ikon" style="width:16px;height:16px;border-radius:3px"><span style="display:inline-block;width:12px;height:12px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-kalin-7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="4.2" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L85.59 96 L50 27.78 L14.41 96 L2 96 Z"/>
+  <path d="M50 37.51 L80.52 96 L19.48 96 Z" fill="#e8a33d" mask="url(#m-kalin-7)"/>
+</svg></span></div><div class="olcu">16 px</div></div>
+</div></div>
+<div class="secenek"><div class="etiket">B. İnce</div><div class="aciklama">Daha zarif ve mimari. Büyük boyutta daha şık, küçükte biraz zayıflar.</div>
+<div class="satir">
+<div class="pano acik"><div class="kilit" style="font-size:52px"><span style="display:inline-block;width:1.55em;height:1.55em;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#1d2226" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-8)"/>
+</svg></span><div><div class="y1">Yüksel Ahşap</div><div class="y2" style="font-size:.4em">Bungalov, çatı ve teras</div></div></div></div>
+<div class="pano koyu"><div class="kilit" style="font-size:52px"><span style="display:inline-block;width:1.55em;height:1.55em;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-9" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-9)"/>
+</svg></span><div><div class="y1">Yüksel Ahşap</div><div class="y2" style="font-size:.4em">Bungalov, çatı ve teras</div></div></div></div>
+</div>
+<div class="bar"><div class="kilit" style="font-size:22px"><span style="display:inline-block;width:1.6em;height:1.6em;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-10" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-10)"/>
+</svg></span><div><div class="y1">Yüksel Ahşap</div><div class="y2" style="font-size:.55em">Bungalov, çatı ve teras</div></div></div><nav><span>Hizmetler</span><span>Projeler</span><span>Hakkımızda</span><span>İletişim</span><span class="btn">Ücretsiz keşif</span></nav></div>
+<div class="ikonlar">
+<div><div class="ikon" style="width:96px;height:96px;border-radius:22px"><span style="display:inline-block;width:62px;height:62px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-11" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-11)"/>
+</svg></span></div><div class="olcu">uygulama ikonu</div></div>
+<div><div class="ikon" style="width:96px;height:96px;border-radius:50%;background:#f4f2ee"><span style="display:inline-block;width:58px;height:58px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-12" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#1d2226" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-12)"/>
+</svg></span></div><div class="olcu">Instagram profili</div></div>
+<div><div class="ikon" style="width:32px;height:32px;border-radius:7px"><span style="display:inline-block;width:22px;height:22px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-13" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-13)"/>
+</svg></span></div><div class="olcu">32 px</div></div>
+<div><div class="ikon" style="width:16px;height:16px;border-radius:3px"><span style="display:inline-block;width:12px;height:12px;flex:none"><svg viewBox="0 0 100 100" width="100%" height="100%">
+  <defs><mask id="m-ince-14" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M50 97 V67 M50 67 L27.02 47.72 M50 67 L72.98 47.72" stroke="#000" stroke-width="3.4" fill="none"/></mask></defs>
+  <path fill="#f4f2ee" d="M50 4 L98 96 L90.10 96 L50 19.13 L9.90 96 L2 96 Z"/>
+  <path d="M50 26.92 L86.04 96 L13.96 96 Z" fill="#e8a33d" mask="url(#m-ince-14)"/>
+</svg></span></div><div class="olcu">16 px</div></div>
+</div></div>
+</body></html>

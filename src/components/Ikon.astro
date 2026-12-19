@@ -1,0 +1,28 @@
+---
+// Küçük çizgi ikonlar (prototipteki çizimler). Renk metin renginden (currentColor) gelir.
+// "kapat" prototipte yok: mobil menü açıkken hamburgerin yerine geçer, aynı çizgi kalınlığıyla.
+interface Props {
+  ad: 'menu' | 'kapat' | 'ok';
+  class?: string;
+}
+const { ad, class: sinif } = Astro.props;
+
+const ikonlar = {
+  menu: { kutu: '0 0 24 24', kalinlik: 2, uc: 'round', d: 'M4 8h16M4 16h16' },
+  kapat: { kutu: '0 0 24 24', kalinlik: 2, uc: 'round', d: 'M6 6l12 12M18 6L6 18' },
+  ok: { kutu: '0 0 16 16', kalinlik: 1.8, uc: undefined, d: 'M3 8h10M9 4l4 4-4 4' },
+} as const;
+const i = ikonlar[ad];
+---
+
+<svg
+  class={sinif}
+  viewBox={i.kutu}
+  fill="none"
+  stroke="currentColor"
+  stroke-width={i.kalinlik}
+  stroke-linecap={i.uc}
+  aria-hidden="true"
+>
+  <path d={i.d}></path>
+</svg>

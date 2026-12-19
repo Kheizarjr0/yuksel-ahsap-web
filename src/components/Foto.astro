@@ -1,0 +1,53 @@
+---
+// İşlenmiş bir fotoğrafı srcset ile basar (boyutlandırma `npm run fotograf`'ta yapıldı).
+// Fotoğraf, onu saran kutuyu doldurur (size-full + object-cover): oran, köşe ve gölge kutudan gelir.
+// Filtre ve çerçeve yok (TASARIM.md).
+import { foto } from '../lib/foto';
+
+interface Props {
+  no: number;
+  sizes: string;
+  class?: string;
+  /** CSS object-position, ör. "50% 40%" */
+  konum?: string;
+  oncelikli?: boolean;
+  alt?: string;
+  /** Masaüstünde (≥1024 px) başka bir fotoğraf göster (<picture>). Hero'da: mobil 4, masaüstü 11. */
+  masaustu?: { no: number; sizes: string };
+}
+
+const { no, sizes, class: sinif, konum, oncelikli = false, alt, masaustu } = Astro.props;
+const f = foto(no);
+const m = masaustu ? foto(masaustu.no) : undefined;
+
+const img = {
+  src: f.src,
+  srcset: f.srcset,
+  sizes,
+  width: f.width,
+  height: f.height,
+  alt: alt ?? f.alt,
+  class: ['size-full object-cover', sinif].filter(Boolean).join(' '),
+  style: konum ? `object-position:${konum}` : undefined,
+  loading: oncelikli ? 'eager' : 'lazy',
+  fetchpriority: oncelikli ? 'high' : 'auto',
+  decoding: 'async',
+} as const;
+---
+
+{
+  m && masaustu ? (
+    <picture>
+      <source
+        media="(min-width: 1024px)"
+        srcset={m.srcset}
+        sizes={masaustu.sizes}
+        width={m.width}
+        height={m.height}
+      />
+      <img {...img} />
+    </picture>
+  ) : (
+    <img {...img} />
+  )
+}
