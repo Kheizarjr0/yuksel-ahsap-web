@@ -1,0 +1,93 @@
+---
+// İletişim listesi (İletişim sayfası, keşif bölümünün solunda; koyu zemin). Bilgilerin hepsi src/data/firma.json'dan.
+// Bilgi hâlâ yer tutucuysa satırda [YER TUTUCU] etiketi görünür ve link üretilmez; gelince satır linke dönüşür
+// (telefon: tel:, WhatsApp: wa.me, e-posta: mailto:, adres: harita linki). Satırlar 44 px'ten yüksek.
+import firma from '../data/firma.json';
+import { telefonLinki, whatsappLinki, whatsappNumarasi, yerTutucuMu } from '../lib/iletisim';
+
+interface Props {
+  class?: string;
+}
+const { class: sinif } = Astro.props;
+
+const var_ = (deger: string) => !yerTutucuMu(deger);
+const adres = [firma.adres.acikAdres, [firma.adres.ilce, firma.adres.il].filter(var_).join(' / ')]
+  .filter((d) => d && var_(d))
+  .join(', ');
+
+interface Satir {
+  etiket: string;
+  deger?: string;
+  yerTutucu: string;
+  href?: string;
+  disari?: boolean;
+}
+const satirlar: Satir[] = [
+  {
+    etiket: 'Telefon',
+    deger: var_(firma.telefon.goruntu) ? firma.telefon.goruntu : undefined,
+    yerTutucu: '[YER TUTUCU: telefon]',
+    href: var_(firma.telefon.link) ? telefonLinki() : undefined,
+  },
+  {
+    etiket: 'WhatsApp',
+    deger: whatsappNumarasi() ? "WhatsApp'tan yazın" : undefined,
+    yerTutucu: '[YER TUTUCU: WhatsApp numarası]',
+    href: whatsappNumarasi() ? whatsappLinki() : undefined,
+    disari: true,
+  },
+  {
+    etiket: 'E-posta',
+    deger: var_(firma.eposta) ? firma.eposta : undefined,
+    yerTutucu: '[YER TUTUCU: e-posta]',
+    href: var_(firma.eposta) ? `mailto:${firma.eposta}` : undefined,
+  },
+  {
+    etiket: 'Atölye adresi',
+    deger: var_(firma.adres.acikAdres) ? adres : undefined,
+    yerTutucu: '[YER TUTUCU: atölye adresi]',
+    href: var_(firma.adres.acikAdres) && var_(firma.adres.haritaLinki) ? firma.adres.haritaLinki : undefined,
+    disari: true,
+  },
+  {
+    etiket: 'Çalışma saatleri',
+    deger: var_(firma.calismaSaatleri) ? firma.calismaSaatleri : undefined,
+    yerTutucu: '[YER TUTUCU: çalışma saatleri]',
+  },
+];
+---
+
+<ul class:list={['border-t border-cizgi-k', sinif]} aria-label="İletişim bilgileri">
+  {
+    satirlar.map((s) => {
+      const ic = (
+        <>
+          <span class="block text-14 text-sis">{s.etiket}</span>
+          <span class="mt-0.5 block text-18 font-semibold">
+            {s.deger ? (
+              <span class:list={[s.href && 'border-b border-led']}>{s.deger}</span>
+            ) : (
+              <span class="yer-tutucu font-normal">{s.yerTutucu}</span>
+            )}
+          </span>
+        </>
+      );
+      return (
+        <li class="border-b border-cizgi-k">
+          {s.href ? (
+            <a
+              href={s.href}
+              class="block py-3.5 hover:text-led-acik"
+              target={s.disari ? '_blank' : undefined}
+              rel={s.disari ? 'noopener' : undefined}
+            >
+              {ic}
+            </a>
+          ) : (
+            <div class="py-3.5">{ic}</div>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>

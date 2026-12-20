@@ -1,0 +1,21 @@
+---
+// Fotoğrafsız sayfa başlığı (TASARIM.md "Sayfa başlığı"): koyu bölüm, üst bar içinde durur (BaseLayout barHeroIcinde).
+// Hero'nun metin sütunu (1-7): h1 + giriş. Sayfanın asıl görseli altındaki içerik olduğunda kullanılır (Projeler).
+interface Props {
+  baslik: string;
+  giris: string;
+}
+const { baslik, giris } = Astro.props;
+---
+
+<!-- Üst boşluk = bar alanı (70 / 86) + 23 / 51, hero ve hizmet girişiyle aynı. -->
+<section class="bg-antrasit pt-[93px] pb-bolum text-white lg:pt-[137px]">
+  <div class="kap">
+    <div class="grid grid-cols-12 gap-x-olu">
+      <div class="col-span-full lg:col-span-7">
+        <h1>{baslik}</h1>
+        <p class="mt-5 max-w-[30ch] text-giris text-sis">{giris}</p>
+      </div>
+    </div>
+  </div>
+</section>

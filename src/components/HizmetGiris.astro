@@ -4,12 +4,14 @@
 // (masaüstü; mobilde butonlar alttaki sabit çubukta). Sağda (sütun 6-12) 12 px köşeli, gölgesiz fotoğraf:
 // mobil 4:5, tablet (768-1023) 16:10, masaüstü 7:5. Mobilde fotoğraf üstte.
 // Sayfa yolu: "Hizmetler / <hizmet>", 14 px, ikincil renk; schema.org BreadcrumbList (microdata) ile işaretli.
+// Hakkımızda da bu girişi kullanır: sayfa yolu yok (ad verilmez), altında ana sayfadaki rakam şeridi (rakamlar).
 import Foto from './Foto.astro';
+import RakamSeridi from './RakamSeridi.astro';
 import { whatsappLinki } from '../lib/iletisim';
 
 interface Props {
-  /** Sayfa yolundaki ad, ör. "Bungalov ev". */
-  ad: string;
+  /** Sayfa yolundaki ad, ör. "Bungalov ev". Verilmezse sayfa yolu basılmaz (ana menüdeki sayfalar). */
+  ad?: string;
   baslik: string;
   giris: string;
   /** Mobil fotoğraf (4:5) ve ≥768 px fotoğraf (16:10 / 7:5) numaraları. Aynıysa tek <img> basılır. */
@@ -19,36 +21,42 @@ interface Props {
   kadraj?: string;
   /** "WhatsApp'tan yazın" butonundaki hazır mesaj. */
   whatsappMesaji?: string;
+  /** Verilirse girişin altında rakam şeridi (ana sayfa hero'su gibi); bölümün alt boşluğunu şerit verir. */
+  rakamlar?: { deger: string; etiket: string; yerTutucu?: boolean }[];
 }
-const { ad, baslik, giris, foto, alt, kadraj, whatsappMesaji } = Astro.props;
+const { ad, baslik, giris, foto, alt, kadraj, whatsappMesaji, rakamlar } = Astro.props;
 const GENIS = '(min-width: 1320px) 710px, (min-width: 1024px) calc(58.33vw - 60px), calc(100vw - 40px)';
 const tekFoto = foto.mobil === foto.genis;
 ---
 
 <!-- Üst bar sayfa akışında yer kaplamaz ve bu bölümün içinde durur: üst boşluk = bar alanı (70 / 86) + 23 / 51. -->
-<section class="bg-antrasit pt-[93px] pb-bolum text-white lg:pt-[137px]">
+<section class:list={['bg-antrasit pt-[93px] text-white lg:pt-[137px]', !rakamlar && 'pb-bolum']}>
   <div class="kap">
     <div class="grid grid-cols-12 items-end gap-x-olu gap-y-9">
       <div class="order-2 col-span-full lg:order-1 lg:col-span-5 lg:pb-2">
-        <nav aria-label="Sayfa yolu" class="mb-2 text-14 text-sis">
-          <ol class="flex flex-wrap items-center" itemscope itemtype="https://schema.org/BreadcrumbList">
-            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-              <a href="/hizmetler/" itemprop="item" class="inline-flex min-h-11 items-center hover:text-white">
-                <span itemprop="name">Hizmetler</span>
-              </a>
-              <meta itemprop="position" content="1" />
-            </li>
-            <li
-              class="before:mx-2 before:content-['/']"
-              itemprop="itemListElement"
-              itemscope
-              itemtype="https://schema.org/ListItem"
-            >
-              <span itemprop="name" aria-current="page">{ad}</span>
-              <meta itemprop="position" content="2" />
-            </li>
-          </ol>
-        </nav>
+        {
+          ad && (
+            <nav aria-label="Sayfa yolu" class="mb-2 text-14 text-sis">
+              <ol class="flex flex-wrap items-center" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a href="/hizmetler/" itemprop="item" class="inline-flex min-h-11 items-center hover:text-white">
+                    <span itemprop="name">Hizmetler</span>
+                  </a>
+                  <meta itemprop="position" content="1" />
+                </li>
+                <li
+                  class="before:mx-2 before:content-['/']"
+                  itemprop="itemListElement"
+                  itemscope
+                  itemtype="https://schema.org/ListItem"
+                >
+                  <span itemprop="name" aria-current="page">{ad}</span>
+                  <meta itemprop="position" content="2" />
+                </li>
+              </ol>
+            </nav>
+          )
+        }
         <h1>{baslik}</h1>
         <p class="mt-5 max-w-[30ch] text-giris text-sis">{giris}</p>
         <!-- Mobilde bu iki buton alttaki sabit çubukta. Bu sayfada keşif bölümü var: #kesif. -->
@@ -71,5 +79,6 @@ const tekFoto = foto.mobil === foto.genis;
         />
       </div>
     </div>
+    {rakamlar && <RakamSeridi rakamlar={rakamlar} />}
   </div>
 </section>

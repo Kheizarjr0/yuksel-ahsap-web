@@ -2,16 +2,31 @@
 // Keşif talebi bölümü (TASARIM.md "Keşif talebi", id="kesif"): koyu bölüm. Solda başlık bloğu + "ne olacak"
 // 3 adımı + telefon; sağda beyaz form kartı. Sayfada bu bölüm varsa "Ücretsiz keşif" butonları #kesif'e gider
 // (BaseLayout'ta kesifBolumu).
+// İletişim sayfasında sayfanın ana içeriği: sayfaBasi ile başlık h1 olur ve üst bar bu bölümün içinde durur;
+// iletisim ile 3 adımın yerine iletişim listesi gelir (mobilde sıra: başlık → form → liste).
 import BolumBaslik from './BolumBaslik.astro';
 import KesifFormu from './KesifFormu.astro';
+import IletisimListesi from './IletisimListesi.astro';
 import firma from '../data/firma.json';
 import { goster, telefonLinki } from '../lib/iletisim';
 
 interface Props {
   /** Formda baştan seçili gelecek hizmetin slug'ı (ör. hizmet sayfasında "bungalov-ev"). */
   secili?: string;
+  /** Sayfanın ilk bölümü (İletişim): başlık h1, üst boşluk bar alanı kadar (BaseLayout barHeroIcinde). */
+  sayfaBasi?: boolean;
+  baslik?: string;
+  giris?: string;
+  /** 3 adım ve telefon satırı yerine iletişim listesi. */
+  iletisim?: boolean;
 }
-const { secili } = Astro.props;
+const {
+  secili,
+  sayfaBasi = false,
+  baslik = 'Arsanızı görelim.',
+  giris = 'Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz. Formu doldurun, gerisini biz ayarlayalım.',
+  iletisim = false,
+} = Astro.props;
 
 const sira = (i: number) => String(i + 1).padStart(2, '0');
 const adimlar = [
@@ -21,36 +36,57 @@ const adimlar = [
 ];
 ---
 
-<section class="bg-antrasit py-bolum text-white" id="kesif" aria-labelledby="kesif-baslik">
+<section
+  class:list={['bg-antrasit text-white', sayfaBasi ? 'pt-[93px] pb-bolum lg:pt-[137px]' : 'py-bolum']}
+  id="kesif"
+  aria-labelledby="kesif-baslik"
+>
   <div class="kap">
-    <div class="grid grid-cols-12 items-start gap-x-olu gap-y-10">
+    <div class:list={['grid grid-cols-12 items-start gap-x-olu gap-y-10', iletisim && 'lg:grid-rows-[auto_1fr]']}>
       <div class="col-span-full lg:col-span-5">
-        <BolumBaslik
-          id="kesif-baslik"
-          koyu
-          class="mb-8"
-          baslik="Arsanızı görelim."
-          giris="Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz. Formu doldurun, gerisini biz ayarlayalım."
-        />
-        <ol class="border-t border-cizgi-k">
-          {
-            adimlar.map((a, i) => (
-              <li class="grid grid-cols-[48px_1fr] border-b border-cizgi-k py-4.5">
-                <b class="pt-[3px] text-14 font-semibold text-led">{sira(i)}</b>
-                <div>
-                  <strong class="block text-18 font-semibold">{a.baslik}</strong>
-                  <span class="mt-0.5 block text-16 text-sis">{a.metin}</span>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="mt-6 text-16 text-sis">
-          Hemen konuşmak isterseniz:{' '}
-          <a href={telefonLinki()} class="border-b border-led font-semibold text-white">{goster(firma.telefon.goruntu, 'Telefon')}</a>
-        </p>
+        {
+          sayfaBasi ? (
+            <>
+              <h1 id="kesif-baslik">{baslik}</h1>
+              <p class="mt-5 max-w-[30ch] text-giris text-sis">{giris}</p>
+            </>
+          ) : (
+            <BolumBaslik id="kesif-baslik" koyu class={iletisim ? '' : 'mb-8'} baslik={baslik} giris={giris} />
+          )
+        }
+        {
+          !iletisim && (
+            <>
+              <ol class="border-t border-cizgi-k">
+                {adimlar.map((a, i) => (
+                  <li class="grid grid-cols-[48px_1fr] border-b border-cizgi-k py-4.5">
+                    <b class="pt-[3px] text-14 font-semibold text-led">{sira(i)}</b>
+                    <div>
+                      <strong class="block text-18 font-semibold">{a.baslik}</strong>
+                      <span class="mt-0.5 block text-16 text-sis">{a.metin}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p class="mt-6 text-16 text-sis">
+                Hemen konuşmak isterseniz:{' '}
+                <a href={telefonLinki()} class="border-b border-led font-semibold text-white">{goster(firma.telefon.goruntu, 'Telefon')}</a>
+              </p>
+            </>
+          )
+        }
       </div>
-      <KesifFormu class="col-span-full lg:col-span-6 lg:col-start-7" secili={secili} />
+      <!-- İletişim düzeninde form sağda iki satırı kaplar (başlık + liste); mobilde başlıkla liste arasında. -->
+      <KesifFormu
+        class={[
+          'col-span-full lg:col-span-6 lg:col-start-7',
+          iletisim && 'lg:row-span-2 lg:row-start-1',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        secili={secili}
+      />
+      {iletisim && <IletisimListesi class="col-span-full lg:col-span-5 lg:col-start-1" />}
     </div>
   </div>
 </section>

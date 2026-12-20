@@ -1,15 +1,151 @@
 ---
+// Hakkımızda (Faz 5). Bölümler: giriş + rakam şeridi (antrasit, bar içinde) → nasıl çalışıyoruz (kireç)
+// → atölye (taş) → keşif (antrasit).
+// Ana sayfadaki ekip bölümü tekrar edilmez: o bölümün fotoğrafı (8) ve "aynı ustalarla" cümlesi burada yok;
+// 4 kısa madde 6 maddeye, açıklamalı olarak genişler; atölye bölümü yeni.
+// Uydurma yok: isim, kuruluş yılı, hikâye yazılmaz. 20 yıl ve 100+ firma.json'dan. Bilinmeyenler [YER TUTUCU],
+// firmaya sorulacaklar [DOĞRULANACAK].
+// Fotoğraflar: giriş 22 (atölyede çatısı çatılmış karkas), atölye 21 (atölyede karkas).
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HizmetGiris from '../components/HizmetGiris.astro';
+import BolumBaslik from '../components/BolumBaslik.astro';
+import Foto from '../components/Foto.astro';
+import KesifBolumu from '../components/KesifBolumu.astro';
 import firma from '../data/firma.json';
+import { yerTutucuMu } from '../lib/iletisim';
+
+const baslik = `Hakkımızda | ${firma.hizmetBolgesi}'nde ${firma.tecrubeYil} Yıl | ${firma.kisaAd}`;
+// [DOĞRULANACAK] "tek elden iş" firmaya sorulacak (Mahir, Faz 5); doğrulanınca etiket silinir.
+const aciklama = `${firma.tecrubeYil} yıldır ${firma.hizmetBolgesi}'nde bungalov, çatı, teras ve anahtar teslim ahşap yapılar. Yerinde ölçü, atölyede üretim, tek elden iş [DOĞRULANACAK].`;
+
+const garantiYok = yerTutucuMu(firma.garanti);
+const rakamlar = [
+  { deger: `${firma.tecrubeYil} yıl`, etiket: 'tecrübe' },
+  { deger: firma.projeSayisi, etiket: 'tamamlanan proje' },
+  { deger: 'Marmara', etiket: 'hizmet bölgesi' },
+  garantiYok
+    ? { deger: 'Garanti', etiket: '[YER TUTUCU: süre]', yerTutucu: true }
+    : { deger: 'Garanti', etiket: firma.garanti },
+];
+
+const sira = (i: number) => String(i + 1).padStart(2, '0');
+const ilkeler: { baslik: string; metin: string; etiket?: string; yerTutucu?: boolean }[] = [
+  {
+    baslik: 'Keşif yerinde ve ücretsiz',
+    metin: 'Arsanıza ya da evinize gelir, ölçüyü yerinde alırız. Ne istediğinizi orada, birlikte konuşuruz.',
+  },
+  {
+    baslik: 'Hazır model yok',
+    metin: 'Her iş ölçüye ve kullanım amacına göre çizilir. Standart paket ya da katalog fiyatı yoktur.',
+  },
+  {
+    baslik: 'Teklif keşiften sonra',
+    metin: 'Fiyat, ölçü ve malzeme netleşince çıkar. Bu yüzden sitede fiyat listesi yok.',
+  },
+  { baslik: 'Atölyede üretim', metin: 'Parçalar atölyede ölçüye göre hazırlanır, arsada kurulur.' },
+  {
+    baslik: 'Tek elden',
+    metin: 'Çizim, üretim, montaj ve iç işçilik aynı firmada; tek muhatabınız olur.',
+    etiket: '[DOĞRULANACAK]',
+  },
+  garantiYok
+    ? { baslik: 'Garanti', metin: '[YER TUTUCU: süre ve kapsam]', yerTutucu: true }
+    : { baslik: 'Garanti', metin: firma.garanti },
+];
+
+const ig = firma.instagram;
+const atolyeYeri = [firma.adres.ilce, firma.adres.il].filter((d) => !yerTutucuMu(d)).join(' / ');
+const BOYUT_ATOLYE = '(min-width: 1320px) 608px, (min-width: 1024px) calc(50vw - 52px), calc(100vw - 40px)';
 ---
 
-<BaseLayout title="Hakkımızda">
-  <h1>Hakkımızda</h1>
-  <p>Sayfa iskeleti. İçerik Faz 5'te eklenecek.</p>
-  <ul>
-    <li>{firma.tecrubeYil} yıl tecrübe</li>
-    <li>{firma.projeSayisi} proje</li>
-    <li>Hizmet bölgesi: {firma.hizmetBolgesi}</li>
-    <li>Garanti: {firma.garanti}</li>
-  </ul>
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ + RAKAM ŞERİDİ ================= -->
+  <HizmetGiris
+    baslik="20 yıldır ahşapla çalışıyoruz."
+    giris="Marmara Bölgesi'nde bungalov, çatı, teras ve anahtar teslim ahşap yapılar. Hazır model satmıyoruz; her işi yerinde ölçüp atölyede hazırlıyoruz."
+    foto={{ mobil: 22, genis: 22 }}
+    alt="Atölyede çatısı çatılmış ahşap karkas"
+    kadraj="object-[55%_50%] md:object-[50%_60%]"
+    rakamlar={rakamlar}
+  />
+
+  <!-- ================= NASIL ÇALIŞIYORUZ ================= -->
+  <section class="py-bolum" aria-labelledby="ilke-baslik">
+    <div class="kap">
+      <BolumBaslik
+        id="ilke-baslik"
+        baslik="Nasıl çalışıyoruz."
+        giris="Keşiften teslime kadar her işte aynı yolu izleriz."
+      />
+      <ol class="grid gap-x-olu gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+        {
+          ilkeler.map((o, i) => (
+            <li class="border-t border-cizgi pt-5">
+              <span class="block text-14 font-semibold text-metin-2" aria-hidden="true">{sira(i)}</span>
+              <h3 class="mt-2">{o.baslik}</h3>
+              <p class="mt-2 text-16 text-metin-2">
+                {o.yerTutucu ? <span class="yer-tutucu">{o.metin}</span> : o.metin}
+                {o.etiket && (
+                  <>
+                    {' '}
+                    <span class="yer-tutucu">{o.etiket}</span>
+                  </>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= ATÖLYE ================= -->
+  <section class="bg-tas py-bolum" aria-labelledby="atolye-baslik">
+    <div class="kap">
+      <div class="grid grid-cols-12 gap-x-olu gap-y-10 lg:items-center">
+        <div class="col-span-full aspect-4/3 overflow-hidden rounded-kart bg-tas shadow-golge lg:col-span-6">
+          <Foto no={21} sizes={BOYUT_ATOLYE} />
+        </div>
+        <div class="col-span-full lg:col-span-5 lg:col-start-8">
+          <BolumBaslik
+            id="atolye-baslik"
+            class=""
+            baslik="İşin çoğu atölyede yapılır."
+            giris="Karkas, çatı ve kaplama atölyede, ölçüye göre hazırlanır; arsada kurulur."
+          />
+          <dl class="mt-9 border-t border-cizgi text-16">
+            <div class="grid grid-cols-[110px_1fr] gap-x-4 border-b border-cizgi py-4">
+              <dt class="text-metin-2">Firma</dt>
+              <dd class="font-semibold">{firma.ad}</dd>
+            </div>
+            <div class="grid grid-cols-[110px_1fr] gap-x-4 border-b border-cizgi py-4">
+              <dt class="text-metin-2">Atölye</dt>
+              <dd class="font-semibold">
+                {atolyeYeri || <span class="yer-tutucu font-normal">[YER TUTUCU: ilçe, il]</span>}
+              </dd>
+            </div>
+            <div class="grid grid-cols-[110px_1fr] gap-x-4 border-b border-cizgi py-4">
+              <dt class="text-metin-2">Instagram</dt>
+              <dd class="font-semibold">
+                {
+                  yerTutucuMu(ig.link) ? (
+                    <>
+                      {ig.ad}{' '}
+                      <span class="yer-tutucu inline-block font-normal">[YER TUTUCU: link]</span>
+                    </>
+                  ) : (
+                    <a href={ig.link} target="_blank" rel="noopener" class="border-b border-led">{ig.ad}</a>
+                  )
+                }
+              </dd>
+            </div>
+          </dl>
+          <a href="/projeler/" class="btn btn-koyu mt-9">Projeleri görün</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu />
 </BaseLayout>

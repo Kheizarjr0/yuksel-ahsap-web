@@ -80,3 +80,9 @@ Bu projede bunun anlamı: düzen kusursuz (12 sütun, eşit oranlar, sabit boşl
   Karşılaştırma: `npm run ekran` + `npm run karsilastir` → ekran/karsilastirma.jpg.
 - [x] Faz 3c: Logo (ince işaret, `npm run logo` ile favicon/apple-touch/Instagram görseli) ve yüzen üst bar
   (kaydırınca saydamlaşır, aşağı kaydırınca gizlenir; ayrıntı TASARIM.md "Üst bar").
+- [x] Faz 4: Beş hizmet sayfası (ortak bileşenler: HizmetGiris, NelerDahil, SurecSeridi, Ornekler, MalzemeKartlari,
+  DigerHizmetler, KesifBolumu). Bir sayfada bir fotoğraf bir kez (DigerHizmetler yedek kapak seçer).
+  Karşılaştırma: `npm run karsilastir:hizmet` → ekran/hizmet-sayfalari.jpg.
+- [x] Faz 5: Projeler (galeri: filtre çipleri + lightbox, veri src/data/galeri.json; 7, 9, 17 galeride yok),
+  Hakkımızda, İletişim (harita bölümü adres ve harita linki gelene kadar basılmaz).
+  Karşılaştırma: `npm run karsilastir:faz5` → ekran/faz5-sayfalari.jpg (390, 768, 1440).

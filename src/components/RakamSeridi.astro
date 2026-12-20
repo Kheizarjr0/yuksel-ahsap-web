@@ -1,0 +1,33 @@
+---
+// Rakam şeridi (ana sayfa hero'su ve Hakkımızda girişi, koyu zemin): mobilde 2×2, masaüstünde 4 sütun;
+// aralarında ince çizgiler. yerTutucu: etiket [YER TUTUCU] etiketi olarak gösterilir (ör. garanti); etiket
+// satır sonunda bölünmez, sığmazsa bütün olarak alt satıra geçer.
+interface Rakam {
+  deger: string;
+  etiket: string;
+  yerTutucu?: boolean;
+}
+interface Props {
+  rakamlar: Rakam[];
+  class?: string;
+}
+const { rakamlar, class: sinif = 'mt-12 lg:mt-16' } = Astro.props;
+
+const rakamSinifi = (i: number) => [
+  'pt-5.5 pb-6.5 lg:px-6 lg:pt-7 lg:pb-8',
+  i % 2 === 0 ? 'pr-4' : 'border-l border-cizgi-k pl-5',
+  i >= 2 && 'border-t border-cizgi-k lg:border-t-0',
+  i === 0 ? 'lg:pl-0' : 'lg:border-l',
+];
+---
+
+<div class:list={['grid grid-cols-2 border-t border-cizgi-k lg:grid-cols-4', sinif]}>
+  {
+    rakamlar.map((r, i) => (
+      <div class:list={rakamSinifi(i)}>
+        <b class="block text-26 leading-[1.1] font-semibold tracking-[-0.015em] lg:text-30">{r.deger}</b>
+        <span class="mt-1.5 block text-14 text-sis">{r.yerTutucu ? <span class="yer-tutucu inline-block">{r.etiket}</span> : r.etiket}</span>
+      </div>
+    ))
+  }
+</div>

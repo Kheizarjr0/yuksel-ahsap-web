@@ -1,17 +1,61 @@
 ---
+// İletişim (Faz 5). Sayfanın ana içeriği keşif bölümü (#kesif): başlık h1, solda iletişim listesi, sağda form
+// (mobilde başlık → form → liste). Bilgiler src/data/firma.json'dan.
+// Atölye ve harita bölümü, açık adres VE harita linki firma.json'a girilene kadar hiç basılmaz (yer tutucu kutu
+// yayında görünmesin). Gelince Google Haritalar adresten gömülür; "Yol tarifi alın" harita linkine gider.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KesifBolumu from '../components/KesifBolumu.astro';
+import BolumBaslik from '../components/BolumBaslik.astro';
 import firma from '../data/firma.json';
+import { yerTutucuMu } from '../lib/iletisim';
+
+const baslik = `İletişim ve Ücretsiz Keşif | ${firma.kisaAd}`;
+const aciklama = `${firma.kisaAd}'a telefon, WhatsApp ya da keşif formuyla ulaşın. ${firma.hizmetBolgesi}'nde bungalov, çatı ve teras için ücretsiz keşif.`;
+
+const { acikAdres, ilce, il, haritaLinki } = firma.adres;
+const haritaVar = !yerTutucuMu(acikAdres) && !yerTutucuMu(haritaLinki);
+const adresMetni = [acikAdres, [ilce, il].filter((d) => !yerTutucuMu(d)).join(' / ')].filter(Boolean).join(', ');
+// Anahtar gerektirmeyen gömme adresi. İstenirse Google Haritalar'ın "Haritayı yerleştir" linkiyle değiştirilebilir.
+const gommeAdresi = `https://maps.google.com/maps?q=${encodeURIComponent(adresMetni)}&output=embed`;
+const saatVar = !yerTutucuMu(firma.calismaSaatleri);
 ---
 
-<BaseLayout title="İletişim">
-  <h1>İletişim</h1>
-  <p>Sayfa iskeleti. WhatsApp butonu, harita ve teklif formu Faz 5'te eklenecek.</p>
-  <dl>
-    <dt>Telefon</dt><dd>{firma.telefon.goruntu}</dd>
-    <dt>WhatsApp</dt><dd>{firma.whatsapp.numara}</dd>
-    <dt>E-posta</dt><dd>{firma.eposta}</dd>
-    <dt>Adres</dt><dd>{firma.adres.acikAdres}</dd>
-    <dt>Çalışma saatleri</dt><dd>{firma.calismaSaatleri}</dd>
-    <dt>Instagram</dt><dd>{firma.instagram.ad}</dd>
-  </dl>
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <KesifBolumu
+    sayfaBasi
+    iletisim
+    baslik="Ücretsiz keşif isteyin."
+    giris="Formu doldurun ya da doğrudan arayın. Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz."
+  />
+
+  {
+    haritaVar && (
+      <section class="py-bolum" id="atolye" aria-labelledby="atolye-baslik">
+        <div class="kap">
+          <div class="grid grid-cols-12 gap-x-olu gap-y-10 lg:items-center">
+            <div class="col-span-full aspect-16/10 overflow-hidden rounded-kart bg-tas shadow-golge lg:col-span-7">
+              <iframe
+                src={gommeAdresi}
+                title="Atölyenin haritadaki yeri"
+                class="size-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <div class="col-span-full lg:col-span-4 lg:col-start-9">
+              <BolumBaslik id="atolye-baslik" class="" baslik="Atölye" giris={adresMetni} />
+              {saatVar && (
+                <p class="mt-5 text-16 text-metin-2">
+                  <b class="font-semibold text-antrasit">Çalışma saatleri:</b>{' '}{firma.calismaSaatleri}
+                </p>
+              )}
+              <a href={haritaLinki} target="_blank" rel="noopener" class="btn btn-koyu mt-8">
+                Yol tarifi alın
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

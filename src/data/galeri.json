@@ -1,0 +1,39 @@
+{
+  "_aciklama": "Projeler sayfası galerisi. Sıra: en güçlü fotoğraflar önce. hizmet: büyük görüntüdeki ve kartın altındaki ad (sadece hizmet adı; yer, yıl, ölçü, müşteri yazılmaz). etiketler: hangi filtrelerde görüneceği. konum: 4:5 karedeki kadraj. buyukKirp: büyük görüntüde kırpma (14: alttaki inşaat artığı dışarıda). Galeride yok: 7 (karanlık, zayıf), 9 (6 ile önce/sonra gibi okunur), 17 (ekran görüntüsü, düşük çözünürlük).",
+  "filtreler": [
+    { "id": "bungalov-ev", "ad": "Bungalov" },
+    { "id": "anahtar-teslim", "ad": "Anahtar teslim" },
+    { "id": "cati", "ad": "Çatı" },
+    { "id": "cati-ve-teras-kapatma", "ad": "Çatı ve teras kapatma" },
+    { "id": "teras-kaplama", "ad": "Teras kaplama" },
+    { "id": "ic-mekan", "ad": "İç mekân" }
+  ],
+  "fotolar": [
+    { "no": 4, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev", "teras-kaplama"] },
+    { "no": 16, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev", "teras-kaplama"], "konum": "75% 50%" },
+    { "no": 19, "hizmet": "anahtar-teslim", "etiketler": ["anahtar-teslim"], "konum": "60% 50%" },
+    { "no": 2, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev"] },
+    { "no": 1, "hizmet": "cati-ve-teras-kapatma", "etiketler": ["cati-ve-teras-kapatma", "teras-kaplama"] },
+    { "no": 11, "hizmet": "anahtar-teslim", "etiketler": ["anahtar-teslim"] },
+    { "no": 3, "hizmet": "anahtar-teslim", "etiketler": ["anahtar-teslim", "cati-ve-teras-kapatma"] },
+    { "no": 12, "hizmet": "ic-mekan", "etiketler": ["anahtar-teslim", "ic-mekan"] },
+    { "no": 23, "hizmet": "cati", "etiketler": ["cati", "bungalov-ev"] },
+    { "no": 8, "hizmet": "cati", "etiketler": ["cati"], "konum": "40% 50%" },
+    { "no": 15, "hizmet": "teras-kaplama", "etiketler": ["teras-kaplama"] },
+    { "no": 6, "hizmet": "ic-mekan", "etiketler": ["anahtar-teslim", "ic-mekan"] },
+    { "no": 5, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev"] },
+    { "no": 18, "hizmet": "anahtar-teslim", "etiketler": ["anahtar-teslim"] },
+    {
+      "no": 14,
+      "hizmet": "anahtar-teslim",
+      "etiketler": ["anahtar-teslim"],
+      "konum": "40% 50%",
+      "buyukKirp": { "oran": 1.7778, "konum": "50% 0%" }
+    },
+    { "no": 13, "hizmet": "ic-mekan", "etiketler": ["anahtar-teslim", "ic-mekan"] },
+    { "no": 21, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev"] },
+    { "no": 22, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev", "cati"], "konum": "55% 50%" },
+    { "no": 20, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev"], "konum": "70% 50%" },
+    { "no": 10, "hizmet": "bungalov-ev", "etiketler": ["bungalov-ev"], "konum": "50% 30%" }
+  ]
+}

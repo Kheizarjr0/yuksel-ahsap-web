@@ -1,8 +1,27 @@
 ---
+// Projeler (Faz 5). Bölümler: sayfa başlığı (antrasit, bar içinde) → galeri (kireç) → keşif (antrasit).
+// Galeri verisi ve filtreler: src/data/galeri.json. Kurallar: TASARIM.md "Galeri".
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SayfaBasligi from '../components/SayfaBasligi.astro';
+import Galeri from '../components/Galeri.astro';
+import KesifBolumu from '../components/KesifBolumu.astro';
+import firma from '../data/firma.json';
+
+const baslik = `Projeler: Bungalov, Çatı ve Teras Örnekleri | ${firma.kisaAd}`;
+const aciklama = `${firma.hizmetBolgesi}'nde yaptığımız bungalov, anahtar teslim ev, çatı, pergola ve teras işlerinden fotoğraflar. Hizmete göre süzün.`;
 ---
 
-<BaseLayout title="Projeler">
-  <h1>Projeler</h1>
-  <p>Galeri iskeleti. Hizmete göre filtre ve lightbox Faz 5'te eklenecek.</p>
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <SayfaBasligi
+    baslik="Yaptığımız işlerden kareler."
+    giris="Bungalovdan çatıya, terastan iç mekâna. Hizmete göre süzebilir, fotoğrafa dokunup büyütebilirsiniz."
+  />
+
+  <section class="py-bolum" aria-label="Proje fotoğrafları">
+    <div class="kap">
+      <Galeri />
+    </div>
+  </section>
+
+  <KesifBolumu />
 </BaseLayout>

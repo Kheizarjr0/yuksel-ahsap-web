@@ -40,6 +40,12 @@ başındaki yorumda yazar). Yerine:
 - Hiçbir şey gelmezse iki kireç bölüm yan yana gelmesin diye malzemeler taş, diğer hizmetler kireç olur:
   giriş → neler dahil (kireç) → malzemeler (taş) → diğer hizmetler (kireç) → keşif. Örnek: /hizmetler/cati/.
 
+Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücretsiz keşif" → #kesif):
+- Projeler: sayfa başlığı (antrasit) → galeri (kireç) → keşif (antrasit).
+- Hakkımızda: giriş + rakam şeridi (antrasit) → nasıl çalışıyoruz (kireç) → atölye (taş) → keşif (antrasit).
+- İletişim: keşif bölümü sayfanın ana içeriği (antrasit, h1) → atölye ve harita (kireç; sadece adres ve harita
+  linki firma.json'a girilince basılır, yer tutucu kutu yayında görünmez).
+
 ## Tipografi
 - Tek aile: Familjen Grotesk (zaten kurulu). Başlıklar 600, metin 400.
 - h1: clamp(44px, 7.2vw, 80px), satır 1.04. h2: clamp(34px, 4.4vw, 52px). h3: 22px (büyük kartta 26px).
@@ -149,13 +155,32 @@ başındaki yorumda yazar). Yerine:
   Form için sunucu yok: gönderince bilgiler hazır bir WhatsApp mesajına dönüştürülüp wa.me linki açılır
   (numara firma.json'dan). Bu yüzden KVKK/veritabanı gerekmez; ziyaretçi mesajı WhatsApp'ta görüp gönderir.
   Bileşen tek olsun (KesifFormu.astro, bölüm KesifBolumu.astro); hizmet sayfalarında ve İletişim sayfasında da
-  aynısı kullanılır. Hizmet sayfasında formda o hizmet baştan seçili gelir.
+  aynısı kullanılır. Hizmet sayfasında formda o hizmet baştan seçili gelir. İletişim sayfasında sayfanın ilk
+  bölümüdür: başlık h1 ("Ücretsiz keşif isteyin.", hero tipografisi, saçak çizgisi yok), 3 adım yerine iletişim listesi.
+- **Sayfa başlığı (SayfaBasligi.astro):** fotoğrafsız koyu bölüm, üst bar içinde; hero'nun metin sütunu (1-7):
+  h1 + giriş. Sayfanın asıl görseli altındaki içerik olduğunda (Projeler).
+- **Galeri (Galeri.astro, veri src/data/galeri.json):** filtre çipleri + proje ızgarası (4:5, gölgeli, 14 px etiket;
+  masaüstü 3, mobil/tablet 2 sütun; hover'da %3 yakınlaşma) + büyük görüntü.
+  Çip: 44 px yükseklik, tam yuvarlak, beyaz zemin + ince çizgi; seçili çip antrasit zemin, beyaz yazı. Her çipte
+  fotoğraf sayısı. Mobil ve tablette yatay kaydırılır (kenara taşar), masaüstünde sığmazsa alt satıra geçer.
+  Seçili filtre adreste (?hizmet=<slug>). Bir fotoğraf birden fazla filtrede olabilir.
+  Kart altındaki ve büyük görüntüdeki açıklama SADECE hizmet adı (yer, yıl, ölçü, müşteri adı yazılmaz).
+  Büyük görüntü: tam ekran antrasit <dialog>; fotoğraf ekrana sığar (kendi boyutundan büyümez), 12 px köşe;
+  altta önceki / hizmet adı + "3 / 9" / sonraki, sağ üstte kapat (48 px yuvarlak butonlar). Sadece seçili
+  filtredeki kareler arasında ←/→, parmakla kaydırma ve butonlarla gezilir, sondan başa döner. Esc, kapat ya da
+  fotoğrafın dışına dokunmak kapatır; odak en son bakılan kareye döner. Geçiş animasyonu yok.
+  Gerekirse büyük görüntüde kırpma (galeri.json buyukKirp; 14: alttaki inşaat artığı dışarıda, 16:9).
+- **Rakam şeridi (RakamSeridi.astro):** ana sayfa hero'su ve Hakkımızda girişi (HizmetGiris rakamlar ile).
+- **İletişim listesi (IletisimListesi.astro):** İletişim sayfasında keşif bölümünün solunda (form sağda; mobilde
+  başlık → form → liste). Telefon, WhatsApp, e-posta, atölye adresi, çalışma saatleri; 14 px etiket + 18 px değer,
+  ince çizgilerle ayrılmış satırlar (≥44 px). Bilgi yer tutucuysa etiket görünür ve link üretilmez.
 - **Mobil alt çubuk:** WhatsApp (amber) + Arayın, ekranın altında sabit.
 - **Alt bilgi:** #171b1e zemin. Masaüstünde marka (sütun 1-5) + Hizmetler (2) + Sayfalar (2) + İletişim (3) = 12;
   mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı.
   Linklerin dokunma alanı 44 px (24 px satır + üstte/altta 10 px); başlık altı ve sütun sonu boşlukları değişmedi.
 - **Yer tutucu etiketi:** `[YER TUTUCU: ...]` ve `[DOĞRULANACAK]` metnin içinde küçük satır içi etiket
   (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk, 3 px köşe). Tam genişlik şerit değil.
+  Dar sütunda (rakam şeridi, künye) satır sonunda bölünmesin: `inline-block` (sığmazsa bütün olarak alt satıra).
 
 ## "Ücretsiz keşif" butonlarının gittiği yer
 - Sayfada keşif bölümü (`id="kesif"`) varsa: aynı sayfadaki `#kesif` bölümüne kaydırır (ana sayfa, hizmet sayfaları).

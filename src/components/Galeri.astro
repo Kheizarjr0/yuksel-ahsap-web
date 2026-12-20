@@ -1,0 +1,237 @@
+---
+// Projeler galerisi (TASARIM.md "Galeri"): hizmete göre filtre çipleri + proje ızgarası + büyük görüntü (lightbox).
+// Veri: src/data/galeri.json (sıra, filtreler, kadraj; hangi fotoğrafların olmadığı ve nedeni orada yazıyor).
+//
+// - Çipler: 44 px, sayılı; mobil ve tablette yatay kaydırılır (kenara taşar), masaüstünde sığmazsa alt satıra geçer.
+//   Seçili filtre adreste: /projeler/?hizmet=cati (hizmet sayfalarından doğrudan o filtreye link verilebilir).
+// - Izgara: ana sayfadaki proje ızgarası (4:5, gölgeli, altında 14 px etiket); masaüstünde 3, mobil/tablette 2 sütun.
+// - Büyük görüntü: <dialog>. Sadece seçili filtredeki fotoğraflar arasında ←/→, kaydırma (parmak) ve butonlarla
+//   gezilir (sona gelince başa döner); Esc, kapat butonu ya da fotoğrafın dışına dokunmak kapatır, odak açılan
+//   fotoğrafa döner. Açıklama sadece hizmet adı + "3 / 9". JavaScript yoksa her kare büyük dosyaya giden bir link.
+import Foto from './Foto.astro';
+import Ikon from './Ikon.astro';
+import { foto } from '../lib/foto';
+import galeri from '../data/galeri.json';
+
+const ad = (id: string) => galeri.filtreler.find((f) => f.id === id)?.ad ?? id;
+const filtreler = [{ id: 'tumu', ad: 'Tümü' }, ...galeri.filtreler].map((f) => ({
+  ...f,
+  sayi: f.id === 'tumu' ? galeri.fotolar.length : galeri.fotolar.filter((p) => p.etiketler.includes(f.id)).length,
+}));
+const kareler = galeri.fotolar.map((p) => {
+  const f = foto(p.no);
+  const kirp = (p as { buyukKirp?: { oran: number; konum: string } }).buyukKirp;
+  return { ...p, f, enBuyuk: f.srcset.split(', ').at(-1)!.split(' ')[0], hizmetAdi: ad(p.hizmet), kirp };
+});
+// Karenin ekrandaki genişliği (ana sayfadaki proje ızgarasıyla aynı).
+const BOYUT = '(min-width: 1320px) 392px, (min-width: 1024px) calc(33.33vw - 48px), calc(50vw - 28px)';
+const cip =
+  'group inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-cizgi bg-white px-4.5 text-15 font-semibold whitespace-nowrap text-antrasit transition-colors hover:border-antrasit aria-pressed:border-antrasit aria-pressed:bg-antrasit aria-pressed:text-white motion-reduce:transition-none';
+const yuvarlakButon =
+  'grid size-12 place-items-center rounded-full border border-cizgi-k transition-colors hover:border-white motion-reduce:transition-none';
+---
+
+<div data-galeri>
+  <div
+    class="-mx-pad mb-8 flex gap-2 overflow-x-auto px-pad [scrollbar-width:none] lg:mx-0 lg:mb-10 lg:flex-wrap lg:overflow-visible lg:px-0"
+    role="group"
+    aria-label="Hizmete göre süzün"
+  >
+    {
+      filtreler.map((f) => (
+        <button type="button" class={cip} data-filtre={f.id} aria-pressed={f.id === 'tumu' ? 'true' : 'false'}>
+          {f.ad}{' '}
+          <span class="font-normal text-metin-2 group-aria-pressed:text-sis">{f.sayi}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="sr-only" aria-live="polite" data-durum></p>
+
+  <ul class="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-3 lg:gap-x-olu lg:gap-y-10">
+    {
+      kareler.map((k) => (
+        <li data-etiketler={k.etiketler.join(' ')}>
+          <figure>
+            <a
+              href={k.enBuyuk}
+              class="group block aspect-4/5 overflow-hidden rounded-kart bg-tas shadow-golge"
+              aria-haspopup="dialog"
+              data-foto
+              data-srcset={k.f.srcset}
+              data-w={k.f.width}
+              data-h={k.f.height}
+              data-hizmet={k.hizmetAdi}
+              data-kirp-oran={k.kirp?.oran}
+              data-kirp-konum={k.kirp?.konum}
+            >
+              <Foto
+                no={k.no}
+                sizes={BOYUT}
+                konum={k.konum}
+                class="transition-[scale] duration-600 group-hover:scale-103 motion-reduce:transition-none"
+              />
+            </a>
+            <figcaption class="mt-3.5 text-14 text-metin-2">{k.hizmetAdi}</figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog
+    class="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-antrasit p-0 text-white backdrop:bg-antrasit"
+    aria-label="Büyük fotoğraf"
+    data-lightbox
+  >
+    <div class="grid h-full grid-rows-[auto_minmax(0,1fr)_auto]">
+      <div class="kap flex w-full justify-end pt-3 lg:pt-5">
+        <button type="button" class={yuvarlakButon} aria-label="Kapat" data-kapat>
+          <Ikon ad="kapat" class="size-6" />
+        </button>
+      </div>
+      <!-- Fotoğrafın boyutu betikte hesaplanır (ekrana sığar, kendi boyutundan büyümez; kırpılacaksa o oranda). -->
+      <div class="flex min-h-0 items-center justify-center px-pad py-4 select-none [touch-action:pan-y_pinch-zoom]" data-sahne>
+        <img alt="" draggable="false" decoding="async" class="rounded-kart object-cover" data-buyuk />
+      </div>
+      <div
+        class="kap grid w-full grid-cols-[48px_1fr_48px] items-center gap-4 pb-[max(16px,env(safe-area-inset-bottom))] lg:pb-6"
+      >
+        <button type="button" class={yuvarlakButon} aria-label="Önceki fotoğraf" data-onceki>
+          <Ikon ad="ok" class="size-5 rotate-180" />
+        </button>
+        <p class="text-center" aria-live="polite">
+          <b class="block text-18 font-semibold" data-etiket></b>
+          <span class="mt-0.5 block text-14 text-sis" data-sayac></span>
+        </p>
+        <button type="button" class={yuvarlakButon} aria-label="Sonraki fotoğraf" data-sonraki>
+          <Ikon ad="ok" class="size-5" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const kok = document.querySelector<HTMLElement>('[data-galeri]');
+  if (kok) {
+    // ---------- Filtre ----------
+    const cipler = [...kok.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
+    const ogeler = [...kok.querySelectorAll<HTMLLIElement>('[data-etiketler]')];
+    const durum = kok.querySelector<HTMLElement>('[data-durum]')!;
+
+    const suz = (id: string, kullanici: boolean) => {
+      if (!cipler.some((c) => c.dataset.filtre === id)) id = 'tumu';
+      cipler.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filtre === id)));
+      let sayi = 0;
+      for (const li of ogeler) {
+        const gorunur = id === 'tumu' || li.dataset.etiketler!.split(' ').includes(id);
+        li.hidden = !gorunur;
+        if (gorunur) sayi++;
+      }
+      if (!kullanici) return;
+      durum.textContent = `${sayi} fotoğraf`;
+      const adres = new URL(location.href);
+      if (id === 'tumu') adres.searchParams.delete('hizmet');
+      else adres.searchParams.set('hizmet', id);
+      history.replaceState(history.state, '', adres);
+    };
+    cipler.forEach((c) => c.addEventListener('click', () => suz(c.dataset.filtre!, true)));
+    const ilkFiltre = new URLSearchParams(location.search).get('hizmet');
+    if (ilkFiltre) suz(ilkFiltre, false);
+
+    // ---------- Büyük görüntü ----------
+    const pencere = kok.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+    const sahne = pencere.querySelector<HTMLElement>('[data-sahne]')!;
+    const resim = pencere.querySelector<HTMLImageElement>('[data-buyuk]')!;
+    const etiket = pencere.querySelector<HTMLElement>('[data-etiket]')!;
+    const sayac = pencere.querySelector<HTMLElement>('[data-sayac]')!;
+    let liste: HTMLAnchorElement[] = [];
+    let sira = 0;
+
+    const boyutla = () => {
+      const d = liste[sira].dataset;
+      const st = getComputedStyle(sahne);
+      const genislik = sahne.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+      const yukseklik = sahne.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+      const oran = Number(d.kirpOran) || Number(d.w) / Number(d.h);
+      const g = Math.max(0, Math.min(genislik, yukseklik * oran, Number(d.w)));
+      resim.style.width = `${g}px`;
+      resim.style.height = `${g / oran}px`;
+      resim.sizes = `${Math.round(g)}px`;
+    };
+
+    const goster = (i: number) => {
+      sira = (i + liste.length) % liste.length;
+      const a = liste[sira];
+      const d = a.dataset;
+      boyutla();
+      resim.style.objectPosition = d.kirpKonum ?? '';
+      resim.alt = a.querySelector('img')?.alt ?? '';
+      resim.srcset = d.srcset!;
+      resim.src = a.href;
+      etiket.textContent = d.hizmet!;
+      sayac.textContent = `${sira + 1} / ${liste.length}`;
+      // Komşu kareleri önceden yükle (geçiş beklemesiz olsun).
+      for (const k of [sira + 1, sira - 1]) {
+        const b = liste[(k + liste.length) % liste.length];
+        const on = new Image();
+        on.sizes = resim.sizes;
+        on.srcset = b.dataset.srcset!;
+      }
+    };
+
+    kok.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-foto]');
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      liste = ogeler.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLAnchorElement>('a[data-foto]')!);
+      document.documentElement.style.overflow = 'hidden';
+      pencere.showModal();
+      goster(liste.indexOf(a));
+    });
+
+    pencere.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      resim.removeAttribute('srcset');
+      resim.removeAttribute('src');
+      // Odak, en son bakılan kareye döner (filtre içinde başka kareye geçildiyse o kareye).
+      const a = liste[sira];
+      a?.focus({ preventScroll: true });
+      a?.scrollIntoView({ block: 'nearest' });
+    });
+
+    pencere.querySelector('[data-kapat]')!.addEventListener('click', () => pencere.close());
+    pencere.querySelector('[data-onceki]')!.addEventListener('click', () => goster(sira - 1));
+    pencere.querySelector('[data-sonraki]')!.addEventListener('click', () => goster(sira + 1));
+    pencere.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goster(sira + 1);
+      else if (e.key === 'ArrowLeft') goster(sira - 1);
+      else return;
+      e.preventDefault();
+    });
+    addEventListener('resize', () => pencere.open && boyutla());
+
+    // Parmakla (ya da fareyle) yatay kaydırma: 50 px'ten uzun ve yataya yakın hareket bir kare ilerletir.
+    let basla: { x: number; y: number } | null = null;
+    let hareket = false;
+    sahne.addEventListener('pointerdown', (e) => {
+      basla = { x: e.clientX, y: e.clientY };
+      hareket = false;
+    });
+    sahne.addEventListener('pointerup', (e) => {
+      if (!basla) return;
+      const dx = e.clientX - basla.x;
+      const dy = e.clientY - basla.y;
+      basla = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) goster(sira + (dx < 0 ? 1 : -1));
+      hareket = Math.abs(dx) > 10 || Math.abs(dy) > 10;
+    });
+    sahne.addEventListener('pointercancel', () => (basla = null));
+    // Fotoğrafın dışındaki boş alana dokunmak kapatır (kaydırma hareketinin sonu sayılmaz).
+    sahne.addEventListener('click', (e) => {
+      if (!hareket && e.target === sahne) pencere.close();
+      hareket = false;
+    });
+  }
+</script>
