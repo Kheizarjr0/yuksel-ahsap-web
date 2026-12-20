@@ -12,6 +12,7 @@ Bu dosyayı her oturumun başında oku. Projeyi yürüten: Mahir (bilgisayar mü
 - Çalışma: her gün açık ("Haftanın 7 günü", schema'da Mo-Su).
 - Logo yok: şimdilik yazı (wordmark) logo kullan.
 - Hizmet bölgesi: Marmara merkezli, Türkiye'nin her iline gidiyor ("81 il"; schema'da areaServed Türkiye).
+- Keşif 81 ilin hepsinde ücretsiz (firma doğruladı): bunu öne çıkar.
 - Tecrübe: 20 yıl. Tamamlanan proje: 100'ün üzerinde ("100+ proje").
 - Garanti: her iş garantili, süre işin türüne göre belirleniyor. Sayı yazma.
 - Teslim süresi: bungalov ve anahtar teslimde ortalama 40-60 gün. Başka hizmette süre yazma.
@@ -32,7 +33,8 @@ Bu dosyayı her oturumun başında oku. Projeyi yürüten: Mahir (bilgisayar mü
 
 ## Malzeme bilgisi
 Firmadan geldi (Faz 7). Yalnızca bunları yaz; başka malzeme (shingle, kiremit, thermowood, kompozit, polikarbonat...) ekleme.
-- Bungalov iskeleti: sarı çam.
+- Bungalov iskeleti: sarı çam. Yalnızca bungalov için kesin: anahtar teslimde iskelet ahşabı müşteriye göre seçiliyor;
+  bungalovdan bahsetmeyen genel metinlerde "ahşap iskelet" yaz.
 - Dış kaplama: çam (müşterinin isteğine göre değişebilir).
 - Çatı kaplaması: trapez sac veya kenet sac.
 - Teras kaplama: ladin veya sarı çam lambri.
@@ -47,6 +49,8 @@ Firmadan geldi (Faz 7). Yalnızca bunları yaz; başka malzeme (shingle, kiremit
 - Astro + Tailwind, statik site, Türkçe (lang="tr").
 - Sayfalar: Ana sayfa, Hizmetler (5 alt sayfa), Projeler/Galeri, Hakkımızda, İletişim.
 - Görseller: kaynak/fotograflar → işlenmiş halleri src/assets altına; WebP, 400/800/1600 px, EXIF silinmiş.
+- Testler: `npm run test` (derler; dist üzerinde statik kontroller, sonra kendi açtığı önizleme sunucusunda tarayıcı
+  testleri; dosyalar scripts/test/). Her değişiklikten sonra çalıştır; yeni kural gelince testine de ekle.
 - İletişim bilgileri tek yerde: src/data/firma.json (şimdilik yer tutucu).
 - Yayın: Cloudflare Pages veya Netlify (ücretsiz). Alan adı sonra seçilecek.
 - Gemini CLI bu bilgisayarda kurulu (`agy` ile erişiliyor): fotoğraf değerlendirmesinde ikinci görüş için kullanılabilir.

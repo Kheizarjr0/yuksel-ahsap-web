@@ -32,9 +32,10 @@ const adimlar = [
   { no: 3, baslik: 'Teslim', metin: 'Son kontroller yapılır, anahtarı alıp taşınırsınız.', konum: '50% 35%' },
 ];
 
-// Firmadan gelen malzemeler (Faz 7). İç kaplama için bilgi gelmedi: kartı yok, yerine vernik.
+// Firmadan gelen malzemeler (Faz 7). Anahtar teslimde iskelet ahşabı müşteriye göre seçiliyor (sarı çam yalnızca
+// bungalovda kesin). İç kaplama için bilgi gelmedi: kartı yok, yerine vernik.
 const malzemeler = [
-  { baslik: 'Taşıyıcı iskelet', secenekler: 'Sarı çam.' },
+  { baslik: 'Taşıyıcı iskelet', secenekler: 'Ahşap cinsi isteğinize göre seçilir.' },
   { baslik: 'Dış kaplama', secenekler: 'Çam; isteğinize göre değişebilir.' },
   { baslik: 'Çatı örtüsü', secenekler: 'Trapez ya da kenet sac.' },
   { baslik: 'Yüzey koruma', secenekler: 'Ahşap yüzeyler vernikle korunur.' },
@@ -71,8 +72,8 @@ const malzemeler = [
 
   <!-- ================= MALZEMELER ================= -->
   <MalzemeKartlari
-    baslik="İskeleti sarı çamdan kurarız."
-    giris="Dış kaplama çamdır, isteğinize göre değişebilir. Çatıya trapez ya da kenet sac koyarız."
+    baslik="Malzemeyi sizinle seçeriz."
+    giris="İskelet ahşabından dış kaplamaya kadar malzemeyi isteğinize göre birlikte belirleriz. Çatıya trapez ya da kenet sac koyar, ahşap yüzeyleri vernikle koruruz."
     malzemeler={malzemeler}
   />
 
