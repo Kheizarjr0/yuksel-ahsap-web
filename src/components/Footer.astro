@@ -1,5 +1,6 @@
 ---
 // Alt bilgi. İletişim bilgileri firma.json'dan (e-posta ve açık adres yok: satırları da yok).
+// © satırında resmi ad (Yüksel Ahşap Bungalov); logoda tam ad.
 import firma from '../data/firma.json';
 import hizmetler from '../data/hizmetler.json';
 import Logo from './Logo.astro';
@@ -65,7 +66,7 @@ const yil = new Date().getFullYear();
         ))
       }
 
-      <p class="col-span-full mt-6 border-t border-cizgi-k pt-6 text-14 text-sis">© {yil} {firma.ad}</p>
+      <p class="col-span-full mt-6 border-t border-cizgi-k pt-6 text-14 text-sis">© {yil} {firma.resmiAd}</p>
     </div>
   </div>
 </footer>

@@ -175,7 +175,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
   18 px değer, ince çizgilerle ayrılmış satırlar (≥44 px). E-posta ve adres yok.
 - **Mobil alt çubuk:** WhatsApp (amber) + Arayın, ekranın altında sabit.
 - **Alt bilgi:** #171b1e zemin. Masaüstünde marka (sütun 1-5) + Hizmetler (2) + Sayfalar (2) + İletişim (3) = 12;
-  mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı.
+  mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı (resmi ad: Yüksel Ahşap Bungalov).
   Linklerin dokunma alanı 44 px (24 px satır + üstte/altta 10 px); başlık altı ve sütun sonu boşlukları değişmedi.
 - **Yer tutucu etiketi:** Faz 7'de bütün bilgiler geldi; etiket, `.yer-tutucu` sınıfı ve renkleri kaldırıldı.
   Yeniden gerekirse: metnin içinde küçük satır içi etiket (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk,

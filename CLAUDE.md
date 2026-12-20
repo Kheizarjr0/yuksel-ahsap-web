@@ -4,7 +4,7 @@ Bu dosyayı her oturumun başında oku. Projeyi yürüten: Mahir (bilgisayar mü
 
 ## Firma
 - Kısa ad: **Yüksel Ahşap**. Tam ad: **Yüksel Ahşap & Bungalov**. Logo ve başlıkta tam adı, metin içinde yerine göre kısa adı kullan.
-  Resmi ad: **Yüksel Ahşap Bungalov** (yalnızca künye ve schema'da).
+  Resmi ad: **Yüksel Ahşap Bungalov** (yalnızca künye, schema ve alt bilgideki © satırında).
 - Bilgiler firma sahibinden geldi (Faz 7); hepsi src/data/firma.json'da. Burada olmayanı uydurma.
 - Telefon ve WhatsApp aynı: 0543 865 98 66 (tel:+905438659866, wa.me/905438659866).
 - Instagram: @yukselahsapbungalov (https://www.instagram.com/yukselahsapbungalov).
