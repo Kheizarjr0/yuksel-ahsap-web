@@ -1,0 +1,35 @@
+---
+// "Neler dahil" (TASARIM.md, hizmet sayfası bölüm sırası): kireç zemin. Solda 4:5 gölgeli foto (sütun 1-5),
+// sağda başlık bloğu + ince çizgili özellik listesi (sütun 7-12), dikey ortalı. Ana sayfadaki ekip bölümüyle aynı ızgara.
+// Mobilde foto 4:5, tablette (768-1023) 16:10, metin altta.
+// kadraj: object-position / yakınlaştırma sınıfları (sadece kırpma). Yakınlaştırma varsa `buyutme` aynı katsayı
+// olmalı ki tarayıcı srcset'ten yeterince büyük sürümü seçsin. Tablet kırpımı farklıysa md:max-lg: ile verilir.
+import BolumBaslik from './BolumBaslik.astro';
+import OzellikListesi from './OzellikListesi.astro';
+import Foto from './Foto.astro';
+import { olcekliBoyut } from '../lib/foto';
+
+interface Props {
+  baslik: string;
+  giris: string;
+  ogeler: { baslik: string; metin: string; yerTutucu?: boolean; etiket?: string }[];
+  foto: { no: number; kadraj?: string; buyutme?: number };
+}
+const { baslik, giris, ogeler, foto } = Astro.props;
+
+const BOYUT = '(min-width: 1320px) 498px, (min-width: 1024px) calc(41.67vw - 52px), calc(100vw - 40px)';
+---
+
+<section class="py-bolum" id="dahil" aria-labelledby="dahil-baslik">
+  <div class="kap">
+    <div class="grid grid-cols-12 gap-x-olu gap-y-10 lg:items-center">
+      <div class="col-span-full aspect-4/5 overflow-hidden rounded-kart bg-tas shadow-golge md:aspect-16/10 lg:col-span-5 lg:aspect-4/5">
+        <Foto no={foto.no} sizes={olcekliBoyut(BOYUT, foto.buyutme)} class={foto.kadraj} />
+      </div>
+      <div class="col-span-full lg:col-span-6 lg:col-start-7">
+        <BolumBaslik id="dahil-baslik" class="" baslik={baslik} giris={giris} />
+        <OzellikListesi ogeler={ogeler} />
+      </div>
+    </div>
+  </div>
+</section>

@@ -12,7 +12,7 @@ interface Props {
   ad: string;
   baslik: string;
   giris: string;
-  /** Mobil fotoğraf (4:5) ve ≥768 px fotoğraf (16:10 / 7:5) numaraları. */
+  /** Mobil fotoğraf (4:5) ve ≥768 px fotoğraf (16:10 / 7:5) numaraları. Aynıysa tek <img> basılır. */
   foto: { mobil: number; genis: number };
   alt: string;
   /** Fotoğrafın kadrajı için object-position sınıfları, ör. "object-[50%_40%] md:object-[50%_60%]". */
@@ -21,6 +21,8 @@ interface Props {
   whatsappMesaji?: string;
 }
 const { ad, baslik, giris, foto, alt, kadraj, whatsappMesaji } = Astro.props;
+const GENIS = '(min-width: 1320px) 710px, (min-width: 1024px) calc(58.33vw - 60px), calc(100vw - 40px)';
+const tekFoto = foto.mobil === foto.genis;
 ---
 
 <!-- Üst bar sayfa akışında yer kaplamaz ve bu bölümün içinde durur: üst boşluk = bar alanı (70 / 86) + 23 / 51. -->
@@ -61,12 +63,8 @@ const { ad, baslik, giris, foto, alt, kadraj, whatsappMesaji } = Astro.props;
       >
         <Foto
           no={foto.mobil}
-          sizes="calc(100vw - 40px)"
-          masaustu={{
-            no: foto.genis,
-            medya: '(min-width: 768px)',
-            sizes: '(min-width: 1320px) 710px, (min-width: 1024px) calc(58.33vw - 60px), calc(100vw - 40px)',
-          }}
+          sizes={tekFoto ? GENIS : 'calc(100vw - 40px)'}
+          masaustu={tekFoto ? undefined : { no: foto.genis, medya: '(min-width: 768px)', sizes: GENIS }}
           class={kadraj}
           alt={alt}
           oncelikli

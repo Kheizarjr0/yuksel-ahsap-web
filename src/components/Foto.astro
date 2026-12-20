@@ -2,7 +2,7 @@
 // İşlenmiş bir fotoğrafı srcset ile basar (boyutlandırma `npm run fotograf`'ta yapıldı).
 // Fotoğraf, onu saran kutuyu doldurur (size-full + object-cover): oran, köşe ve gölge kutudan gelir.
 // Filtre ve çerçeve yok (TASARIM.md).
-import { foto } from '../lib/foto';
+import { foto, olcekliBoyut } from '../lib/foto';
 
 interface Props {
   no: number;
@@ -10,25 +10,30 @@ interface Props {
   class?: string;
   /** CSS object-position, ör. "50% 40%" */
   konum?: string;
+  /** Yakınlaştırarak kırpma (ör. 1.5). Merkez = konum. Sadece kırpma: işçiliği değiştirmez. sizes kendiliğinden büyütülür. */
+  olcek?: number;
   oncelikli?: boolean;
   alt?: string;
   /** Geniş ekranda başka bir fotoğraf göster (<picture>). medya varsayılanı ≥1024 px. Hero'da: mobil 4, ≥768 px 11. */
   masaustu?: { no: number; sizes: string; medya?: string };
 }
 
-const { no, sizes, class: sinif, konum, oncelikli = false, alt, masaustu } = Astro.props;
+const { no, sizes, class: sinif, konum, olcek, oncelikli = false, alt, masaustu } = Astro.props;
 const f = foto(no);
 const m = masaustu ? foto(masaustu.no) : undefined;
 
 const img = {
   src: f.src,
   srcset: f.srcset,
-  sizes,
+  sizes: olcekliBoyut(sizes, olcek),
   width: f.width,
   height: f.height,
   alt: alt ?? f.alt,
   class: ['size-full object-cover', sinif].filter(Boolean).join(' '),
-  style: konum ? `object-position:${konum}` : undefined,
+  style:
+    [konum && `object-position:${konum}`, olcek && `transform:scale(${olcek});transform-origin:${konum ?? '50% 50%'}`]
+      .filter(Boolean)
+      .join(';') || undefined,
   loading: oncelikli ? 'eager' : 'lazy',
   fetchpriority: oncelikli ? 'high' : 'auto',
   decoding: 'async',

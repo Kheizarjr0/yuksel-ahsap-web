@@ -11,6 +11,7 @@
     "fotograf": "node scripts/fotograf-isle.mjs",
     "ekran": "node scripts/ekran-goruntusu.mjs",
     "karsilastir": "node scripts/karsilastir.mjs",
+    "karsilastir:hizmet": "node scripts/hizmet-karsilastir.mjs",
     "logo": "node scripts/logo-uret.mjs"
   },
   "dependencies": {

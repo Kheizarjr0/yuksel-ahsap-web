@@ -33,6 +33,12 @@ ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). A�
 
 Hizmet sayfası bölüm sırası ve zeminleri: giriş (antrasit) → neler dahil (kireç) → süreç (antrasit) →
 malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit) → footer. Örnek: /hizmetler/bungalov-ev/.
+Süreç şeridi her sayfada zorunlu değil (o hizmete ait dört adımlık fotoğraf yoksa çıkar, nedeni sayfanın
+başındaki yorumda yazar). Yerine:
+- "Bu işten örnekler" (taş) gelirse zeminler aynen sürer: … neler dahil (kireç) → örnekler (taş) → malzemeler
+  (kireç) → diğer hizmetler (taş) … Örnek: /hizmetler/teras-kaplama/.
+- Hiçbir şey gelmezse iki kireç bölüm yan yana gelmesin diye malzemeler taş, diğer hizmetler kireç olur:
+  giriş → neler dahil (kireç) → malzemeler (taş) → diğer hizmetler (kireç) → keşif. Örnek: /hizmetler/cati/.
 
 ## Tipografi
 - Tek aile: Familjen Grotesk (zaten kurulu). Başlıklar 600, metin 400.
@@ -65,6 +71,11 @@ malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit) → footer
   7:5 (masaüstü hero ve hizmet girişi).
   Ev silueti maskesi sadece hero'da.
 - Aynı satırdaki fotoğraflar aynı oranda ve aynı yükseklikte. `object-fit: cover`, gerekirse `object-position`.
+- **Yakınlaştırarak kırpma:** başka hizmetin fotoğrafından bir ayrıntı (deck, saçak) gösterilecekse fotoğraf kutu
+  içinde büyütülür (`scale` + aynı `transform-origin`/`object-position`; ör. teras sayfasında 4 → havuz kenarındaki
+  deck). Sadece kırpmadır, işçiliği değiştirmez. `sizes` aynı katsayıyla büyütülür (`olcekliBoyut`) ki görüntü
+  bulanıklaşmasın. Tablet kırpımı farklıysa `md:max-lg:` ile ayrı verilir.
+- **Bir sayfada bir fotoğraf bir kez.** "Diğer hizmetler" kartlarının kapakları da sayılır (aşağıya bakın).
 - Filtre ve iç çerçeve (outline) yok.
 - **Gölge:** Hero'dan sonraki bütün görseller gölge üstünde durur. Açık zeminde:
   `0 1px 2px rgb(29 34 38/.06), 0 12px 28px -12px rgb(29 34 38/.24), 0 32px 64px -32px rgb(29 34 38/.30)`.
@@ -106,6 +117,12 @@ malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit) → footer
   4 eşit kolon (masaüstü), mobilde yatay kaydırma (kart genişliği %78; tablette %46, iki kart görünür).
 - **Ekip:** solda 4:5 foto (sütun 1-5), sağda metin (sütun 7-12), dikey ortalı. 2x2 özellik listesi, ince çizgilerle.
   Tablette (768-1023 px, tek sütun) foto 16:10 (ilk ekranı doldurmasın). Hizmet sayfalarındaki "Neler dahil" de aynı.
+- **Neler dahil (NelerDahil.astro):** ekip bölümünün ızgarası (foto 1-5, metin 7-12), kireç zemin, başlık bloğu +
+  2x2 özellik listesi. Firmaya sorulacak madde metinden sonra etiket alır (ör. `[DOĞRULANACAK]`).
+- **Bu işten örnekler (Ornekler.astro):** süreç şeridi kurulamayan hizmet sayfalarında, süreç yerine. Taş zemin,
+  proje ızgarasının stili (4:5, gölgeli, altında 14 px etiket). Masaüstünde 3 eşit sütun: başlık bloğu ilk
+  sütunda, iki fotoğraf diğer ikisinde (proje kartıyla aynı genişlik). Mobil ve tablette başlık üstte, fotoğraflar
+  2 sütun. Sadece o işi gerçekten gösteren fotoğraf konur; yoksa bölüm eklenmez.
 - **Hizmet sayfası girişi (HizmetGiris.astro):** ana sayfa hero'sunun ızgarası, ev silueti ve saçak YOK.
   Koyu bölüm, üst bar içinde durur (üst boşluk 137 / 93 px, alt boşluk bölüm boşluğu 128 / 72 px).
   Solda (sütun 1-5) sayfa yolu + h1 + giriş + iki buton (masaüstü; mobilde butonlar alt çubukta).
@@ -113,14 +130,16 @@ malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit) → footer
   dikey bir fotoğraf seçilebilir). Mobilde fotoğraf üstte, metin altta.
   Sayfa yolu h1'in üstünde: "Hizmetler / <hizmet>", 14 px, ikincil renk (sis), "Hizmetler" linkli (dokunma
   alanı 44 px), ayırıcı "/". schema.org BreadcrumbList ile işaretli (microdata; alan adı gerekmez).
-- **Malzeme kartları (MalzemeKartlari.astro):** kireç zemin, başlık bloğu, fotoğrafsız 4 kart. Kart stili hizmet
+- **Malzeme kartları (MalzemeKartlari.astro):** kireç zemin (süreçsiz sayfada taş), başlık bloğu, fotoğrafsız 4 kart. Kart stili hizmet
   kartı gibi (beyaz, 12 px köşe, gölge; link olmadığı için hover yok): başlık (h3) + seçenekler + en altta
   `[ÖRNEK - DOĞRULANACAK]` etiketi (`margin-top:auto`, aynı satırda aynı hizada). Masaüstünde 4 sütun, mobilde 2x2
   (aralık 16 px). Altında garanti satırı ("Garanti:" + firma.json; gelmediyse yer tutucu etiketi).
-- **Diğer hizmetler (DigerHizmetler.astro):** taş zemin, başlık bloğu, bulunulan hizmet hariç 4 küçük kart
+- **Diğer hizmetler (DigerHizmetler.astro):** taş zemin (süreçsiz sayfada kireç), başlık bloğu, bulunulan hizmet hariç 4 küçük kart
   (hizmet kartı stili: foto 4:3 + başlık + "İncele", hover'da kalkış ve yakınlaşma). Masaüstünde 4 sütun,
   mobilde yatay kaydırma (kart genişliği %78, tablette %46; süreç gibi). Bulunulan hizmeti adresten kendisi bulur.
   Mobilde kart gölgesi kaydırma alanında kesilmesin diye bölümün alt boşluğunun 40 px'i şeridin içindedir.
+  Kapağı sayfanın başka yerinde kullanılan hizmet, hizmetler.json'daki `yedekKapak` listesinden boştaki ilk
+  fotoğrafı alır (sayfa kullandığı fotoğrafları `kullanilan` ile bildirir; uygun kapak yoksa derleme hata verir).
 - **Projeler:** 3 sütun eşit ızgara, hepsi 4:5, gölgeli, altında küçük etiket. Mobilde 2 sütun.
   Altta ortalanmış "Tüm projeleri görün" ikincil butonu.
 - **Keşif talebi (id="kesif"):** koyu bölüm. Solda (sütun 1-5) başlık bloğu + "ne olacak" 3 adımı

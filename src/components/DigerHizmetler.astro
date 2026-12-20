@@ -3,6 +3,8 @@
 // (foto 4:3 + başlık + "İncele"). Kart stili ana sayfadaki hizmet kartıyla aynı (beyaz, 12 px köşe, gölge, hover).
 // Masaüstünde 4 sütun, mobilde yatay kaydırma (kart genişliği %78, tablette %46, süreç şeridi gibi).
 // Bulunulan hizmet adresten (/hizmetler/<slug>/) otomatik bulunur ve listeden çıkarılır.
+// Aynı fotoğraf bir sayfada iki kez görünmesin: sayfa kullandığı fotoğrafları `kullanilan` ile verir; kapağı
+// sayfada olan hizmet hizmetler.json'daki `yedekKapak` listesinden ilk boştakini alır (seçeneği az olan önce seçer).
 import BolumBaslik from './BolumBaslik.astro';
 import Foto from './Foto.astro';
 import Ikon from './Ikon.astro';
@@ -10,17 +12,39 @@ import hizmetler from '../data/hizmetler.json';
 
 interface Props {
   giris?: string;
+  /** Sayfanın başka bölümlerinde kullanılan fotoğraf numaraları. */
+  kullanilan?: number[];
+  /** Zemin: varsayılan taş. Süreç şeridi olmayan sayfalarda kireç (malzemeler taş olduğu için). */
+  zemin?: 'tas' | 'kirec';
 }
-const { giris = 'Hepsi aynı firmada: keşif, çizim, üretim ve montaj.' } = Astro.props;
+const { giris = 'Hepsi aynı firmada: keşif, çizim, üretim ve montaj.', kullanilan = [], zemin = 'tas' } = Astro.props;
 
 const mevcut = Astro.url.pathname.match(/^\/hizmetler\/([^/]+)\/?$/)?.[1];
-const digerleri = hizmetler.filter((h) => h.slug !== mevcut);
+interface Kapak {
+  no: number;
+  konum?: string;
+  olcek?: number;
+}
+const dolu = new Set(kullanilan);
+const adaylar = hizmetler
+  .filter((h) => h.slug !== mevcut)
+  .map((h) => ({
+    h,
+    secenekler: [{ no: h.kapak, konum: h.kapakKonum } as Kapak, ...((h as { yedekKapak?: Kapak[] }).yedekKapak ?? [])],
+    kapak: undefined as Kapak | undefined,
+  }));
+for (const a of [...adaylar].sort((x, y) => x.secenekler.length - y.secenekler.length)) {
+  a.kapak = a.secenekler.find((k) => !dolu.has(k.no));
+  if (!a.kapak) throw new Error(`Diğer hizmetler: "${a.h.ad}" için sayfada kullanılmayan kapak yok (${mevcut}).`);
+  dolu.add(a.kapak.no);
+}
+const digerleri = adaylar.map((a) => ({ ...a.h, kapak: a.kapak! }));
 // Kartın ekrandaki genişliği (srcset seçimi için).
 const BOYUT = '(min-width: 1320px) 286px, (min-width: 1024px) calc(25vw - 44px), (min-width: 768px) calc(46vw - 18px), calc(78vw - 31px)';
 ---
 
 <!-- Mobilde kartların gölgesi kaydırma alanında kesilmesin diye alt boşluğun 40 px'i şeridin içinde. -->
-<section class="bg-tas pt-bolum pb-8 lg:pb-bolum" aria-labelledby="diger-hizmetler-baslik">
+<section class:list={['pt-bolum pb-8 lg:pb-bolum', zemin === 'tas' && 'bg-tas']} aria-labelledby="diger-hizmetler-baslik">
   <div class="kap">
     <BolumBaslik id="diger-hizmetler-baslik" baslik="Diğer hizmetler" giris={giris} />
     <ul
@@ -35,9 +59,10 @@ const BOYUT = '(min-width: 1320px) 286px, (min-width: 1024px) calc(25vw - 44px),
             >
               <div class="aspect-4/3 overflow-hidden bg-tas">
                 <Foto
-                  no={h.kapak}
+                  no={h.kapak.no}
                   sizes={BOYUT}
-                  konum={h.kapakKonum}
+                  konum={h.kapak.konum}
+                  olcek={h.kapak.olcek}
                   class="transition-[scale] duration-600 group-hover:scale-103 motion-reduce:transition-none"
                 />
               </div>

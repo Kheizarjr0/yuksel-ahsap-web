@@ -1,9 +1,71 @@
 ---
+// Hizmet sayfası: Çatı ve teras kapatma. Kurallar: TASARIM.md ("Hizmet sayfası girişi" ve hizmet sayfası bölüm sırası).
+// Bu hizmetin kendi fotoğrafı tek (1). Neler dahilde 16'nın kırpımı: iki A-çerçeve arasındaki saçak ve altındaki
+// korkuluklu teras (sadece kırpma/yakınlaştırma).
+// Süreç şeridi ve "Bu işten örnekler" YOK: bu işi gösteren başka fotoğraf yok (kalanlar bungalov fotoğrafı).
+// Zeminler: giriş (antrasit) → neler dahil (kireç) → malzemeler (taş) → diğer hizmetler (kireç) → keşif (antrasit).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HizmetGiris from '../../components/HizmetGiris.astro';
+import NelerDahil from '../../components/NelerDahil.astro';
+import MalzemeKartlari from '../../components/MalzemeKartlari.astro';
+import DigerHizmetler from '../../components/DigerHizmetler.astro';
+import KesifBolumu from '../../components/KesifBolumu.astro';
+import firma from '../../data/firma.json';
+
+const baslik = `Pergola ve Teras Kapatma | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
+const aciklama = `${firma.hizmetBolgesi}'nde ahşap pergola ve teras üstü kapatma: evinize ya da bungalovunuza göre ölçülü çatı. Ücretsiz keşif.`;
+
+const dahil = [
+  { baslik: 'Pergola', metin: 'Bahçede ya da terasta, ayaklı ahşap yapı.' },
+  { baslik: 'Teras üstü kapatma', metin: 'Terasınızın üstüne ahşap taşıyıcı ve çatı.' },
+  { baslik: 'Örtü seçimi', metin: 'Evinizin çatısıyla uyumlu örtüyü keşifte birlikte seçeriz.' },
+  { baslik: 'Teslim süresi', metin: '[YER TUTUCU: ortalama süre]', yerTutucu: true },
+];
+
+// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+const malzemeler = [
+  { baslik: 'Taşıyıcı', secenekler: 'Emprenyeli çam ya da sarıçam.', ornek: true },
+  { baslik: 'Çatı örtüsü', secenekler: 'Shingle ya da kenet metal.', ornek: true },
+  { baslik: 'Işık alan örtü', secenekler: 'Polikarbonat.', ornek: true },
+  { baslik: 'Zemin', secenekler: 'Ahşap ya da kompozit deck.', ornek: true },
+];
 ---
 
-<BaseLayout title="Çatı ve Teras Kapatma">
-  <h1>Çatı ve Teras Kapatma</h1>
-  <p>Hizmet sayfası iskeleti. İçerik Faz 4'te eklenecek.</p>
-  <!-- Pergola, teras üstü kapatma. Ana görsel: 1.jpeg -->
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ ================= -->
+  <HizmetGiris
+    ad="Çatı ve teras kapatma"
+    baslik="Terasınızın üstüne bir çatı."
+    giris="Ahşap pergola ya da teras üstü kapatma. Ölçüsünü evinize göre alır, iskeletini ve çatısını birlikte kurarız."
+    foto={{ mobil: 1, genis: 1 }}
+    alt="Shingle kaplı ahşap pergola ve altındaki oturma alanı"
+    kadraj="md:object-[50%_40%]"
+    whatsappMesaji="Merhaba, pergola / teras kapatma için bilgi almak istiyorum."
+  />
+
+  <!-- ================= NELER DAHİL ================= -->
+  <NelerDahil
+    baslik="Ölçüsü evinize göre."
+    giris="Her kapatma, terasın ölçüsüne ve bağlanacağı yapıya göre çizilir."
+    ogeler={dahil}
+    foto={{
+      no: 16,
+      kadraj: 'object-[50%_85%] origin-[50%_85%] scale-[1.3] md:max-lg:object-[50%_90%] md:max-lg:origin-[50%_90%]',
+      buyutme: 1.3,
+    }}
+  />
+
+  <!-- ================= MALZEMELER (süreç yok: taş zemin) ================= -->
+  <MalzemeKartlari
+    baslik="Malzemeyi birlikte seçeriz."
+    giris="Evinize, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    malzemeler={malzemeler}
+    zemin="tas"
+  />
+
+  <!-- ================= DİĞER HİZMETLER ================= -->
+  <DigerHizmetler kullanilan={[1, 16]} zemin="kirec" />
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu secili="cati-ve-teras-kapatma" />
 </BaseLayout>

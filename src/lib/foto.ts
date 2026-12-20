@@ -43,3 +43,19 @@ export function foto(no: number): Foto {
     alt,
   };
 }
+
+/**
+ * Yakınlaştırılmış (kırpılmış) fotoğraf için `sizes`: ekrandaki her genişlik `olcek` katına çıkar, böylece
+ * tarayıcı srcset'ten yeterince büyük sürümü seçer. Ör. ("(min-width: 1024px) 498px, 100vw", 1.5)
+ * → "(min-width: 1024px) calc(498px * 1.5), calc(100vw * 1.5)".
+ */
+export function olcekliBoyut(sizes: string, olcek = 1): string {
+  if (olcek === 1) return sizes;
+  return sizes
+    .split(/,\s*(?![^()]*\))/)
+    .map((parca) => {
+      const m = parca.trim().match(/^(\([^)]*\)\s+)?(.+)$/)!;
+      return `${m[1] ?? ''}calc(${m[2]} * ${olcek})`;
+    })
+    .join(', ');
+}

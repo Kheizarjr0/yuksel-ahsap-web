@@ -1,9 +1,66 @@
 ---
+// Hizmet sayfası: Çatı. Kurallar: TASARIM.md ("Hizmet sayfası girişi" ve hizmet sayfası bölüm sırası).
+// Süreç şeridi YOK: çatıya ait üç kare var (22, 8, 23); 23 girişte, 8 neler dahilde, kalan tek kareyle dört adım
+// kurulmaz ve başka hizmetin fotoğrafını çatı adımı diye koymak yanıltır.
+// Zeminler: giriş (antrasit) → neler dahil (kireç) → malzemeler (taş) → diğer hizmetler (kireç) → keşif (antrasit).
+// Fotoğraflar: giriş 23, neler dahil 8.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HizmetGiris from '../../components/HizmetGiris.astro';
+import NelerDahil from '../../components/NelerDahil.astro';
+import MalzemeKartlari from '../../components/MalzemeKartlari.astro';
+import DigerHizmetler from '../../components/DigerHizmetler.astro';
+import KesifBolumu from '../../components/KesifBolumu.astro';
+import firma from '../../data/firma.json';
+
+const baslik = `Ahşap Çatı Yapımı | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
+const aciklama = `${firma.hizmetBolgesi}'nde ölçüye göre ahşap çatı iskeleti ve kaplaması; metal ya da kiremit örtü. Yerinde ölçü, ücretsiz keşif.`;
+
+const dahil = [
+  { baslik: 'Çatı iskeleti', metin: 'Ahşap makas ve kirişler, yapının ölçüsüne göre.' },
+  { baslik: 'Çatı kaplaması', metin: 'İskeletin üstüne, örtüden önce gelen kaplama.' },
+  { baslik: 'Metal ya da kiremit örtü', metin: 'Örtüyü yapınıza ve bütçenize göre birlikte seçeriz.' },
+  { baslik: 'Teslim süresi', metin: '[YER TUTUCU: ortalama süre]', yerTutucu: true },
+];
+
+// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+const malzemeler = [
+  { baslik: 'Taşıyıcı', secenekler: 'Emprenyeli çam ya da sarıçam makas ve kiriş.', ornek: true },
+  { baslik: 'Örtü altı', secenekler: 'OSB ve su yalıtım membranı.', ornek: true },
+  { baslik: 'Metal örtü', secenekler: 'Kenet, trapez ya da sandviç panel.', ornek: true },
+  { baslik: 'Shingle ve kiremit', secenekler: 'Shingle ya da kiremit.', ornek: true },
+];
 ---
 
-<BaseLayout title="Çatı">
-  <h1>Çatı</h1>
-  <p>Hizmet sayfası iskeleti. İçerik Faz 4'te eklenecek.</p>
-  <!-- Çatı iskeleti, kaplama, metal/kiremit çatı. Görseller: 23.jpeg, 8.jpeg -->
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ ================= -->
+  <HizmetGiris
+    ad="Çatı"
+    baslik="İskeletinden örtüsüne çatı."
+    giris="Ahşap makas ve kirişten kaplamaya, metal ya da kiremit örtüye kadar. Ölçüyü yerinde alır, çatıyı yapınıza göre kurarız."
+    foto={{ mobil: 23, genis: 23 }}
+    alt="Siyah kenet metal kaplı A-çerçeve çatı"
+    whatsappMesaji="Merhaba, çatı için bilgi almak istiyorum."
+  />
+
+  <!-- ================= NELER DAHİL ================= -->
+  <NelerDahil
+    baslik="Taşıyıcıdan örtüye."
+    giris="Çatının her katmanı yapının ölçüsüne göre hazırlanır; örtüyü keşifte birlikte seçeriz."
+    ogeler={dahil}
+    foto={{ no: 8, kadraj: 'object-[40%_50%]' }}
+  />
+
+  <!-- ================= MALZEMELER (süreç yok: taş zemin) ================= -->
+  <MalzemeKartlari
+    baslik="Malzemeyi birlikte seçeriz."
+    giris="Yapınıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    malzemeler={malzemeler}
+    zemin="tas"
+  />
+
+  <!-- ================= DİĞER HİZMETLER ================= -->
+  <DigerHizmetler kullanilan={[23, 8]} zemin="kirec" />
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu secili="cati" />
 </BaseLayout>

@@ -9,7 +9,11 @@
       "Atölyede üretim, arsada montaj"
     ],
     "kapak": 16,
-    "kapakKonum": "50% 70%"
+    "kapakKonum": "50% 70%",
+    "yedekKapak": [
+      { "no": 2, "konum": "97% 45%", "olcek": 1.6 },
+      { "no": 5, "konum": "50% 55%" }
+    ]
   },
   {
     "slug": "anahtar-teslim",
@@ -47,7 +51,10 @@
       "Teras üstü kapatma"
     ],
     "kapak": 1,
-    "kapakKonum": "50% 30%"
+    "kapakKonum": "50% 30%",
+    "yedekKapak": [
+      { "no": 2, "konum": "97% 45%", "olcek": 1.6 }
+    ]
   },
   {
     "slug": "teras-kaplama",

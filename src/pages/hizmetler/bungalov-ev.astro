@@ -5,13 +5,11 @@
 // Fotoğraflar: giriş mobil 2 / geniş 16, neler dahil 4, süreç 21-22-20 + 5. Her biri bir ekranda bir kez.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HizmetGiris from '../../components/HizmetGiris.astro';
-import BolumBaslik from '../../components/BolumBaslik.astro';
-import OzellikListesi from '../../components/OzellikListesi.astro';
+import NelerDahil from '../../components/NelerDahil.astro';
 import SurecSeridi from '../../components/SurecSeridi.astro';
 import MalzemeKartlari from '../../components/MalzemeKartlari.astro';
 import DigerHizmetler from '../../components/DigerHizmetler.astro';
 import KesifBolumu from '../../components/KesifBolumu.astro';
-import Foto from '../../components/Foto.astro';
 import firma from '../../data/firma.json';
 
 const baslik = `Bungalov Ev Yapımı | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
@@ -39,8 +37,6 @@ const malzemeler = [
   { baslik: 'Çatı örtüsü', secenekler: 'Shingle, kenet ya da trapez metal, sandviç panel.', ornek: true },
   { baslik: 'Teras', secenekler: 'Ahşap ya da kompozit deck.', ornek: true },
 ];
-
-const BOYUT_DAHIL = '(min-width: 1320px) 498px, (min-width: 1024px) calc(41.67vw - 52px), calc(100vw - 40px)';
 ---
 
 <BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
@@ -56,24 +52,12 @@ const BOYUT_DAHIL = '(min-width: 1320px) 498px, (min-width: 1024px) calc(41.67vw
   />
 
   <!-- ================= NELER DAHİL ================= -->
-  <section class="py-bolum" id="dahil" aria-labelledby="dahil-baslik">
-    <div class="kap">
-      <div class="grid grid-cols-12 gap-x-olu gap-y-10 lg:items-center">
-        <div class="col-span-full aspect-4/5 overflow-hidden rounded-kart bg-tas shadow-golge md:aspect-16/10 lg:col-span-5 lg:aspect-4/5">
-          <Foto no={4} sizes={BOYUT_DAHIL} />
-        </div>
-        <div class="col-span-full lg:col-span-6 lg:col-start-7">
-          <BolumBaslik
-            id="dahil-baslik"
-            class=""
-            baslik="Çizimden montaja tek elden."
-            giris="Yazlık arsanız, bahçeniz ya da kiraya vermek istediğiniz bir tesis için. Her bungalov ölçüye göre çizilir."
-          />
-          <OzellikListesi ogeler={dahil} />
-        </div>
-      </div>
-    </div>
-  </section>
+  <NelerDahil
+    baslik="Çizimden montaja tek elden."
+    giris="Yazlık arsanız, bahçeniz ya da kiraya vermek istediğiniz bir tesis için. Her bungalov ölçüye göre çizilir."
+    ogeler={dahil}
+    foto={{ no: 4 }}
+  />
 
   <!-- ================= SÜREÇ ================= -->
   <SurecSeridi
@@ -91,7 +75,7 @@ const BOYUT_DAHIL = '(min-width: 1320px) 498px, (min-width: 1024px) calc(41.67vw
   />
 
   <!-- ================= DİĞER HİZMETLER ================= -->
-  <DigerHizmetler />
+  <DigerHizmetler kullanilan={[2, 16, 4, 21, 22, 20, 5]} />
 
   <!-- ================= KEŞİF TALEBİ ================= -->
   <KesifBolumu secili="bungalov-ev" />

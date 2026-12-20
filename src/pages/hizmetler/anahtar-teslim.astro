@@ -1,12 +1,84 @@
 ---
+// Hizmet sayfası: Anahtar teslim. Kurallar: TASARIM.md ("Hizmet sayfası girişi" ve hizmet sayfası bölüm sırası).
+// Bölüm sırası ve zeminleri bungalov sayfasıyla aynı: giriş (antrasit) → neler dahil (kireç) → süreç (antrasit)
+// → malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit).
+// Fotoğraflar: giriş 19, neler dahil 12, süreç 21-14-6-3. 3 düşük çözünürlüklü (828 px): girişte değil, süreçte küçük.
+// 13 konmadı (12 ile aynı oda). 6 tek başına iç mekân görseli; 9 ile önce/sonra yapılmaz (CLAUDE.md).
+// Havuz ve peyzaj firmaya sorulacak: [DOĞRULANACAK]. Elektrik/tesisat yazılmaz.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HizmetGiris from '../../components/HizmetGiris.astro';
+import NelerDahil from '../../components/NelerDahil.astro';
+import SurecSeridi from '../../components/SurecSeridi.astro';
+import MalzemeKartlari from '../../components/MalzemeKartlari.astro';
+import DigerHizmetler from '../../components/DigerHizmetler.astro';
+import KesifBolumu from '../../components/KesifBolumu.astro';
+import firma from '../../data/firma.json';
+
+const baslik = `Anahtar Teslim Ahşap Ev | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
+const aciklama = `${firma.hizmetBolgesi}'nde anahtar teslim ahşap ev: çizim, atölyede üretim, montaj ve iç mekân işçiliği tek elden. Ücretsiz keşif.`;
+
+const dahil = [
+  { baslik: 'Proje ve çizim', metin: 'Arsanıza ve kullanımınıza göre, ölçüyle çizilir.' },
+  { baslik: 'Üretim ve montaj', metin: 'Parçalar atölyede hazırlanır, arsanızda kurulur.' },
+  { baslik: 'İç mekân işçiliği', metin: 'İç kaplamadan son işçiliğe kadar aynı firmada.' },
+  { baslik: 'Havuz ve peyzaj düzenlemesi', metin: 'Bahçe ve havuz düzenlemesi projeye eklenebilir.', etiket: '[DOĞRULANACAK]' },
+];
+
+// Kareler farklı projelerden (süreç girişinde yazıyor).
+const adimlar = [
+  { no: 21, baslik: 'Atölyede üretim', metin: 'İskelet ve parçalar atölyede, ölçüye göre hazırlanır.' },
+  { no: 14, baslik: 'Arsada montaj', metin: 'Yapı arsanızda kurulur; çatı ve dış kaplama tamamlanır.', konum: '50% 35%' },
+  { no: 6, baslik: 'İç mekân işçiliği', metin: 'İç kaplama ve son işçilik aynı firmadan.' },
+  { no: 3, baslik: 'Teslim', metin: 'Son kontroller yapılır, anahtarı alıp taşınırsınız.', konum: '50% 35%' },
+];
+
+// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+const malzemeler = [
+  { baslik: 'Taşıyıcı iskelet', secenekler: 'Emprenyeli çam ya da sarıçam.', ornek: true },
+  { baslik: 'Dış kaplama', secenekler: 'Lambri ya da thermowood.', ornek: true },
+  { baslik: 'İç kaplama ve tavan', secenekler: 'Çam lambri, ahşap tavan kirişi.', ornek: true },
+  { baslik: 'Çatı örtüsü', secenekler: 'Shingle, kenet metal ya da sandviç panel.', ornek: true },
+];
 ---
 
-<BaseLayout title="Anahtar Teslim Projeler">
-  <h1>Anahtar Teslim Projeler</h1>
-  <p>Hizmet sayfası iskeleti. İçerik Faz 4'te eklenecek.</p>
-  <!--
-    Süreç: keşif → proje/çizim → atölyede üretim → montaj → iç mekân → teslim.
-    Ana görsel: 3.jpeg. "Havuz ve peyzaj düzenlemesi" [DOĞRULANACAK].
-  -->
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ ================= -->
+  <HizmetGiris
+    ad="Anahtar teslim"
+    baslik="Anahtarı alıp taşınırsınız."
+    giris="Proje ve çizimden üretime, montajdan iç mekân işçiliğine kadar her iş tek elden. İşi ayrı ayrı ustalara dağıtmazsınız."
+    foto={{ mobil: 19, genis: 19 }}
+    alt="Geniş verandalı iki katlı ahşap ev"
+    kadraj="md:object-[50%_60%]"
+    whatsappMesaji="Merhaba, anahtar teslim proje için bilgi almak istiyorum."
+  />
+
+  <!-- ================= NELER DAHİL ================= -->
+  <NelerDahil
+    baslik="Çizimden iç mekâna tek elden."
+    giris="Her proje arsaya ve ihtiyaca göre baştan çizilir; hazır model yok."
+    ogeler={dahil}
+    foto={{ no: 12 }}
+  />
+
+  <!-- ================= SÜREÇ ================= -->
+  <SurecSeridi
+    id="surec-baslik"
+    baslik="Atölyeden anahtara"
+    giris="Keşif ve çizimden sonra iş dört adımda ilerler. Kareler farklı projelerimizden."
+    adimlar={adimlar}
+  />
+
+  <!-- ================= MALZEMELER ================= -->
+  <MalzemeKartlari
+    baslik="Malzemeyi birlikte seçeriz."
+    giris="Arsanıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    malzemeler={malzemeler}
+  />
+
+  <!-- ================= DİĞER HİZMETLER ================= -->
+  <DigerHizmetler kullanilan={[19, 12, 21, 14, 6, 3]} />
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu secili="anahtar-teslim" />
 </BaseLayout>

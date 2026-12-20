@@ -1,9 +1,83 @@
 ---
+// Hizmet sayfası: Teras kaplama. Kurallar: TASARIM.md ("Hizmet sayfası girişi" ve hizmet sayfası bölüm sırası).
+// Bu hizmetin kendi fotoğrafı tek (15). Deck/teras görünen diğer kareler kırpılarak kullanıldı (sadece kırpma):
+// neler dahil 4 (havuz kenarındaki deck), örnekler 16 (korkuluklu teras) ve 1 (pergola önündeki deck).
+// Süreç şeridi yerine "Bu işten örnekler" (süreç için fotoğraf yok).
+// Zeminler: giriş (antrasit) → neler dahil (kireç) → örnekler (taş) → malzemeler (kireç) → diğer hizmetler (taş)
+// → keşif (antrasit).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HizmetGiris from '../../components/HizmetGiris.astro';
+import NelerDahil from '../../components/NelerDahil.astro';
+import Ornekler from '../../components/Ornekler.astro';
+import MalzemeKartlari from '../../components/MalzemeKartlari.astro';
+import DigerHizmetler from '../../components/DigerHizmetler.astro';
+import KesifBolumu from '../../components/KesifBolumu.astro';
+import firma from '../../data/firma.json';
+
+const baslik = `Ahşap Teras Kaplama | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
+const aciklama = `${firma.hizmetBolgesi}'nde ahşap teras kaplama ve korkuluk: evin ya da bungalovun çevresine, ölçüye göre deck. Ücretsiz keşif.`;
+
+const dahil = [
+  { baslik: 'Ahşap deck', metin: 'Deck tahtaları terasın ölçüsüne göre kesilir ve döşenir.' },
+  { baslik: 'Alt taşıyıcı', metin: 'Deck\'in altındaki taşıyıcı, zemine göre kurulur.' },
+  { baslik: 'Korkuluk', metin: 'Terasla uyumlu ahşap korkuluk.' },
+  { baslik: 'Vernik ya da yağ', metin: 'Ahşabı güneşe ve suya karşı korur.', etiket: '[DOĞRULANACAK]' },
+];
+
+// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+const malzemeler = [
+  { baslik: 'Deck tahtası', secenekler: 'Emprenyeli çam ya da thermowood.', ornek: true },
+  { baslik: 'Kompozit deck', secenekler: 'Ahşap görünümlü kompozit.', ornek: true },
+  { baslik: 'Alt taşıyıcı', secenekler: 'Emprenyeli kereste.', ornek: true },
+  { baslik: 'Korkuluk', secenekler: 'Ahşap ya da ahşap ve metal.', ornek: true },
+];
 ---
 
-<BaseLayout title="Teras Kaplama">
-  <h1>Teras Kaplama</h1>
-  <p>Hizmet sayfası iskeleti. İçerik Faz 4'te eklenecek.</p>
-  <!-- Ahşap deck, korkuluk. Fotoğraf az (15.jpeg, 1.jpeg tekrar kullanılabilir). -->
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ ================= -->
+  <HizmetGiris
+    ad="Teras kaplama"
+    baslik="Evinizin çevresine ahşap teras."
+    giris="Ahşap deck ve korkuluk. Evinizin ya da bungalovunuzun çevresine, zemini yerinde görüp ölçüsüne göre döşeriz."
+    foto={{ mobil: 15, genis: 15 }}
+    alt="Verniklenmiş ahşap deck ve korkuluk"
+    kadraj="md:object-[50%_80%]"
+    whatsappMesaji="Merhaba, teras kaplama için bilgi almak istiyorum."
+  />
+
+  <!-- ================= NELER DAHİL ================= -->
+  <NelerDahil
+    baslik="Zeminden korkuluğa."
+    giris="Terasın altındaki taşıyıcıdan korkuluğuna kadar ölçüye göre yapılır."
+    ogeler={dahil}
+    foto={{
+      no: 4,
+      kadraj:
+        'object-[80%_100%] origin-[80%_100%] scale-[1.5] md:max-lg:object-[50%_100%] md:max-lg:origin-[50%_100%] md:max-lg:scale-100',
+      buyutme: 1.5,
+    }}
+  />
+
+  <!-- ================= ÖRNEKLER (süreç yerine) ================= -->
+  <Ornekler
+    baslik="Bu işten örnekler"
+    giris="Yaptığımız projelerden teras ve deck kareleri."
+    fotolar={[
+      { no: 16, etiket: 'Bungalov önünde korkuluklu teras', kadraj: 'object-[70%_100%] origin-[70%_100%] scale-[1.6]', buyutme: 1.6 },
+      { no: 1, etiket: 'Pergola önünde deck', kadraj: 'object-[30%_100%] origin-[30%_100%] scale-[1.4]', buyutme: 1.4 },
+    ]}
+  />
+
+  <!-- ================= MALZEMELER ================= -->
+  <MalzemeKartlari
+    baslik="Malzemeyi birlikte seçeriz."
+    giris="Terasınıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    malzemeler={malzemeler}
+  />
+
+  <!-- ================= DİĞER HİZMETLER ================= -->
+  <DigerHizmetler kullanilan={[15, 4, 16, 1]} />
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu secili="teras-kaplama" />
 </BaseLayout>
