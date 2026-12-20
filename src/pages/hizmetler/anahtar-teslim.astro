@@ -4,7 +4,7 @@
 // → malzemeler (kireç) → diğer hizmetler (taş) → keşif (antrasit).
 // Fotoğraflar: giriş 19, neler dahil 12, süreç 21-14-6-3. 3 düşük çözünürlüklü (828 px): girişte değil, süreçte küçük.
 // 13 konmadı (12 ile aynı oda). 6 tek başına iç mekân görseli; 9 ile önce/sonra yapılmaz (CLAUDE.md).
-// Havuz ve peyzaj firmaya sorulacak: [DOĞRULANACAK]. Elektrik/tesisat yazılmaz.
+// Havuzu firma kendisi, peyzajı kendi ekibi yapıyor (Faz 7, firma sahibi). Elektrik/tesisat yazılmaz.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HizmetGiris from '../../components/HizmetGiris.astro';
 import NelerDahil from '../../components/NelerDahil.astro';
@@ -14,14 +14,14 @@ import DigerHizmetler from '../../components/DigerHizmetler.astro';
 import KesifBolumu from '../../components/KesifBolumu.astro';
 import firma from '../../data/firma.json';
 
-const baslik = `Anahtar Teslim Ahşap Ev | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
-const aciklama = `${firma.hizmetBolgesi}'nde anahtar teslim ahşap ev: çizim, atölyede üretim, montaj ve iç mekân işçiliği tek elden. Ücretsiz keşif.`;
+const baslik = `Anahtar Teslim Ahşap Ev | Tüm Türkiye | ${firma.kisaAd}`;
+const aciklama = `Anahtar teslim ahşap ev: çizimden iç mekâna, havuzdan peyzaja tek elden; ortalama ${firma.teslimSuresi}de teslim. Marmara merkezli, Türkiye'nin her iline.`;
 
 const dahil = [
   { baslik: 'Proje ve çizim', metin: 'Arsanıza ve kullanımınıza göre, ölçüyle çizilir.' },
   { baslik: 'Üretim ve montaj', metin: 'Parçalar atölyede hazırlanır, arsanızda kurulur.' },
   { baslik: 'İç mekân işçiliği', metin: 'İç kaplamadan son işçiliğe kadar aynı firmada.' },
-  { baslik: 'Havuz ve peyzaj düzenlemesi', metin: 'Bahçe ve havuz düzenlemesi projeye eklenebilir.', etiket: '[DOĞRULANACAK]' },
+  { baslik: 'Havuz ve peyzaj', metin: 'Havuzu kendimiz yaparız, peyzajı kendi ekibimiz düzenler.' },
 ];
 
 // Kareler farklı projelerden (süreç girişinde yazıyor).
@@ -32,12 +32,12 @@ const adimlar = [
   { no: 3, baslik: 'Teslim', metin: 'Son kontroller yapılır, anahtarı alıp taşınırsınız.', konum: '50% 35%' },
 ];
 
-// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+// Firmadan gelen malzemeler (Faz 7). İç kaplama için bilgi gelmedi: kartı yok, yerine vernik.
 const malzemeler = [
-  { baslik: 'Taşıyıcı iskelet', secenekler: 'Emprenyeli çam ya da sarıçam.', ornek: true },
-  { baslik: 'Dış kaplama', secenekler: 'Lambri ya da thermowood.', ornek: true },
-  { baslik: 'İç kaplama ve tavan', secenekler: 'Çam lambri, ahşap tavan kirişi.', ornek: true },
-  { baslik: 'Çatı örtüsü', secenekler: 'Shingle, kenet metal ya da sandviç panel.', ornek: true },
+  { baslik: 'Taşıyıcı iskelet', secenekler: 'Sarı çam.' },
+  { baslik: 'Dış kaplama', secenekler: 'Çam; isteğinize göre değişebilir.' },
+  { baslik: 'Çatı örtüsü', secenekler: 'Trapez ya da kenet sac.' },
+  { baslik: 'Yüzey koruma', secenekler: 'Ahşap yüzeyler vernikle korunur.' },
 ];
 ---
 
@@ -46,7 +46,7 @@ const malzemeler = [
   <HizmetGiris
     ad="Anahtar teslim"
     baslik="Anahtarı alıp taşınırsınız."
-    giris="Proje ve çizimden üretime, montajdan iç mekân işçiliğine kadar her iş tek elden. İşi ayrı ayrı ustalara dağıtmazsınız."
+    giris={`Çizimden iç mekâna, havuzdan peyzaja her iş tek elden. Ortalama ${firma.teslimSuresi}de anahtarı teslim ederiz.`}
     foto={{ mobil: 19, genis: 19 }}
     alt="Geniş verandalı iki katlı ahşap ev"
     kadraj="md:object-[50%_60%]"
@@ -55,8 +55,8 @@ const malzemeler = [
 
   <!-- ================= NELER DAHİL ================= -->
   <NelerDahil
-    baslik="Çizimden iç mekâna tek elden."
-    giris="Her proje arsaya ve ihtiyaca göre baştan çizilir; hazır model yok."
+    baslik="Havuzdan peyzaja kendi ekibimiz."
+    giris="Her proje arsaya ve ihtiyaca göre baştan çizilir. Keşiften teslime işin başında firmanın sahibi bizzat bulunur."
     ogeler={dahil}
     foto={{ no: 12 }}
   />
@@ -71,8 +71,8 @@ const malzemeler = [
 
   <!-- ================= MALZEMELER ================= -->
   <MalzemeKartlari
-    baslik="Malzemeyi birlikte seçeriz."
-    giris="Arsanıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    baslik="İskeleti sarı çamdan kurarız."
+    giris="Dış kaplama çamdır, isteğinize göre değişebilir. Çatıya trapez ya da kenet sac koyarız."
     malzemeler={malzemeler}
   />
 

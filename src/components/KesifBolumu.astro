@@ -8,7 +8,7 @@ import BolumBaslik from './BolumBaslik.astro';
 import KesifFormu from './KesifFormu.astro';
 import IletisimListesi from './IletisimListesi.astro';
 import firma from '../data/firma.json';
-import { goster, telefonLinki } from '../lib/iletisim';
+import { telefonLinki } from '../lib/iletisim';
 
 interface Props {
   /** Formda baştan seçili gelecek hizmetin slug'ı (ör. hizmet sayfasında "bungalov-ev"). */
@@ -70,7 +70,7 @@ const adimlar = [
               </ol>
               <p class="mt-6 text-16 text-sis">
                 Hemen konuşmak isterseniz:{' '}
-                <a href={telefonLinki()} class="border-b border-led font-semibold text-white">{goster(firma.telefon.goruntu, 'Telefon')}</a>
+                <a href={telefonLinki()} class="-my-3 inline-block py-3 font-semibold whitespace-nowrap text-white"><span class="border-b border-led">{firma.telefon.goruntu}</span></a>
               </p>
             </>
           )

@@ -1,29 +1,32 @@
 {
   "ad": "Yüksel Ahşap & Bungalov",
   "kisaAd": "Yüksel Ahşap",
+  "resmiAd": "Yüksel Ahşap Bungalov",
   "telefon": {
-    "goruntu": "[YER TUTUCU: telefon, ör. 05xx xxx xx xx]",
-    "link": "[YER TUTUCU: telefon, uluslararası biçim, ör. +905xxxxxxxxx]"
+    "goruntu": "0543 865 98 66",
+    "link": "+905438659866"
   },
   "whatsapp": {
-    "numara": "[YER TUTUCU: WhatsApp numarası, sadece rakam, ör. 905xxxxxxxxx]",
+    "numara": "905438659866",
     "hazirMesaj": "Merhaba, web sitenizden ulaşıyorum. Ücretsiz keşif ve teklif almak istiyorum."
   },
-  "eposta": "[YER TUTUCU: e-posta]",
   "adres": {
-    "acikAdres": "[YER TUTUCU: atölye/ofis adresi]",
-    "ilce": "[YER TUTUCU: ilçe]",
-    "il": "[YER TUTUCU: il]",
-    "haritaLinki": "[YER TUTUCU: Google Haritalar linki]"
+    "acikAdres": "",
+    "ilce": "",
+    "il": "",
+    "haritaLinki": ""
   },
-  "calismaSaatleri": "[YER TUTUCU: çalışma saatleri]",
+  "calismaSaatleri": "Haftanın 7 günü",
   "instagram": {
     "ad": "Yüksel ahşap&bungalov çatı kapatma ve teras işlemleri",
-    "kullaniciAdi": "[YER TUTUCU: Instagram kullanıcı adı]",
-    "link": "[YER TUTUCU: Instagram linki]"
+    "kullaniciAdi": "yukselahsapbungalov",
+    "link": "https://www.instagram.com/yukselahsapbungalov"
   },
-  "hizmetBolgesi": "Marmara Bölgesi",
+  "merkez": "Marmara",
+  "hizmetBolgesi": "Türkiye'nin her ili",
+  "ilSayisi": 81,
   "tecrubeYil": 20,
   "projeSayisi": "100+",
-  "garanti": "[YER TUTUCU: garanti süresi ve kapsamı]"
+  "garanti": "Her iş garantilidir; süresi işin türüne göre belirlenir.",
+  "teslimSuresi": "40-60 gün"
 }

@@ -23,9 +23,23 @@ const {
   barHeroIcinde = false,
   kesifBolumu = false,
   tamBaslik = false,
-  description = `${firma.ad}: ${firma.hizmetBolgesi} genelinde bungalov, teras, çatı ve anahtar teslim ahşap yapılar. Ücretsiz keşif için arayın veya WhatsApp'tan yazın.`,
+  description = `Bungalov, çatı, teras ve anahtar teslim ahşap yapı. 20 yıl, 100+ proje; Marmara merkezli, Türkiye'nin her iline. Ücretsiz keşif için arayın.`,
 } = Astro.props;
 const sayfaBasligi = tamBaslik || title === firma.ad ? title : `${title} | ${firma.ad}`;
+
+// LocalBusiness (schema.org, JSON-LD). Açık adres ve alan adı yok: address, url ve image alanları da yok
+// (alan adı seçilince url eklenebilir). E-posta yok. Her gün açık: openingHours "Mo-Su".
+const isletme = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: firma.resmiAd,
+  alternateName: firma.kisaAd,
+  description: `Marmara merkezli; Türkiye'nin her iline bungalov, çatı, teras ve anahtar teslim ahşap yapı. ${firma.tecrubeYil} yıl tecrübe, ${firma.projeSayisi} proje.`,
+  telephone: firma.telefon.link,
+  areaServed: { '@type': 'Country', name: 'Türkiye' },
+  openingHours: 'Mo-Su',
+  sameAs: [firma.instagram.link],
+};
 ---
 
 <!doctype html>
@@ -40,6 +54,7 @@ const sayfaBasligi = tamBaslik || title === firma.ad ? title : `${title} | ${fir
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{sayfaBasligi}</title>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(isletme)} />
   </head>
   <body>
     <a

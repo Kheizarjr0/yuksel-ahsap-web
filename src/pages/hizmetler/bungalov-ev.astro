@@ -12,30 +12,30 @@ import DigerHizmetler from '../../components/DigerHizmetler.astro';
 import KesifBolumu from '../../components/KesifBolumu.astro';
 import firma from '../../data/firma.json';
 
-const baslik = `Bungalov Ev Yapımı | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
-const aciklama = `${firma.hizmetBolgesi}'nde arsanıza göre A-çerçeve ve klasik bungalov ev: yerinde ölçü, atölyede üretim, arsada montaj. Ücretsiz keşif.`;
+const baslik = `Bungalov Ev Yapımı | Tüm Türkiye | ${firma.kisaAd}`;
+const aciklama = `Sarı çam iskeletli A-çerçeve ve klasik bungalov, arsanıza göre çizilir; ortalama ${firma.teslimSuresi}de teslim. Marmara merkezli, Türkiye'nin her iline.`;
 
 const dahil = [
   { baslik: 'A-çerçeve veya klasik', metin: 'Üçgen A-çerçeve ağırlıklı; klasik bungalov da yapıyoruz.' },
   { baslik: 'Arsanıza göre çizim', metin: 'Hazır model yok. Ölçüyü yerinde alır, projeyi arsanıza göre çizeriz.' },
-  { baslik: 'Atölyede üretim', metin: 'Parçalar atölyede ölçüye göre hazırlanır, arsada kurulur.' },
-  { baslik: 'Teslim süresi', metin: '[YER TUTUCU: ortalama süre]', yerTutucu: true },
+  { baslik: 'Sarı çam iskelet', metin: 'İskelet ve parçalar atölyede ölçüye göre hazırlanır, arsada kurulur.' },
+  { baslik: 'Teslim süresi', metin: `Ortalama ${firma.teslimSuresi}.` },
 ];
 
 // İlk üç kare aynı yapı, aynı atölyede (kaynak/fotograf-envanteri.md); sonuncusu teslim edilmiş bir bungalov.
 const adimlar = [
-  { no: 21, baslik: 'Karkas', metin: 'Ahşap iskelet atölyede, ölçüye göre kurulur.' },
+  { no: 21, baslik: 'Karkas', metin: 'Sarı çam iskelet atölyede, ölçüye göre kurulur.' },
   { no: 22, baslik: 'Çatı', metin: 'Çatı makasları ve kaplama altı tamamlanır.' },
-  { no: 20, baslik: 'Kaplama', metin: 'Dış kaplama, doğrama boşlukları ve çatı örtüsü.' },
+  { no: 20, baslik: 'Kaplama', metin: 'Çam dış kaplama, doğrama boşlukları ve çatı örtüsü.' },
   { no: 5, baslik: 'Arsada kurulum ve teslim', metin: 'Arsanızda kurulur, son işçilik yapılır, teslim edilir.', konum: '50% 55%' },
 ];
 
-// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+// Firmadan gelen malzemeler (Faz 7). Teras: firmanın teras kaplamada kullandığı lambri.
 const malzemeler = [
-  { baslik: 'Taşıyıcı iskelet', secenekler: 'Emprenyeli çam ya da sarıçam.', ornek: true },
-  { baslik: 'Dış kaplama', secenekler: 'Lambri ya da thermowood.', ornek: true },
-  { baslik: 'Çatı örtüsü', secenekler: 'Shingle, kenet ya da trapez metal, sandviç panel.', ornek: true },
-  { baslik: 'Teras', secenekler: 'Ahşap ya da kompozit deck.', ornek: true },
+  { baslik: 'Taşıyıcı iskelet', secenekler: 'Sarı çam.' },
+  { baslik: 'Dış kaplama', secenekler: 'Çam; isteğinize göre değişebilir.' },
+  { baslik: 'Çatı örtüsü', secenekler: 'Trapez ya da kenet sac.' },
+  { baslik: 'Teras', secenekler: 'Ladin ya da sarı çam lambri.' },
 ];
 ---
 
@@ -44,7 +44,7 @@ const malzemeler = [
   <HizmetGiris
     ad="Bungalov ev"
     baslik="Arsanıza göre bungalov ev."
-    giris="A-çerçeve ya da klasik bungalov. Yazlık, bahçe evi ya da kiraya vermek için; ölçüyü yerinde alır, atölyede üretir, arsanızda kurarız."
+    giris={`A-çerçeve ya da klasik, sarı çam iskelet üstüne. Ölçüyü yerinde alır, atölyede üretir, ortalama ${firma.teslimSuresi}de arsanızda teslim ederiz.`}
     foto={{ mobil: 2, genis: 16 }}
     alt="A-çerçeve ahşap bungalovlar"
     kadraj="object-[50%_60%]"
@@ -54,7 +54,7 @@ const malzemeler = [
   <!-- ================= NELER DAHİL ================= -->
   <NelerDahil
     baslik="Çizimden montaja tek elden."
-    giris="Yazlık arsanız, bahçeniz ya da kiraya vermek istediğiniz bir tesis için. Her bungalov ölçüye göre çizilir."
+    giris="Yazlık, bahçe evi ya da kiraya vereceğiniz bir tesis için. Her bungalov arsanın ölçüsüne göre çizilir."
     ogeler={dahil}
     foto={{ no: 4 }}
   />
@@ -69,8 +69,8 @@ const malzemeler = [
 
   <!-- ================= MALZEMELER ================= -->
   <MalzemeKartlari
-    baslik="Malzemeyi birlikte seçeriz."
-    giris="Arsanıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    baslik="İskeleti sarı çamdan kurarız."
+    giris="Dış kaplama çamdır, isteğinize göre değişebilir. Çatıya trapez ya da kenet sac koyarız; ahşap yüzeyler vernikle korunur."
     malzemeler={malzemeler}
   />
 

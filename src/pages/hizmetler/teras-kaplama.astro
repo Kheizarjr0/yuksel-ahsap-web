@@ -14,22 +14,23 @@ import DigerHizmetler from '../../components/DigerHizmetler.astro';
 import KesifBolumu from '../../components/KesifBolumu.astro';
 import firma from '../../data/firma.json';
 
-const baslik = `Ahşap Teras Kaplama | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
-const aciklama = `${firma.hizmetBolgesi}'nde ahşap teras kaplama ve korkuluk: evin ya da bungalovun çevresine, ölçüye göre deck. Ücretsiz keşif.`;
+const baslik = `Ahşap Teras Kaplama | Tüm Türkiye | ${firma.kisaAd}`;
+const aciklama = `Ladin ya da sarı çam lambri teras kaplama ve ahşap korkuluk, vernikle korunur. Marmara merkezli, Türkiye'nin her iline. Ücretsiz keşif.`;
 
 const dahil = [
-  { baslik: 'Ahşap deck', metin: 'Deck tahtaları terasın ölçüsüne göre kesilir ve döşenir.' },
-  { baslik: 'Alt taşıyıcı', metin: 'Deck\'in altındaki taşıyıcı, zemine göre kurulur.' },
+  { baslik: 'Lambri kaplama', metin: 'Ladin ya da sarı çam lambri, terasın ölçüsüne göre kesilip döşenir.' },
+  { baslik: 'Alt taşıyıcı', metin: 'Kaplamanın altındaki taşıyıcı, zemine göre kurulur.' },
   { baslik: 'Korkuluk', metin: 'Terasla uyumlu ahşap korkuluk.' },
-  { baslik: 'Vernik ya da yağ', metin: 'Ahşabı güneşe ve suya karşı korur.', etiket: '[DOĞRULANACAK]' },
+  { baslik: 'Vernik', metin: 'Ahşabı güneşe ve suya karşı korur.' },
 ];
 
-// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+// Firmadan gelen malzemeler (Faz 7): teras kaplama ladin ya da sarı çam lambri, yüzeyler vernikli.
+// Kompozit ve alt taşıyıcının malzemesi listede yok: kartları kaldırıldı.
 const malzemeler = [
-  { baslik: 'Deck tahtası', secenekler: 'Emprenyeli çam ya da thermowood.', ornek: true },
-  { baslik: 'Kompozit deck', secenekler: 'Ahşap görünümlü kompozit.', ornek: true },
-  { baslik: 'Alt taşıyıcı', secenekler: 'Emprenyeli kereste.', ornek: true },
-  { baslik: 'Korkuluk', secenekler: 'Ahşap ya da ahşap ve metal.', ornek: true },
+  { baslik: 'Ladin lambri', secenekler: 'Teras zemini için.' },
+  { baslik: 'Sarı çam lambri', secenekler: 'Teras zemini için; bungalov iskeletlerimiz de sarı çam.' },
+  { baslik: 'Korkuluk', secenekler: 'Ahşap, terasla birlikte yapılır.' },
+  { baslik: 'Yüzey koruma', secenekler: 'Vernik. Kaplama ve korkuluk birlikte korunur.' },
 ];
 ---
 
@@ -38,7 +39,7 @@ const malzemeler = [
   <HizmetGiris
     ad="Teras kaplama"
     baslik="Evinizin çevresine ahşap teras."
-    giris="Ahşap deck ve korkuluk. Evinizin ya da bungalovunuzun çevresine, zemini yerinde görüp ölçüsüne göre döşeriz."
+    giris="Ladin ya da sarı çam lambri, ahşap korkuluk. Zemini yerinde görür, terası ölçüsüne göre döşer, vernikle koruruz."
     foto={{ mobil: 15, genis: 15 }}
     alt="Verniklenmiş ahşap deck ve korkuluk"
     kadraj="md:object-[50%_80%]"
@@ -61,17 +62,17 @@ const malzemeler = [
   <!-- ================= ÖRNEKLER (süreç yerine) ================= -->
   <Ornekler
     baslik="Bu işten örnekler"
-    giris="Yaptığımız projelerden teras ve deck kareleri."
+    giris="Yaptığımız projelerden teras kareleri."
     fotolar={[
       { no: 16, etiket: 'Bungalov önünde korkuluklu teras', kadraj: 'object-[70%_100%] origin-[70%_100%] scale-[1.6]', buyutme: 1.6 },
-      { no: 1, etiket: 'Pergola önünde deck', kadraj: 'object-[30%_100%] origin-[30%_100%] scale-[1.4]', buyutme: 1.4 },
+      { no: 1, etiket: 'Pergola önünde ahşap teras', kadraj: 'object-[30%_100%] origin-[30%_100%] scale-[1.4]', buyutme: 1.4 },
     ]}
   />
 
   <!-- ================= MALZEMELER ================= -->
   <MalzemeKartlari
-    baslik="Malzemeyi birlikte seçeriz."
-    giris="Terasınıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    baslik="Ladin ya da sarı çam."
+    giris="Teras kaplamada bu iki ahşapla çalışırız; hangisinin size uyduğunu keşifte birlikte seçeriz."
     malzemeler={malzemeler}
   />
 

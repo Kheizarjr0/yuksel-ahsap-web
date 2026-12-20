@@ -69,13 +69,7 @@ const alan =
         .filter(Boolean)
         .join('\n');
 
-      const numara = form.dataset.numara;
-      if (!numara) {
-        // [YER TUTUCU] WhatsApp numarası firma.json'a girilince bu dal hiç çalışmaz.
-        alert(`WhatsApp numarası henüz girilmedi (src/data/firma.json). Gidecek mesaj:\n\n${mesaj}`);
-        return;
-      }
-      window.open(`https://wa.me/${numara}?text=${encodeURIComponent(mesaj)}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${form.dataset.numara}?text=${encodeURIComponent(mesaj)}`, '_blank', 'noopener');
     });
   });
 </script>

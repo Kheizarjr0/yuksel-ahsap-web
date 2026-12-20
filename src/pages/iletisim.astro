@@ -1,23 +1,21 @@
 ---
 // İletişim (Faz 5). Sayfanın ana içeriği keşif bölümü (#kesif): başlık h1, solda iletişim listesi, sağda form
 // (mobilde başlık → form → liste). Bilgiler src/data/firma.json'dan.
-// Atölye ve harita bölümü, açık adres VE harita linki firma.json'a girilene kadar hiç basılmaz (yer tutucu kutu
-// yayında görünmesin). Gelince Google Haritalar adresten gömülür; "Yol tarifi alın" harita linkine gider.
+// Açık adres yok (Faz 7). Atölye ve harita bölümü, açık adres VE harita linki firma.json'a girilene kadar hiç
+// basılmaz (ikisi de boş). Gelince Google Haritalar adresten gömülür; "Yol tarifi alın" harita linkine gider.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KesifBolumu from '../components/KesifBolumu.astro';
 import BolumBaslik from '../components/BolumBaslik.astro';
 import firma from '../data/firma.json';
-import { yerTutucuMu } from '../lib/iletisim';
 
 const baslik = `İletişim ve Ücretsiz Keşif | ${firma.kisaAd}`;
-const aciklama = `${firma.kisaAd}'a telefon, WhatsApp ya da keşif formuyla ulaşın. ${firma.hizmetBolgesi}'nde bungalov, çatı ve teras için ücretsiz keşif.`;
+const aciklama = `${firma.kisaAd}'a telefon, WhatsApp ya da keşif formuyla ulaşın: ${firma.telefon.goruntu}. Haftanın 7 günü açığız. Marmara merkezli, Türkiye'nin her iline.`;
 
 const { acikAdres, ilce, il, haritaLinki } = firma.adres;
-const haritaVar = !yerTutucuMu(acikAdres) && !yerTutucuMu(haritaLinki);
-const adresMetni = [acikAdres, [ilce, il].filter((d) => !yerTutucuMu(d)).join(' / ')].filter(Boolean).join(', ');
+const haritaVar = Boolean(acikAdres && haritaLinki);
+const adresMetni = [acikAdres, [ilce, il].filter(Boolean).join(' / ')].filter(Boolean).join(', ');
 // Anahtar gerektirmeyen gömme adresi. İstenirse Google Haritalar'ın "Haritayı yerleştir" linkiyle değiştirilebilir.
 const gommeAdresi = `https://maps.google.com/maps?q=${encodeURIComponent(adresMetni)}&output=embed`;
-const saatVar = !yerTutucuMu(firma.calismaSaatleri);
 ---
 
 <BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
@@ -25,7 +23,7 @@ const saatVar = !yerTutucuMu(firma.calismaSaatleri);
     sayfaBasi
     iletisim
     baslik="Ücretsiz keşif isteyin."
-    giris="Formu doldurun ya da doğrudan arayın. Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz."
+    giris="Formu doldurun ya da arayın; haftanın 7 günü açığız. Keşif ücretsizdir, sizi hiçbir şeye bağlamaz."
   />
 
   {
@@ -44,11 +42,9 @@ const saatVar = !yerTutucuMu(firma.calismaSaatleri);
             </div>
             <div class="col-span-full lg:col-span-4 lg:col-start-9">
               <BolumBaslik id="atolye-baslik" class="" baslik="Atölye" giris={adresMetni} />
-              {saatVar && (
-                <p class="mt-5 text-16 text-metin-2">
-                  <b class="font-semibold text-antrasit">Çalışma saatleri:</b>{' '}{firma.calismaSaatleri}
-                </p>
-              )}
+              <p class="mt-5 text-16 text-metin-2">
+                <b class="font-semibold text-antrasit">Çalışma saatleri:</b>{' '}{firma.calismaSaatleri}
+              </p>
               <a href={haritaLinki} target="_blank" rel="noopener" class="btn btn-koyu mt-8">
                 Yol tarifi alın
               </a>

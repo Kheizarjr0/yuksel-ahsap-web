@@ -4,29 +4,39 @@ Bu dosyayı her oturumun başında oku. Projeyi yürüten: Mahir (bilgisayar mü
 
 ## Firma
 - Kısa ad: **Yüksel Ahşap**. Tam ad: **Yüksel Ahşap & Bungalov**. Logo ve başlıkta tam adı, metin içinde yerine göre kısa adı kullan.
-- Instagram'daki adı: "Yüksel ahşap&bungalov çatı kapatma ve teras işlemleri" (link sonra gelecek)
+  Resmi ad: **Yüksel Ahşap Bungalov** (yalnızca künye ve schema'da).
+- Bilgiler firma sahibinden geldi (Faz 7); hepsi src/data/firma.json'da. Burada olmayanı uydurma.
+- Telefon ve WhatsApp aynı: 0543 865 98 66 (tel:+905438659866, wa.me/905438659866).
+- Instagram: @yukselahsapbungalov (https://www.instagram.com/yukselahsapbungalov).
+- E-posta yok, açık adres yok: e-posta ve adres satırı koyma. Harita bölümü adres gelene kadar basılmaz.
+- Çalışma: her gün açık ("Haftanın 7 günü", schema'da Mo-Su).
 - Logo yok: şimdilik yazı (wordmark) logo kullan.
-- Hizmet bölgesi: Marmara Bölgesi
+- Hizmet bölgesi: Marmara merkezli, Türkiye'nin her iline gidiyor ("81 il"; schema'da areaServed Türkiye).
 - Tecrübe: 20 yıl. Tamamlanan proje: 100'ün üzerinde ("100+ proje").
-- Garanti veriyorlar (süre ve kapsam henüz belli değil, [YER TUTUCU] bırak).
+- Garanti: her iş garantili, süre işin türüne göre belirleniyor. Sayı yazma.
+- Teslim süresi: bungalov ve anahtar teslimde ortalama 40-60 gün. Başka hizmette süre yazma.
+- Firma sahibi her işin başında bizzat bulunuyor ("aynı ekip" / "tek elden" cümleleri buna dayanır).
+- Müşteri evlerinin fotoğrafları için izin var.
 - Fiyat sitede yazmayacak: her yerde "Teklif alın / Ücretsiz keşif" yönlendirmesi.
 - Standart paket veya hazır model listesi yok: projeler kişiye özel.
 - Google yorumu yok: müşteri yorumu bölümü KOYMA, uydurma yorum yazma.
 
 ## Hizmetler
 1. **Bungalov ev** (A-çerçeve / üçgen bungalovlar ağırlıkta)
-2. **Teras kaplama** (ahşap deck, korkuluk)
-3. **Çatı** (çatı iskeleti, kaplama, metal/kiremit çatı)
+2. **Teras kaplama** (lambri kaplama, korkuluk)
+3. **Çatı** (çatı iskeleti, kaplama, trapez/kenet sac örtü)
 4. **Çatı ve teras kapatma** (pergola, teras üstü kapatma)
 5. **Anahtar teslim projeler**: baştan sona her şey. Proje ve çizimden üretime, montajdan iç mekân işçiliğine kadar tek elden; müşteri anahtarı alıp taşınır.
-   - Havuz ve peyzaj: şimdilik anahtar teslim kapsamında "havuz ve peyzaj düzenlemesi" olarak yaz ama
-     `[DOĞRULANACAK]` ile işaretle (fotoğraflarda çok havuz var; firmanın kendisi mi yaptığı sorulacak).
+   - Havuz ve peyzaj: havuzu firma kendisi, peyzajı kendi ekibi yapıyor (Faz 7'de doğrulandı).
    - Elektrik/tesisat gibi işleri yazma.
 
 ## Malzeme bilgisi
-Gerçek bilgi henüz yok. Şimdilik sektörde yaygın olanları ÖRNEK olarak yaz ve her birini kodda ve metinde
-`[ÖRNEK - DOĞRULANACAK]` ile işaretle (ör. emprenyeli çam, sarıçam, thermowood, kompozit deck, sandviç panel/trapez çatı, shingle).
-Bunlar firmadan gelecek bilgiyle değiştirilecek.
+Firmadan geldi (Faz 7). Yalnızca bunları yaz; başka malzeme (shingle, kiremit, thermowood, kompozit, polikarbonat...) ekleme.
+- Bungalov iskeleti: sarı çam.
+- Dış kaplama: çam (müşterinin isteğine göre değişebilir).
+- Çatı kaplaması: trapez sac veya kenet sac.
+- Teras kaplama: ladin veya sarı çam lambri.
+- Ahşap yüzeyler vernikle korunuyor (marka ya da kat sayısı yazma).
 
 ## Hedef ve kitle
 - Amaç: telefon ve WhatsApp ile teklif talebi toplamak. Satış/e-ticaret sitesi değil.
@@ -82,7 +92,10 @@ Bu projede bunun anlamı: düzen kusursuz (12 sütun, eşit oranlar, sabit boşl
   (kaydırınca saydamlaşır, aşağı kaydırınca gizlenir; ayrıntı TASARIM.md "Üst bar").
 - [x] Faz 4: Beş hizmet sayfası (ortak bileşenler: HizmetGiris, NelerDahil, SurecSeridi, Ornekler, MalzemeKartlari,
   DigerHizmetler, KesifBolumu). Bir sayfada bir fotoğraf bir kez (DigerHizmetler yedek kapak seçer).
-  Karşılaştırma: `npm run karsilastir:hizmet` → ekran/hizmet-sayfalari.jpg.
+  Karşılaştırma: `npm run karsilastir:hizmet` → ekran/hizmet-sayfalari.jpg (Faz 7'den beri 5 sayfa).
 - [x] Faz 5: Projeler (galeri: filtre çipleri + lightbox, veri src/data/galeri.json; 7, 9, 17 galeride yok),
   Hakkımızda, İletişim (harita bölümü adres ve harita linki gelene kadar basılmaz).
   Karşılaştırma: `npm run karsilastir:faz5` → ekran/faz5-sayfalari.jpg (390, 768, 1440).
+- [x] Faz 7: Firma sahibinin cevapları. firma.json dolu; bütün [YER TUTUCU] / [ÖRNEK] / [DOĞRULANACAK] işaretleri
+  ve yer tutucu mekanizması kaldırıldı; LocalBusiness schema (BaseLayout); metinler yeniden yazıldı.
+  Projeler ızgarası 1280 px ve üstünde 4 sütun.

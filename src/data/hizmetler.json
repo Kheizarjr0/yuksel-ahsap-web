@@ -2,7 +2,7 @@
   {
     "slug": "bungalov-ev",
     "ad": "Bungalov ev",
-    "ozet": "A-çerçeve ve klasik bungalov. Yazlık, bahçe ya da kiraya verilecek.",
+    "ozet": "Sarı çam iskelet üstüne A-çerçeve ya da klasik. Yazlık, bahçe evi ya da kiralık.",
     "kapsam": [
       "A-çerçeve (üçgen) ve klasik bungalov",
       "Arsaya göre ölçü ve çizim",
@@ -20,12 +20,12 @@
     "ad": "Anahtar teslim projeler",
     "kisaAd": "Anahtar teslim",
     "secenek": "Anahtar teslim proje",
-    "ozet": "Çizimden iç mekâna her şey tek elden. Anahtarı alır, taşınırsınız.",
+    "ozet": "Çizimden iç mekâna, havuzdan peyzaja tek elden. Anahtarı alır, taşınırsınız.",
     "kapsam": [
       "Proje ve çizim",
       "Üretim ve montaj",
       "İç mekân işçiliği",
-      "Havuz ve peyzaj düzenlemesi [DOĞRULANACAK]"
+      "Havuz ve peyzaj düzenlemesi"
     ],
     "kapak": 3,
     "kapakKonum": "50% 35%"
@@ -33,11 +33,11 @@
   {
     "slug": "cati",
     "ad": "Çatı",
-    "ozet": "Çatı iskeleti ve kaplaması. Metal ya da kiremit.",
+    "ozet": "Ahşap çatı iskeleti; üstüne trapez ya da kenet sac.",
     "kapsam": [
       "Çatı iskeleti",
       "Çatı kaplaması",
-      "Metal veya kiremit çatı"
+      "Trapez ya da kenet sac örtü"
     ],
     "kapak": 23,
     "kapakKonum": "50% 40%"
@@ -59,9 +59,9 @@
   {
     "slug": "teras-kaplama",
     "ad": "Teras kaplama",
-    "ozet": "Ahşap deck ve korkuluk, evin ya da bungalovun çevresine.",
+    "ozet": "Ladin ya da sarı çam lambri ve ahşap korkuluk, evin çevresine.",
     "kapsam": [
-      "Ahşap deck",
+      "Ladin ya da sarı çam lambri",
       "Korkuluk"
     ],
     "kapak": 15,

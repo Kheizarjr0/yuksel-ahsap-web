@@ -8,13 +8,13 @@ import KesifBolumu from '../components/KesifBolumu.astro';
 import firma from '../data/firma.json';
 
 const baslik = `Projeler: Bungalov, Çatı ve Teras Örnekleri | ${firma.kisaAd}`;
-const aciklama = `${firma.hizmetBolgesi}'nde yaptığımız bungalov, anahtar teslim ev, çatı, pergola ve teras işlerinden fotoğraflar. Hizmete göre süzün.`;
+const aciklama = `Bungalov, anahtar teslim ev, çatı, pergola ve teras işlerimizden fotoğraflar. Marmara merkezli, Türkiye'nin her iline. Hizmete göre süzün.`;
 ---
 
 <BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
   <SayfaBasligi
     baslik="Yaptığımız işlerden kareler."
-    giris="Bungalovdan çatıya, terastan iç mekâna. Hizmete göre süzebilir, fotoğrafa dokunup büyütebilirsiniz."
+    giris="Bungalovdan çatıya, terastan iç mekâna. Müşteri evlerinin fotoğraflarını sahiplerinin izniyle paylaşıyoruz."
   />
 
   <section class="py-bolum" aria-label="Proje fotoğrafları">

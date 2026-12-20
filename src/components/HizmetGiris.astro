@@ -22,7 +22,7 @@ interface Props {
   /** "WhatsApp'tan yazın" butonundaki hazır mesaj. */
   whatsappMesaji?: string;
   /** Verilirse girişin altında rakam şeridi (ana sayfa hero'su gibi); bölümün alt boşluğunu şerit verir. */
-  rakamlar?: { deger: string; etiket: string; yerTutucu?: boolean }[];
+  rakamlar?: { deger: string; etiket: string }[];
 }
 const { ad, baslik, giris, foto, alt, kadraj, whatsappMesaji, rakamlar } = Astro.props;
 const GENIS = '(min-width: 1320px) 710px, (min-width: 1024px) calc(58.33vw - 60px), calc(100vw - 40px)';

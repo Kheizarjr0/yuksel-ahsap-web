@@ -12,22 +12,23 @@ import DigerHizmetler from '../../components/DigerHizmetler.astro';
 import KesifBolumu from '../../components/KesifBolumu.astro';
 import firma from '../../data/firma.json';
 
-const baslik = `Ahşap Çatı Yapımı | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
-const aciklama = `${firma.hizmetBolgesi}'nde ölçüye göre ahşap çatı iskeleti ve kaplaması; metal ya da kiremit örtü. Yerinde ölçü, ücretsiz keşif.`;
+const baslik = `Ahşap Çatı Yapımı | Tüm Türkiye | ${firma.kisaAd}`;
+const aciklama = `Ahşap çatı iskeleti, üstüne trapez ya da kenet sac; yapınızın ölçüsüne göre. Marmara merkezli, Türkiye'nin her iline. Ücretsiz keşif.`;
 
+// Teslim süresi yalnızca bungalov ve anahtar teslimde yazılır (Faz 7); yerine yerinde ölçü.
 const dahil = [
   { baslik: 'Çatı iskeleti', metin: 'Ahşap makas ve kirişler, yapının ölçüsüne göre.' },
   { baslik: 'Çatı kaplaması', metin: 'İskeletin üstüne, örtüden önce gelen kaplama.' },
-  { baslik: 'Metal ya da kiremit örtü', metin: 'Örtüyü yapınıza ve bütçenize göre birlikte seçeriz.' },
-  { baslik: 'Teslim süresi', metin: '[YER TUTUCU: ortalama süre]', yerTutucu: true },
+  { baslik: 'Trapez ya da kenet sac', metin: 'Örtüyü yapınıza ve bütçenize göre birlikte seçeriz.' },
+  { baslik: 'Yerinde ölçü', metin: 'Keşifte yapınızı yerinde ölçeriz; çatı bu ölçüye göre kurulur.' },
 ];
 
-// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+// Firmadan gelen malzemeler (Faz 7): çatı örtüsü trapez ya da kenet sac. Ahşabın cinsi çatı için söylenmedi.
 const malzemeler = [
-  { baslik: 'Taşıyıcı', secenekler: 'Emprenyeli çam ya da sarıçam makas ve kiriş.', ornek: true },
-  { baslik: 'Örtü altı', secenekler: 'OSB ve su yalıtım membranı.', ornek: true },
-  { baslik: 'Metal örtü', secenekler: 'Kenet, trapez ya da sandviç panel.', ornek: true },
-  { baslik: 'Shingle ve kiremit', secenekler: 'Shingle ya da kiremit.', ornek: true },
+  { baslik: 'Taşıyıcı', secenekler: 'Ahşap makas ve kiriş.' },
+  { baslik: 'Trapez sac', secenekler: 'Oluklu profilli sac örtü.' },
+  { baslik: 'Kenet sac', secenekler: 'Düz, birbirine kenetlenen sac örtü.' },
+  { baslik: 'Yüzey koruma', secenekler: 'Ahşap yüzeyler vernikle korunur.' },
 ];
 ---
 
@@ -36,7 +37,7 @@ const malzemeler = [
   <HizmetGiris
     ad="Çatı"
     baslik="İskeletinden örtüsüne çatı."
-    giris="Ahşap makas ve kirişten kaplamaya, metal ya da kiremit örtüye kadar. Ölçüyü yerinde alır, çatıyı yapınıza göre kurarız."
+    giris="Ahşap makas ve kirişten trapez ya da kenet sac örtüye kadar. Ölçüyü yerinde alır, çatıyı yapınıza göre kurarız."
     foto={{ mobil: 23, genis: 23 }}
     alt="Siyah kenet metal kaplı A-çerçeve çatı"
     whatsappMesaji="Merhaba, çatı için bilgi almak istiyorum."
@@ -45,15 +46,15 @@ const malzemeler = [
   <!-- ================= NELER DAHİL ================= -->
   <NelerDahil
     baslik="Taşıyıcıdan örtüye."
-    giris="Çatının her katmanı yapının ölçüsüne göre hazırlanır; örtüyü keşifte birlikte seçeriz."
+    giris="Çatının her katmanı yapının ölçüsüne göre hazırlanır. Trapez mi kenet mi, keşifte birlikte karar veririz."
     ogeler={dahil}
     foto={{ no: 8, kadraj: 'object-[40%_50%]' }}
   />
 
   <!-- ================= MALZEMELER (süreç yok: taş zemin) ================= -->
   <MalzemeKartlari
-    baslik="Malzemeyi birlikte seçeriz."
-    giris="Yapınıza, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    baslik="Taşıyıcı ahşap, örtü sac."
+    giris="Örtüde iki seçenek var: trapez ya da kenet sac. Hangisinin yapınıza uyduğunu keşifte birlikte seçeriz."
     malzemeler={malzemeler}
     zemin="tas"
   />

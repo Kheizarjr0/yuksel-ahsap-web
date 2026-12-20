@@ -12,7 +12,7 @@ import { olcekliBoyut } from '../lib/foto';
 interface Props {
   baslik: string;
   giris: string;
-  ogeler: { baslik: string; metin: string; yerTutucu?: boolean; etiket?: string }[];
+  ogeler: { baslik: string; metin: string }[];
   foto: { no: number; kadraj?: string; buyutme?: number };
 }
 const { baslik, giris, ogeler, foto } = Astro.props;

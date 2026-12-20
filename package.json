@@ -11,7 +11,7 @@
     "fotograf": "node scripts/fotograf-isle.mjs",
     "ekran": "node scripts/ekran-goruntusu.mjs",
     "karsilastir": "node scripts/karsilastir.mjs",
-    "karsilastir:hizmet": "node scripts/sayfa-karsilastir.mjs --cikti=hizmet-sayfalari hizmetler-anahtar-teslim hizmetler-cati hizmetler-cati-ve-teras-kapatma hizmetler-teras-kaplama",
+    "karsilastir:hizmet": "node scripts/sayfa-karsilastir.mjs --cikti=hizmet-sayfalari hizmetler-bungalov-ev hizmetler-anahtar-teslim hizmetler-cati hizmetler-cati-ve-teras-kapatma hizmetler-teras-kaplama",
     "karsilastir:faz5": "node scripts/sayfa-karsilastir.mjs --cikti=faz5-sayfalari --genislik=1440,768,390 projeler hakkimizda iletisim",
     "logo": "node scripts/logo-uret.mjs"
   },

@@ -1,18 +1,14 @@
 ---
 // Malzemeler (TASARIM.md "Malzeme kartları"): kireç zemin, başlık bloğu, fotoğrafsız 4 kart.
 // Kart stili ana sayfadaki hizmet kartı gibi (beyaz, 12 px köşe, gölge); hover yok (link değil).
-// Kartta başlık + seçenekler + en altta etiket (aynı satırda etiketler aynı hizada: margin-top:auto).
-// Masaüstünde 4 sütun, mobilde 2x2. Altında garanti satırı (firma.json'dan; gelmediyse [YER TUTUCU]).
-// Malzeme bilgisi firmadan gelmedi: seçenekler [ÖRNEK - DOĞRULANACAK] (CLAUDE.md "Malzeme bilgisi").
+// Kartta başlık + seçenekler. Masaüstünde 4 sütun, mobilde 2x2. Altında garanti satırı (firma.json'dan).
+// Malzemeler firmadan geldi (Faz 7, CLAUDE.md "Malzeme bilgisi"); listede olmayan malzeme yazılmaz.
 import BolumBaslik from './BolumBaslik.astro';
 import firma from '../data/firma.json';
-import { goster, yerTutucuMu } from '../lib/iletisim';
 
 interface Malzeme {
   baslik: string;
   secenekler: string;
-  /** Firmadan doğrulanana kadar true: kartta [ÖRNEK - DOĞRULANACAK] etiketi görünür. */
-  ornek?: boolean;
 }
 interface Props {
   baslik: string;
@@ -22,7 +18,6 @@ interface Props {
   zemin?: 'kirec' | 'tas';
 }
 const { baslik, giris, malzemeler, zemin = 'kirec' } = Astro.props;
-const garantiYok = yerTutucuMu(firma.garanti);
 ---
 
 <section class:list={['py-bolum', zemin === 'tas' && 'bg-tas']} id="malzemeler" aria-labelledby="malzemeler-baslik">
@@ -34,18 +29,12 @@ const garantiYok = yerTutucuMu(firma.garanti);
           <li class="flex flex-col rounded-kart bg-white px-4 pt-5 pb-5 shadow-golge md:px-7 md:pt-6.5 md:pb-7">
             <h3>{m.baslik}</h3>
             <p class="mt-2 text-16 text-metin-2">{m.secenekler}</p>
-            {m.ornek && (
-              <p class="mt-auto pt-4 text-14">
-                <span class="yer-tutucu">[ÖRNEK - DOĞRULANACAK]</span>
-              </p>
-            )}
           </li>
         ))
       }
     </ul>
     <p class="mt-10 text-16 text-metin-2">
-      <b class="font-semibold text-antrasit">Garanti:</b>{' '}
-      {garantiYok ? <span class="yer-tutucu">{goster(firma.garanti, 'YER TUTUCU: süre ve kapsam')}</span> : firma.garanti}
+      <b class="font-semibold text-antrasit">Garanti:</b>{' '}{firma.garanti}
     </p>
   </div>
 </section>

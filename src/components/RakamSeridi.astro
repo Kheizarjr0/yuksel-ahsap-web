@@ -1,11 +1,9 @@
 ---
 // Rakam şeridi (ana sayfa hero'su ve Hakkımızda girişi, koyu zemin): mobilde 2×2, masaüstünde 4 sütun;
-// aralarında ince çizgiler. yerTutucu: etiket [YER TUTUCU] etiketi olarak gösterilir (ör. garanti); etiket
-// satır sonunda bölünmez, sığmazsa bütün olarak alt satıra geçer.
+// aralarında ince çizgiler.
 interface Rakam {
   deger: string;
   etiket: string;
-  yerTutucu?: boolean;
 }
 interface Props {
   rakamlar: Rakam[];
@@ -26,7 +24,7 @@ const rakamSinifi = (i: number) => [
     rakamlar.map((r, i) => (
       <div class:list={rakamSinifi(i)}>
         <b class="block text-26 leading-[1.1] font-semibold tracking-[-0.015em] lg:text-30">{r.deger}</b>
-        <span class="mt-1.5 block text-14 text-sis">{r.yerTutucu ? <span class="yer-tutucu inline-block">{r.etiket}</span> : r.etiket}</span>
+        <span class="mt-1.5 block text-14 text-sis">{r.etiket}</span>
       </div>
     ))
   }

@@ -26,7 +26,6 @@ Ev silueti SADECE hero'da kullanılır, başka hiçbir yerde tekrar edilmez (Mah
 | alt bilgi | #171b1e | Footer zemini |
 | alan | #f7f6f3 | Form alanı zemini (odakta beyaz) |
 | alan-kenar | #d8d4cc | Form alanı kenarı (odakta amber) |
-| yer tutucu | #fbe9c8 / #7a4b0a | `[YER TUTUCU: ...]` ve `[DOĞRULANACAK]` etiketinin zemini / metni |
 
 Bölüm sırası ve zeminleri: bar (antrasit) → hero (antrasit) → hizmetler (kireç) → süreç (antrasit) →
 ekip (kireç) → projeler (taş) → teklif (antrasit) → footer (#171b1e). Açık-koyu sırası korunmalı.
@@ -43,8 +42,8 @@ başındaki yorumda yazar). Yerine:
 Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücretsiz keşif" → #kesif):
 - Projeler: sayfa başlığı (antrasit) → galeri (kireç) → keşif (antrasit).
 - Hakkımızda: giriş + rakam şeridi (antrasit) → nasıl çalışıyoruz (kireç) → atölye (taş) → keşif (antrasit).
-- İletişim: keşif bölümü sayfanın ana içeriği (antrasit, h1) → atölye ve harita (kireç; sadece adres ve harita
-  linki firma.json'a girilince basılır, yer tutucu kutu yayında görünmez).
+- İletişim: keşif bölümü sayfanın ana içeriği (antrasit, h1) → atölye ve harita (kireç; sadece açık adres ve harita
+  linki firma.json'a girilince basılır; şu an ikisi de boş, bölüm yok).
 
 ## Tipografi
 - Tek aile: Familjen Grotesk (zaten kurulu). Başlıklar 600, metin 400.
@@ -115,7 +114,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
   kalır ama foto ilk ekranı doldurmaz, başlık ilk ekranda görünür: 11 numara, oran 16:10, masaüstüyle aynı
   saçak eğimi (saçak %38,857), kadraj `50% 10%` (baca tepeye değmesin). Saçak çizgisi SVG, viewBox oranı kutu
   oranıyla aynı (`preserveAspectRatio="none"` ve `vector-effect` KULLANMA, kesik çizgi hatası yapıyor).
-  Altında 4'lü rakam şeridi: 20 yıl / 100+ / Marmara / Ücretsiz keşif. 4 eşit parça, arada ince dikey çizgiler.
+  Altında 4'lü rakam şeridi: 20 yıl / 100+ / 81 il / Ücretsiz keşif (Hakkımızda'da sonuncusu "Garantili / her işte"). 4 eşit parça, arada ince dikey çizgiler.
 - **Hizmet kartı:** beyaz kart (12 px köşe, gölge), üstte foto (büyük kart 16:10, küçük 4:3, mobil 3:2), altında
   28 px iç boşlukla h3 + tek cümle + "İncele" linki. Link her zaman kartın altına hizalı (`margin-top:auto`).
   Masaüstü: üstte 2 büyük (6+6), altta 3 küçük (4+4+4). Mobil: alt alta, aralarında 24 px.
@@ -124,7 +123,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
 - **Ekip:** solda 4:5 foto (sütun 1-5), sağda metin (sütun 7-12), dikey ortalı. 2x2 özellik listesi, ince çizgilerle.
   Tablette (768-1023 px, tek sütun) foto 16:10 (ilk ekranı doldurmasın). Hizmet sayfalarındaki "Neler dahil" de aynı.
 - **Neler dahil (NelerDahil.astro):** ekip bölümünün ızgarası (foto 1-5, metin 7-12), kireç zemin, başlık bloğu +
-  2x2 özellik listesi. Firmaya sorulacak madde metinden sonra etiket alır (ör. `[DOĞRULANACAK]`).
+  2x2 özellik listesi.
 - **Bu işten örnekler (Ornekler.astro):** süreç şeridi kurulamayan hizmet sayfalarında, süreç yerine. Taş zemin,
   proje ızgarasının stili (4:5, gölgeli, altında 14 px etiket). Masaüstünde 3 eşit sütun: başlık bloğu ilk
   sütunda, iki fotoğraf diğer ikisinde (proje kartıyla aynı genişlik). Mobil ve tablette başlık üstte, fotoğraflar
@@ -137,9 +136,9 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
   Sayfa yolu h1'in üstünde: "Hizmetler / <hizmet>", 14 px, ikincil renk (sis), "Hizmetler" linkli (dokunma
   alanı 44 px), ayırıcı "/". schema.org BreadcrumbList ile işaretli (microdata; alan adı gerekmez).
 - **Malzeme kartları (MalzemeKartlari.astro):** kireç zemin (süreçsiz sayfada taş), başlık bloğu, fotoğrafsız 4 kart. Kart stili hizmet
-  kartı gibi (beyaz, 12 px köşe, gölge; link olmadığı için hover yok): başlık (h3) + seçenekler + en altta
-  `[ÖRNEK - DOĞRULANACAK]` etiketi (`margin-top:auto`, aynı satırda aynı hizada). Masaüstünde 4 sütun, mobilde 2x2
-  (aralık 16 px). Altında garanti satırı ("Garanti:" + firma.json; gelmediyse yer tutucu etiketi).
+  kartı gibi (beyaz, 12 px köşe, gölge; link olmadığı için hover yok): başlık (h3) + seçenekler. Masaüstünde 4 sütun,
+  mobilde 2x2 (aralık 16 px). Altında garanti satırı ("Garanti:" + firma.json). Yalnızca firmanın verdiği
+  malzemeler (CLAUDE.md "Malzeme bilgisi").
 - **Diğer hizmetler (DigerHizmetler.astro):** taş zemin (süreçsiz sayfada kireç), başlık bloğu, bulunulan hizmet hariç 4 küçük kart
   (hizmet kartı stili: foto 4:3 + başlık + "İncele", hover'da kalkış ve yakınlaşma). Masaüstünde 4 sütun,
   mobilde yatay kaydırma (kart genişliği %78, tablette %46; süreç gibi). Bulunulan hizmeti adresten kendisi bulur.
@@ -160,7 +159,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
 - **Sayfa başlığı (SayfaBasligi.astro):** fotoğrafsız koyu bölüm, üst bar içinde; hero'nun metin sütunu (1-7):
   h1 + giriş. Sayfanın asıl görseli altındaki içerik olduğunda (Projeler).
 - **Galeri (Galeri.astro, veri src/data/galeri.json):** filtre çipleri + proje ızgarası (4:5, gölgeli, 14 px etiket;
-  masaüstü 3, mobil/tablet 2 sütun; hover'da %3 yakınlaşma) + büyük görüntü.
+  1280 px ve üstü 4, 1024-1279 px 3, mobil ve tablet 2 sütun; hover'da %3 yakınlaşma) + büyük görüntü.
   Çip: 44 px yükseklik, tam yuvarlak, beyaz zemin + ince çizgi; seçili çip antrasit zemin, beyaz yazı. Her çipte
   fotoğraf sayısı. Mobil ve tablette yatay kaydırılır (kenara taşar), masaüstünde sığmazsa alt satıra geçer.
   Seçili filtre adreste (?hizmet=<slug>). Bir fotoğraf birden fazla filtrede olabilir.
@@ -172,15 +171,15 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
   Gerekirse büyük görüntüde kırpma (galeri.json buyukKirp; 14: alttaki inşaat artığı dışarıda, 16:9).
 - **Rakam şeridi (RakamSeridi.astro):** ana sayfa hero'su ve Hakkımızda girişi (HizmetGiris rakamlar ile).
 - **İletişim listesi (IletisimListesi.astro):** İletişim sayfasında keşif bölümünün solunda (form sağda; mobilde
-  başlık → form → liste). Telefon, WhatsApp, e-posta, atölye adresi, çalışma saatleri; 14 px etiket + 18 px değer,
-  ince çizgilerle ayrılmış satırlar (≥44 px). Bilgi yer tutucuysa etiket görünür ve link üretilmez.
+  başlık → form → liste). Telefon, WhatsApp, Instagram (linkli), hizmet bölgesi, çalışma saatleri; 14 px etiket +
+  18 px değer, ince çizgilerle ayrılmış satırlar (≥44 px). E-posta ve adres yok.
 - **Mobil alt çubuk:** WhatsApp (amber) + Arayın, ekranın altında sabit.
 - **Alt bilgi:** #171b1e zemin. Masaüstünde marka (sütun 1-5) + Hizmetler (2) + Sayfalar (2) + İletişim (3) = 12;
   mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı.
   Linklerin dokunma alanı 44 px (24 px satır + üstte/altta 10 px); başlık altı ve sütun sonu boşlukları değişmedi.
-- **Yer tutucu etiketi:** `[YER TUTUCU: ...]` ve `[DOĞRULANACAK]` metnin içinde küçük satır içi etiket
-  (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk, 3 px köşe). Tam genişlik şerit değil.
-  Dar sütunda (rakam şeridi, künye) satır sonunda bölünmesin: `inline-block` (sığmazsa bütün olarak alt satıra).
+- **Yer tutucu etiketi:** Faz 7'de bütün bilgiler geldi; etiket, `.yer-tutucu` sınıfı ve renkleri kaldırıldı.
+  Yeniden gerekirse: metnin içinde küçük satır içi etiket (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk,
+  3 px köşe); dar sütunda `inline-block`.
 
 ## "Ücretsiz keşif" butonlarının gittiği yer
 - Sayfada keşif bölümü (`id="kesif"`) varsa: aynı sayfadaki `#kesif` bölümüne kaydırır (ana sayfa, hizmet sayfaları).

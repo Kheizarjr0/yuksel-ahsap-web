@@ -12,22 +12,24 @@ import DigerHizmetler from '../../components/DigerHizmetler.astro';
 import KesifBolumu from '../../components/KesifBolumu.astro';
 import firma from '../../data/firma.json';
 
-const baslik = `Pergola ve Teras Kapatma | ${firma.hizmetBolgesi} | ${firma.kisaAd}`;
-const aciklama = `${firma.hizmetBolgesi}'nde ahşap pergola ve teras üstü kapatma: evinize ya da bungalovunuza göre ölçülü çatı. Ücretsiz keşif.`;
+const baslik = `Pergola ve Teras Kapatma | Tüm Türkiye | ${firma.kisaAd}`;
+const aciklama = `Ahşap pergola ve teras üstü kapatma; trapez ya da kenet sac örtü, evinizin ölçüsüne göre. Marmara merkezli, Türkiye'nin her iline.`;
 
+// Teslim süresi yalnızca bungalov ve anahtar teslimde yazılır (Faz 7); yerine yerinde ölçü.
 const dahil = [
   { baslik: 'Pergola', metin: 'Bahçede ya da terasta, ayaklı ahşap yapı.' },
   { baslik: 'Teras üstü kapatma', metin: 'Terasınızın üstüne ahşap taşıyıcı ve çatı.' },
-  { baslik: 'Örtü seçimi', metin: 'Evinizin çatısıyla uyumlu örtüyü keşifte birlikte seçeriz.' },
-  { baslik: 'Teslim süresi', metin: '[YER TUTUCU: ortalama süre]', yerTutucu: true },
+  { baslik: 'Örtü seçimi', metin: 'Trapez ya da kenet sac; evinizin çatısına uyanı birlikte seçeriz.' },
+  { baslik: 'Yerinde ölçü', metin: 'Terası ve bağlanacağı yapıyı keşifte yerinde ölçeriz.' },
 ];
 
-// [ÖRNEK - DOĞRULANACAK] Sektörde yaygın seçenekler; firmadan gerçek malzeme listesi gelince değiştirilecek.
+// Firmadan gelen malzemeler (Faz 7). Zemin: firmanın teras kaplamada kullandığı lambri. Işık alan örtü
+// (polikarbonat) listede yok: kartı kaldırıldı. Ahşabın cinsi kapatma için söylenmedi.
 const malzemeler = [
-  { baslik: 'Taşıyıcı', secenekler: 'Emprenyeli çam ya da sarıçam.', ornek: true },
-  { baslik: 'Çatı örtüsü', secenekler: 'Shingle ya da kenet metal.', ornek: true },
-  { baslik: 'Işık alan örtü', secenekler: 'Polikarbonat.', ornek: true },
-  { baslik: 'Zemin', secenekler: 'Ahşap ya da kompozit deck.', ornek: true },
+  { baslik: 'Taşıyıcı', secenekler: 'Ahşap dikme ve kiriş.' },
+  { baslik: 'Çatı örtüsü', secenekler: 'Trapez ya da kenet sac.' },
+  { baslik: 'Zemin', secenekler: 'Ladin ya da sarı çam lambri.' },
+  { baslik: 'Yüzey koruma', secenekler: 'Ahşap yüzeyler vernikle korunur.' },
 ];
 ---
 
@@ -38,7 +40,7 @@ const malzemeler = [
     baslik="Terasınızın üstüne bir çatı."
     giris="Ahşap pergola ya da teras üstü kapatma. Ölçüsünü evinize göre alır, iskeletini ve çatısını birlikte kurarız."
     foto={{ mobil: 1, genis: 1 }}
-    alt="Shingle kaplı ahşap pergola ve altındaki oturma alanı"
+    alt="Ahşap pergola ve altındaki oturma alanı"
     kadraj="md:object-[50%_40%]"
     whatsappMesaji="Merhaba, pergola / teras kapatma için bilgi almak istiyorum."
   />
@@ -57,8 +59,8 @@ const malzemeler = [
 
   <!-- ================= MALZEMELER (süreç yok: taş zemin) ================= -->
   <MalzemeKartlari
-    baslik="Malzemeyi birlikte seçeriz."
-    giris="Evinize, bütçenize ve kullanım amacınıza göre; kesin seçimi keşifte birlikte yaparız."
+    baslik="Ahşap taşıyıcı, sac örtü."
+    giris="Örtüyü evinizin çatısına göre seçeriz. Altını isterseniz lambriyle kaplarız; ahşap yüzeyler vernikle korunur."
     malzemeler={malzemeler}
     zemin="tas"
   />

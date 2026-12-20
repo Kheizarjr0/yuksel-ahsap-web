@@ -4,7 +4,8 @@
 //
 // - Çipler: 44 px, sayılı; mobil ve tablette yatay kaydırılır (kenara taşar), masaüstünde sığmazsa alt satıra geçer.
 //   Seçili filtre adreste: /projeler/?hizmet=cati (hizmet sayfalarından doğrudan o filtreye link verilebilir).
-// - Izgara: ana sayfadaki proje ızgarası (4:5, gölgeli, altında 14 px etiket); masaüstünde 3, mobil/tablette 2 sütun.
+// - Izgara: ana sayfadaki proje ızgarası (4:5, gölgeli, altında 14 px etiket); 1280 px ve üstünde 4, 1024-1279 px'te 3,
+//   mobil ve tablette 2 sütun (20 fotoğraf 4'e tam bölünür).
 // - Büyük görüntü: <dialog>. Sadece seçili filtredeki fotoğraflar arasında ←/→, kaydırma (parmak) ve butonlarla
 //   gezilir (sona gelince başa döner); Esc, kapat butonu ya da fotoğrafın dışına dokunmak kapatır, odak açılan
 //   fotoğrafa döner. Açıklama sadece hizmet adı + "3 / 9". JavaScript yoksa her kare büyük dosyaya giden bir link.
@@ -23,8 +24,10 @@ const kareler = galeri.fotolar.map((p) => {
   const kirp = (p as { buyukKirp?: { oran: number; konum: string } }).buyukKirp;
   return { ...p, f, enBuyuk: f.srcset.split(', ').at(-1)!.split(' ')[0], hizmetAdi: ad(p.hizmet), kirp };
 });
-// Karenin ekrandaki genişliği (ana sayfadaki proje ızgarasıyla aynı).
-const BOYUT = '(min-width: 1320px) 392px, (min-width: 1024px) calc(33.33vw - 48px), calc(50vw - 28px)';
+// Karenin ekrandaki genişliği. 1279 px'e kadar ana sayfadaki proje ızgarasıyla aynı; 1280 px'ten itibaren 4 sütun:
+// (içerik - 3 × 32 px oluk) / 4; içerik 1320 px'e kadar 100vw - 80, sonra 1240.
+const BOYUT =
+  '(min-width: 1320px) 286px, (min-width: 1280px) calc(25vw - 44px), (min-width: 1024px) calc(33.33vw - 48px), calc(50vw - 28px)';
 const cip =
   'group inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-cizgi bg-white px-4.5 text-15 font-semibold whitespace-nowrap text-antrasit transition-colors hover:border-antrasit aria-pressed:border-antrasit aria-pressed:bg-antrasit aria-pressed:text-white motion-reduce:transition-none';
 const yuvarlakButon =
@@ -48,7 +51,7 @@ const yuvarlakButon =
   </div>
   <p class="sr-only" aria-live="polite" data-durum></p>
 
-  <ul class="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-3 lg:gap-x-olu lg:gap-y-10">
+  <ul class="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-3 lg:gap-x-olu lg:gap-y-10 xl:grid-cols-4">
     {
       kareler.map((k) => (
         <li data-etiketler={k.etiketler.join(' ')}>

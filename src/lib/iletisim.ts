@@ -1,28 +1,14 @@
-// Telefon ve WhatsApp linkleri tek yerden (bilgiler src/data/firma.json'da).
-// Bir bilgi hâlâ yer tutucuysa kırık link üretilmez: linkler İletişim sayfasına gider,
-// sayfada da prototipteki gibi kısa bir etiket görünür ("[Telefon]").
+// Telefon ve WhatsApp linkleri tek yerden (bilgiler src/data/firma.json'da; telefon ve WhatsApp aynı numara).
 import firma from '../data/firma.json';
 
-/** Değer firma.json'da hâlâ "[YER TUTUCU: ...]" mı? */
-export const yerTutucuMu = (deger: string) => deger.includes('[YER TUTUCU');
+/** wa.me için sadece rakamlar (905438659866). */
+export const whatsappNumarasi = () => firma.whatsapp.numara.replace(/\D/g, '');
 
-/** Bilgi geldiyse kendisini, gelmediyse "[etiket]" döndürür. */
-export const goster = (deger: string, etiket: string) => (yerTutucuMu(deger) ? `[${etiket}]` : deger);
+export const whatsappLinki = (mesaj: string = firma.whatsapp.hazirMesaj) =>
+  `https://wa.me/${whatsappNumarasi()}?text=${encodeURIComponent(mesaj)}`;
 
-/** wa.me için sadece rakamlar; numara henüz yoksa boş. */
-export function whatsappNumarasi(): string {
-  const numara = firma.whatsapp.numara;
-  return yerTutucuMu(numara) ? '' : numara.replace(/\D/g, '');
-}
+/** tel:+905438659866 */
+export const telefonLinki = () => `tel:${firma.telefon.link.replace(/[^\d+]/g, '')}`;
 
-export function whatsappLinki(mesaj: string = firma.whatsapp.hazirMesaj): string {
-  const numara = whatsappNumarasi();
-  if (!numara) return '/iletisim/';
-  return `https://wa.me/${numara}?text=${encodeURIComponent(mesaj)}`;
-}
-
-export function telefonLinki(): string {
-  const numara = firma.telefon.link;
-  if (yerTutucuMu(numara)) return '/iletisim/';
-  return `tel:${numara.replace(/[^\d+]/g, '')}`;
-}
+/** "@yukselahsapbungalov" */
+export const instagramAdi = () => `@${firma.instagram.kullaniciAdi}`;

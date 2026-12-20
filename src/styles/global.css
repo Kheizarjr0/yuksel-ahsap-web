@@ -26,8 +26,6 @@
   --color-cizgi-k: rgb(255 255 255 / 0.12); /* koyu zeminde ince çizgi */
   --color-alan: #f7f6f3; /* form alanı zemini */
   --color-alan-kenar: #d8d4cc; /* form alanı kenarı */
-  --color-yer-tutucu: #fbe9c8; /* [YER TUTUCU] / [DOĞRULANACAK] etiketi zemini */
-  --color-yer-tutucu-metin: #7a4b0a; /* aynı etiketin metni */
 
   --font-sans: "Familjen Grotesk Variable", system-ui, sans-serif;
 
@@ -141,15 +139,6 @@
 /* Butonlar (prototipteki .btn ailesi). Bileşen katmanında: boyut ve hizayı yardımcı sınıflar ezebilir,
    ör. `btn btn-led h-12 px-3`. */
 @layer components {
-  /* Metnin içinde küçük etiket: [YER TUTUCU: ...] ve [DOĞRULANACAK] (prototipteki .yer). */
-  .yer-tutucu {
-    padding: 0 4px;
-    border-radius: 3px;
-    background: var(--color-yer-tutucu);
-    color: var(--color-yer-tutucu-metin);
-    font-size: 0.9em;
-  }
-
   .btn {
     display: inline-flex;
     align-items: center;
