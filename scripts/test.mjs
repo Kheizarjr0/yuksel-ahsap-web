@@ -2,7 +2,8 @@
 // 1) Siteyi derler (astro build).
 // 2) dist/ üzerinde tarayıcısız kontroller (scripts/test/statik.mjs).
 // 3) Boş bir portta önizleme sunucusu açar (astro preview), tarayıcı testlerini sırayla ona karşı çalıştırır:
-//    düzen (bütün sayfalar, 360-1440 px), galeri (Projeler), içerik (Hakkımızda, İletişim).
+//    linkler (bütün iç linkler, # hedefleri, 404), düzen (bütün sayfalar, 360-1440 px), galeri (Projeler),
+//    içerik (Hakkımızda, İletişim, Hizmetler).
 // 4) Sunucuyu kapatır. Bir test bile başarısızsa çıkış kodu 1.
 // Tek bir testi açık dev sunucusuna karşı çalıştırmak için: `node scripts/test/galeri.mjs`.
 import { spawn, spawnSync } from 'node:child_process';
@@ -10,7 +11,7 @@ import net from 'node:net';
 
 const NODE = process.execPath;
 const ASTRO = 'node_modules/astro/bin/astro.mjs';
-const TARAYICI_TESTLERI = ['duzen', 'galeri', 'icerik'];
+const TARAYICI_TESTLERI = ['linkler', 'duzen', 'galeri', 'icerik'];
 
 function calistir(ad, env = {}) {
   console.log(`\n━━━━━━━━ ${ad} ━━━━━━━━`);
@@ -26,15 +27,16 @@ const bosPort = () =>
     });
   });
 
-async function hazirBekle(adres, sure = 30000) {
+async function hazirBekle(adres, sunucu, sure = 30000) {
   const bitis = Date.now() + sure;
-  while (Date.now() < bitis) {
+  while (Date.now() < bitis && sunucu.exitCode === null) {
     try {
       if ((await fetch(adres)).ok) return;
     } catch {}
     await new Promise((c) => setTimeout(c, 250));
   }
-  throw new Error(`Önizleme sunucusu ${sure / 1000} sn içinde açılmadı: ${adres}`);
+  // Astro aynı projede ikinci bir önizleme sunucusu açmaz ("Another astro preview server is already running").
+  throw new Error(`Önizleme sunucusu açılmadı (${adres}):\n${sunucu.hata.trim()}`);
 }
 
 console.log('Derleniyor...');
@@ -50,9 +52,12 @@ const sonuc = { statik: calistir('statik') };
 const port = await bosPort();
 const adres = `http://127.0.0.1:${port}`;
 // npx yerine node doğrudan: kill() sunucunun kendisini kapatır (arkada süreç kalmaz).
-const sunucu = spawn(NODE, [ASTRO, 'preview', '--port', String(port), '--host', '127.0.0.1'], { stdio: 'ignore' });
+const sunucu = spawn(NODE, [ASTRO, 'preview', '--port', String(port), '--host', '127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+sunucu.hata = '';
+sunucu.stdout.on('data', (d) => (sunucu.hata += d));
+sunucu.stderr.on('data', (d) => (sunucu.hata += d));
 try {
-  await hazirBekle(adres + '/');
+  await hazirBekle(adres + '/', sunucu);
   for (const ad of TARAYICI_TESTLERI) sonuc[ad] = calistir(ad, { ADRES: adres });
 } finally {
   sunucu.kill();

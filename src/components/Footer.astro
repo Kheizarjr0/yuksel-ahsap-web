@@ -9,10 +9,12 @@ import { telefonLinki, whatsappLinki } from '../lib/iletisim';
 const kolonlar = [
   {
     baslik: 'Hizmetler',
+    href: '/hizmetler/',
     ogeler: hizmetler.map((h) => ({ ad: h.kisaAd ?? h.ad, href: `/hizmetler/${h.slug}/`, disari: false })),
   },
   {
     baslik: 'Sayfalar',
+    href: undefined,
     ogeler: [
       { ad: 'Projeler', href: '/projeler/', disari: false },
       { ad: 'Hakkımızda', href: '/hakkimizda/', disari: false },
@@ -21,6 +23,7 @@ const kolonlar = [
   },
   {
     baslik: 'İletişim',
+    href: undefined,
     ogeler: [
       { ad: firma.telefon.goruntu, href: telefonLinki(), disari: false },
       { ad: 'WhatsApp', href: whatsappLinki(), disari: true },
@@ -28,6 +31,8 @@ const kolonlar = [
     ],
   },
 ];
+// "Hizmetler" başlığı /hizmetler/ sayfasına linktir: görünümü başlıkla aynı; dokunma alanı 44 px (yukarı 13, aşağı
+// 9 px iç boşluk, eşit negatif margin: satır yüksekliği ve altındaki ilk linkin alanı değişmez).
 // Masaüstü: marka 5 + Hizmetler 2 + Sayfalar 2 + İletişim 3 = 12 sütun.
 // Dokunma alanı en az 44 px (CLAUDE.md): link satırı 24 px + 2×10 px. Başlık altı (9 + 10 = eski 14 + 5) ve
 // sütun sonu (-5 px) boşlukları önceki görünümle aynı; sadece linkler arası 10 px açıldı.
@@ -47,7 +52,15 @@ const yil = new Date().getFullYear();
       {
         kolonlar.map((k, i) => (
           <div class:list={['col-span-6', i === kolonlar.length - 1 ? 'lg:col-span-3' : 'lg:col-span-2']}>
-            <h2 class="mb-[9px] text-14 leading-[1.6] tracking-normal text-white">{k.baslik}</h2>
+            <h2 class="mb-[9px] text-14 leading-[1.6] tracking-normal text-white">
+              {k.href ? (
+                <a href={k.href} class="-mt-[13px] -mb-[9px] inline-block pt-[13px] pb-[9px] underline-offset-4 hover:underline">
+                  {k.baslik}
+                </a>
+              ) : (
+                k.baslik
+              )}
+            </h2>
             <ul class="-mb-[5px]">
               {k.ogeler.map((o) => (
                 <li>

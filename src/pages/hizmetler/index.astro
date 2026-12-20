@@ -1,11 +1,35 @@
 ---
+// Hizmetler (ana menü). Bölümler: giriş (antrasit, bar içinde, sayfa yolu yok; hizmet sayfalarının girişi)
+// → hizmet kartları (kireç; ana sayfadaki "Yaptığımız işler" ile aynı bileşen ve dizilim) → keşif (antrasit).
+// Fotoğraflar: giriş mobil 5 (gece, havuz başında bungalov), geniş 19 (verandalı ev); kartlar 16, 3, 23, 1, 15.
+// Bir fotoğraf sayfada bir kez.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import hizmetler from '../../data/hizmetler.json';
+import HizmetGiris from '../../components/HizmetGiris.astro';
+import HizmetKartlari from '../../components/HizmetKartlari.astro';
+import KesifBolumu from '../../components/KesifBolumu.astro';
+import firma from '../../data/firma.json';
+
+const baslik = `Ahşap Yapı Hizmetleri | Tüm Türkiye | ${firma.kisaAd}`;
+const aciklama = `Bungalov, anahtar teslim ev, çatı, pergola ve teras kapatma, teras kaplama. Marmara merkezli, Türkiye'nin her iline; keşif her ilde ücretsiz.`;
 ---
 
-<BaseLayout title="Hizmetler">
-  <h1>Hizmetler</h1>
-  <ul>
-    {hizmetler.map((h) => <li><a href={`/hizmetler/${h.slug}/`}>{h.ad}</a></li>)}
-  </ul>
+<BaseLayout title={baslik} tamBaslik description={aciklama} barHeroIcinde kesifBolumu>
+  <!-- ================= GİRİŞ ================= -->
+  <HizmetGiris
+    baslik="İşimiz ahşap."
+    giris="Bungalov, anahtar teslim ev, çatı, pergola ve teras kapatma, teras kaplama. Türkiye'nin neresinde olursanız olun keşif ücretsizdir."
+    foto={{ mobil: 5, genis: 19 }}
+    alt="Ahşap bungalov ve verandalı ahşap ev"
+    kadraj="md:object-[50%_60%]"
+  />
+
+  <!-- ================= HİZMET KARTLARI ================= -->
+  <HizmetKartlari
+    id="kartlar-baslik"
+    baslik="Her iş ölçüye göre."
+    giris="Her proje arsanıza ve isteğinize göre çizilir. Hazır model satmıyoruz."
+  />
+
+  <!-- ================= KEŞİF TALEBİ ================= -->
+  <KesifBolumu />
 </BaseLayout>

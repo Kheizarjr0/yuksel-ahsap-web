@@ -1,4 +1,5 @@
-// Hakkımızda ve İletişim: başlık yapısı, firma bilgileri (Faz 7) ve iletişim listesi.
+// Hakkımızda ve İletişim: başlık yapısı, firma bilgileri (Faz 7) ve iletişim listesi. Hizmetler: giriş, ana sayfadaki
+// kart bileşeni (birebir), kart dizilimi, fotoğraf tekrarı yok, keşif bölümü.
 import firma from '../../src/data/firma.json' with { type: 'json' };
 import { ADRES, ok, baslik, bitir, tarayiciAc } from './ortak.mjs';
 
@@ -66,6 +67,46 @@ for (const yol of ['/hakkimizda/', '/iletisim/']) {
       );
     ok(uyar, 'iletişim listesi: ' + r.satirlar.map((s) => `${s.etiket}=${s.deger} (${s.h} px${s.href ? ', link' : ''})`).join(' | '));
   }
+  await p.close();
+}
+
+// /hizmetler/: giriş + ana sayfadaki kart bileşeni (birebir) + keşif.
+baslik('/hizmetler/');
+const kartIzgarasi = async (p) => p.$eval('#hizmetler .grid', (g) => g.outerHTML);
+const ana = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await ana.goto(ADRES + '/', { waitUntil: 'load' });
+const anaKartlar = await kartIzgarasi(ana);
+await ana.close();
+for (const w of [390, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: 900 }, isMobile: w < 1024, hasTouch: w < 1024 });
+  await p.goto(ADRES + '/hizmetler/', { waitUntil: 'load' });
+  const r = await p.evaluate(() => {
+    const kartlar = [...document.querySelectorAll('#hizmetler .grid > a')];
+    const ust = kartlar.map((k) => Math.round(k.getBoundingClientRect().top));
+    const fotolar = [...document.querySelectorAll('main img')].map((i) => i.getAttribute('src').match(/\/(\d+)-\d+\./)?.[1]);
+    return {
+      h1: document.querySelector('h1').textContent,
+      giris: document.querySelector('h1 + p').textContent,
+      sayfaYolu: !!document.querySelector('nav[aria-label="Sayfa yolu"]'),
+      hrefler: kartlar.map((k) => k.getAttribute('href')),
+      satirlar: [...new Set(ust)].map((t) => ust.filter((x) => x === t).length),
+      fotolar,
+      kesif: !!document.querySelector('#kesif form'),
+    };
+  });
+  if (w === 1440) {
+    ok(r.h1 === 'İşimiz ahşap.' && !r.sayfaYolu, `h1 "${r.h1}", sayfa yolu yok`);
+    ok(r.giris.includes(KESIF_UCRETSIZ), 'giriş: beş hizmet + keşif her ilde ücretsiz');
+    ok((await kartIzgarasi(p)) === anaKartlar, 'kart ızgarası ana sayfadakiyle birebir aynı (HTML)');
+    ok(
+      r.hrefler.join(' ') === '/hizmetler/bungalov-ev/ /hizmetler/anahtar-teslim/ /hizmetler/cati/ /hizmetler/cati-ve-teras-kapatma/ /hizmetler/teras-kaplama/',
+      'beş kart, ana sayfadaki sırayla',
+    );
+    ok(new Set(r.fotolar).size === r.fotolar.length, 'her fotoğraf sayfada bir kez: ' + r.fotolar.join(', '));
+    ok(r.kesif, 'en altta keşif bölümü (form)');
+  }
+  const beklenen = w === 1440 ? '2,3' : '1,1,1,1,1';
+  ok(r.satirlar.join(',') === beklenen, `${w} px kart dizilimi: ${r.satirlar.join(' + ')}`);
   await p.close();
 }
 

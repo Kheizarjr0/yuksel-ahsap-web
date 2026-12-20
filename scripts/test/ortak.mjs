@@ -6,6 +6,7 @@ export const ADRES = process.env.ADRES ?? 'http://localhost:4321';
 
 export const SAYFALAR = [
   '/',
+  '/hizmetler/',
   '/hizmetler/bungalov-ev/',
   '/hizmetler/anahtar-teslim/',
   '/hizmetler/cati/',

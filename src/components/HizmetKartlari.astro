@@ -1,0 +1,71 @@
+---
+// Hizmet kartları bölümü (TASARIM.md "Hizmet kartı"): kireç zemin, başlık bloğu, beş kart.
+// Ana sayfada ("Yaptığımız işler") ve /hizmetler/ sayfasında aynı bileşen; fotoğraf, metin ve kadraj
+// hizmetler.json'dan (kapak, kapakKonum, ozet). "Diğer hizmetler" kartları da aynı kadrajı kullanır.
+// Masaüstü: üstte 2 büyük (6+6), altta 3 küçük (4+4+4). Tablet: aynı dizilim (6 sütun). Mobil: alt alta.
+import BolumBaslik from './BolumBaslik.astro';
+import Foto from './Foto.astro';
+import Ikon from './Ikon.astro';
+import hizmetler from '../data/hizmetler.json';
+
+interface Props {
+  /** Başlığın id'si (bölüm aria-labelledby ile buna bağlanır). */
+  id: string;
+  baslik: string;
+  giris: string;
+}
+const { id, baslik, giris } = Astro.props;
+
+// Görsellerin ekrandaki genişliği (srcset seçimi için). İçerik 1240 px; kenar 20/40 px, sütun arası 24/32 px.
+const BOYUT = {
+  buyuk: '(min-width: 1320px) 604px, (min-width: 1024px) calc(50vw - 56px), (min-width: 768px) calc(50vw - 32px), calc(100vw - 40px)',
+  kucuk: '(min-width: 1320px) 392px, (min-width: 1024px) calc(33.33vw - 48px), (min-width: 768px) calc(33.33vw - 29px), calc(100vw - 40px)',
+};
+
+const kartlar = [
+  { slug: 'bungalov-ev', buyuk: true },
+  { slug: 'anahtar-teslim', buyuk: true },
+  { slug: 'cati', buyuk: false },
+  { slug: 'cati-ve-teras-kapatma', buyuk: false },
+  { slug: 'teras-kaplama', buyuk: false },
+].map((k) => ({ ...hizmetler.find((h) => h.slug === k.slug)!, ...k }));
+---
+
+<section class="py-bolum" id="hizmetler" aria-labelledby={id}>
+  <div class="kap">
+    <BolumBaslik id={id} baslik={baslik} giris={giris} />
+    <div class="grid gap-6 md:grid-cols-6 md:gap-olu">
+      {
+        kartlar.map((k) => (
+          <a
+            href={`/hizmetler/${k.slug}/`}
+            class:list={[
+              'group flex flex-col overflow-hidden rounded-kart bg-white shadow-golge transition-[box-shadow,translate] duration-300 hover:-translate-y-[3px] hover:shadow-golge-u motion-reduce:transition-none',
+              k.buyuk ? 'md:col-span-3' : 'md:col-span-2',
+            ]}
+          >
+            <div class:list={['aspect-3/2 overflow-hidden bg-tas', k.buyuk ? 'md:aspect-16/10' : 'md:aspect-4/3']}>
+              <Foto
+                no={k.kapak}
+                sizes={k.buyuk ? BOYUT.buyuk : BOYUT.kucuk}
+                konum={k.kapakKonum}
+                class="transition-[scale] duration-600 group-hover:scale-103 motion-reduce:transition-none"
+              />
+            </div>
+            <div class="flex flex-1 flex-col px-5.5 pt-5.5 pb-6 md:px-7 md:pt-6.5 md:pb-7">
+              <h3 class:list={[k.buyuk && 'text-26']}>{k.ad}</h3>
+              <p class="mt-2 max-w-[40ch] text-metin-2">{k.ozet}</p>
+              <span class="group/ok mt-auto inline-flex items-center gap-2 pt-4.5 font-semibold">
+                İncele
+                <Ikon
+                  ad="ok"
+                  class="size-4 text-led transition-[translate] duration-200 group-hover/ok:translate-x-[3px] motion-reduce:transition-none"
+                />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

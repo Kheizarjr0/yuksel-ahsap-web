@@ -23,7 +23,8 @@ const sayfalar = [
   { href: '/hakkimizda/', ad: 'Hakkımızda' },
   { href: '/iletisim/', ad: 'İletişim' },
 ];
-const aktif = (href: string) => (yol.startsWith(href) ? 'page' : undefined);
+// Bulunulan sayfa "page"; alt sayfasındayken (ör. /hizmetler/cati/ → Hizmetler) "true". İkisi de beyaz görünür.
+const aktif = (href: string) => (yol === href ? 'page' : yol.startsWith(href) ? 'true' : undefined);
 // "Ücretsiz keşif": sayfada keşif bölümü varsa aynı sayfadaki forma, yoksa İletişim'deki forma.
 const kesif = kesifSayfada ? '#kesif' : '/iletisim/#kesif';
 ---
@@ -39,7 +40,7 @@ const kesif = kesifSayfada ? '#kesif' : '/iletisim/#kesif';
       <nav aria-label="Ana menü" class="hidden items-center gap-8 text-15 lg:flex">
         {
           sayfalar.map((s) => (
-            <a href={s.href} aria-current={aktif(s.href)} class="text-acik hover:text-white aria-[current=page]:text-white">
+            <a href={s.href} aria-current={aktif(s.href)} class="text-acik hover:text-white [&[aria-current]]:text-white">
               {s.ad}
             </a>
           ))

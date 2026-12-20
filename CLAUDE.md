@@ -103,3 +103,6 @@ Bu projede bunun anlamı: düzen kusursuz (12 sütun, eşit oranlar, sabit boşl
 - [x] Faz 7: Firma sahibinin cevapları. firma.json dolu; bütün [YER TUTUCU] / [ÖRNEK] / [DOĞRULANACAK] işaretleri
   ve yer tutucu mekanizması kaldırıldı; LocalBusiness schema (BaseLayout); metinler yeniden yazıldı.
   Projeler ızgarası 1280 px ve üstünde 4 sütun.
+- [x] Hizmetler sayfası (/hizmetler/: hizmet girişi + ana sayfanın kart bileşeni HizmetKartlari + keşif), tasarımlı 404,
+  üst barda alt sayfada "Hizmetler" aktif, alt bilgide "Hizmetler" başlığı linkli. İç link testi: scripts/test/linkler.mjs.
+  Sitemap yok: alan adı seçilince @astrojs/sitemap eklenecek (astro.config'e `site` gerekiyor).

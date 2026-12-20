@@ -40,10 +40,17 @@ başındaki yorumda yazar). Yerine:
   giriş → neler dahil (kireç) → malzemeler (taş) → diğer hizmetler (kireç) → keşif. Örnek: /hizmetler/cati/.
 
 Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücretsiz keşif" → #kesif):
+- Hizmetler (/hizmetler/): hizmet sayfası girişi (antrasit; h1 "İşimiz ahşap.", foto mobil 5 / geniş 19) →
+  hizmet kartları (kireç; ana sayfadaki "Yaptığımız işler" bileşeni, HizmetKartlari.astro, aynı kartlar ve dizilim)
+  → keşif (antrasit).
 - Projeler: sayfa başlığı (antrasit) → galeri (kireç) → keşif (antrasit).
 - Hakkımızda: giriş + rakam şeridi (antrasit) → nasıl çalışıyoruz (kireç) → atölye (taş) → keşif (antrasit).
 - İletişim: keşif bölümü sayfanın ana içeriği (antrasit, h1) → atölye ve harita (kireç; sadece açık adres ve harita
   linki firma.json'a girilince basılır; şu an ikisi de boş, bölüm yok).
+
+404 (src/pages/404.astro): sayfa başlığı (antrasit; h1 "Bu sayfa yok." + giriş + "Ücretsiz keşif isteyin" (amber,
+/iletisim/#kesif) ve "Ana sayfaya dönün" (çizgili) butonları; butonlar mobilde de görünür) → footer. Keşif bölümü
+yok; arama motorlarına kapalı (noindex).
 
 ## Tipografi
 - Tek aile: Familjen Grotesk (zaten kurulu). Başlıklar 600, metin 400.
@@ -109,6 +116,8 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
   altında küçük "Bungalov, çatı ve teras" ("Yüksel Ahşap" 18 px / 600, alt satır 12 px / 400, sis rengi;
   bkz. kaynak/logo/logo-secenekleri.jpg). Sağda menü ve amber "Ücretsiz keşif" butonu. Telefon bar'da YOK
   (İletişim sayfasında, keşif bölümünde, footer'da ve mobil alt çubukta var). Mobilde hamburger.
+  Bulunulan sayfanın menü linki beyaz (`aria-current="page"`); hizmet alt sayfalarında "Hizmetler" de beyaz
+  (`aria-current="true"`).
 - **Hero:** solda (sütun 1-5) h1, giriş, iki buton (masaüstü). Sağda (sütun 6-12) ev silueti maskeli foto
   (masaüstü 11, oran 7:5, saçak %34; mobil 4, oran 4:5, saçak %44). Tablette (768-1023 px) düzen tek sütun
   kalır ama foto ilk ekranı doldurmaz, başlık ilk ekranda görünür: 11 numara, oran 16:10, masaüstüyle aynı
@@ -118,6 +127,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
 - **Hizmet kartı:** beyaz kart (12 px köşe, gölge), üstte foto (büyük kart 16:10, küçük 4:3, mobil 3:2), altında
   28 px iç boşlukla h3 + tek cümle + "İncele" linki. Link her zaman kartın altına hizalı (`margin-top:auto`).
   Masaüstü: üstte 2 büyük (6+6), altta 3 küçük (4+4+4). Mobil: alt alta, aralarında 24 px.
+  Bölüm tek bileşen (HizmetKartlari.astro): ana sayfada "Yaptığımız işler", /hizmetler/'de "Her iş ölçüye göre."
 - **Süreç:** koyu kartlar (yüzey #272d32, gölge), üstte 4:3 foto, altında numara 01-04 + başlık + cümle.
   4 eşit kolon (masaüstü), mobilde yatay kaydırma (kart genişliği %78; tablette %46, iki kart görünür).
 - **Ekip:** solda 4:5 foto (sütun 1-5), sağda metin (sütun 7-12), dikey ortalı. 2x2 özellik listesi, ince çizgilerle.
@@ -157,7 +167,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
   aynısı kullanılır. Hizmet sayfasında formda o hizmet baştan seçili gelir. İletişim sayfasında sayfanın ilk
   bölümüdür: başlık h1 ("Ücretsiz keşif isteyin.", hero tipografisi, saçak çizgisi yok), 3 adım yerine iletişim listesi.
 - **Sayfa başlığı (SayfaBasligi.astro):** fotoğrafsız koyu bölüm, üst bar içinde; hero'nun metin sütunu (1-7):
-  h1 + giriş. Sayfanın asıl görseli altındaki içerik olduğunda (Projeler).
+  h1 + giriş (+ isteğe bağlı butonlar, 404'teki gibi). Sayfanın asıl görseli altındaki içerik olduğunda (Projeler, 404).
 - **Galeri (Galeri.astro, veri src/data/galeri.json):** filtre çipleri + proje ızgarası (4:5, gölgeli, 14 px etiket;
   1280 px ve üstü 4, 1024-1279 px 3, mobil ve tablet 2 sütun; hover'da %3 yakınlaşma) + büyük görüntü.
   Çip: 44 px yükseklik, tam yuvarlak, beyaz zemin + ince çizgi; seçili çip antrasit zemin, beyaz yazı. Her çipte
@@ -177,6 +187,7 @@ Ana menüdeki sayfalar (sayfa yolu yok; hepsi keşif bölümüyle biter, "Ücret
 - **Alt bilgi:** #171b1e zemin. Masaüstünde marka (sütun 1-5) + Hizmetler (2) + Sayfalar (2) + İletişim (3) = 12;
   mobilde marka tam genişlik, kolonlar 6+6. En altta ince çizgiyle ayrılmış © satırı (resmi ad: Yüksel Ahşap Bungalov).
   Linklerin dokunma alanı 44 px (24 px satır + üstte/altta 10 px); başlık altı ve sütun sonu boşlukları değişmedi.
+  "Hizmetler" sütun başlığı /hizmetler/'e linktir: görünüm başlıkla aynı (hover'da alt çizgi), dokunma alanı 44 px.
 - **Yer tutucu etiketi:** Faz 7'de bütün bilgiler geldi; etiket, `.yer-tutucu` sınıfı ve renkleri kaldırıldı.
   Yeniden gerekirse: metnin içinde küçük satır içi etiket (zemin #fbe9c8, metin #7a4b0a, 0.9em, 0 4px iç boşluk,
   3 px köşe); dar sütunda `inline-block`.

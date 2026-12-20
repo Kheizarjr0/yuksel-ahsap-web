@@ -55,7 +55,7 @@ for (const yol of SAYFALAR) {
 
 baslik('Firma kuralları');
 // Bungalov kartı (link) dışında "sarı çam iskelet / karkas" yok: anahtar teslimde iskelet müşteriye göre.
-for (const yol of ['/', '/hizmetler/anahtar-teslim/', '/hakkimizda/']) {
+for (const yol of ['/', '/hizmetler/', '/hizmetler/anahtar-teslim/', '/hakkimizda/']) {
   const metin = oku(yol).replace(/<a href="\/hizmetler\/bungalov-ev\/"[\s\S]*?<\/a>/g, '');
   const bulunan = metin.match(/sarı çam (iskelet|karkas)|iskeleti sarı çam/gi) ?? [];
   ok(bulunan.length === 0, `${yol}: bungalov dışında "sarı çam iskelet" yok` + (bulunan.length ? ': ' + bulunan.join(', ') : ''));

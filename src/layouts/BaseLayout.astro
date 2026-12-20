@@ -16,6 +16,8 @@ interface Props {
   kesifBolumu?: boolean;
   /** true: title olduğu gibi kullanılır (sonuna firma adı eklenmez). */
   tamBaslik?: boolean;
+  /** true: arama motorları sayfayı dizine eklemez (404). */
+  noindex?: boolean;
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   barHeroIcinde = false,
   kesifBolumu = false,
   tamBaslik = false,
+  noindex = false,
   description = `Bungalov, çatı, teras ve anahtar teslim ahşap yapı. 20 yıl, 100+ proje; Marmara merkezli, Türkiye'nin her iline. Ücretsiz keşif için arayın.`,
 } = Astro.props;
 const sayfaBasligi = tamBaslik || title === firma.ad ? title : `${title} | ${firma.ad}`;
@@ -48,6 +51,7 @@ const isletme = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#1d2226" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

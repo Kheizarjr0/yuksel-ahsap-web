@@ -1,0 +1,19 @@
+---
+// 404: sayfa bulunamadı. Statik sunucular (Cloudflare Pages, Netlify) bilinmeyen adreste dist/404.html'i 404 koduyla
+// verir. Sayfa başlığı (koyu, üst bar içinde) + iki buton; butonlar mobilde de görünür (bu sayfada keşif bölümü yok,
+// "Ücretsiz keşif" İletişim'deki forma gider). Arama motorlarına kapalı (noindex).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SayfaBasligi from '../components/SayfaBasligi.astro';
+---
+
+<BaseLayout title="Sayfa bulunamadı" barHeroIcinde noindex>
+  <SayfaBasligi
+    baslik="Bu sayfa yok."
+    giris="Adres değişmiş ya da yanlış yazılmış olabilir. Ana sayfadan devam edin ya da ücretsiz keşif isteyin."
+  >
+    <div class="mt-9 flex flex-wrap gap-3.5">
+      <a href="/iletisim/#kesif" class="btn btn-led">Ücretsiz keşif isteyin</a>
+      <a href="/" class="btn btn-cizgi">Ana sayfaya dönün</a>
+    </div>
+  </SayfaBasligi>
+</BaseLayout>
